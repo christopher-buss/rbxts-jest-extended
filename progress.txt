@@ -37,6 +37,8 @@
 - Extract helper functions for matchers exceeding `max-lines-per-function` (30 lines) — place after exported function (hoisting works)
 - Getting object keys: `for (const [key] of actual as Map<string, unknown>)` — no `Object.keys()` in Luau
 - `key in obj` works after `typeIs(actual, "table")` guard — no `hasOwnProperty` needed
+- Getting object values: `for (const [, value] of actual as Map<string, unknown>)` — no `Object.values()` in Luau
+- Lint `test/max-expects` limits assertions to 5 per test — split tests with 6+ assertions into multiple tests
 
 ---
 
@@ -214,4 +216,15 @@
   - `toContainAllKeys` uses `contains()` from `src/utils` with `this.equals`/`this["customTesters"]` for custom equality support
   - Getting object keys in Luau: iterate `for (const [key] of actual as Map<string, unknown>)` — no `Object.keys()` available
   - Helper function extraction needed for `toContainAllKeys` to stay under `max-lines-per-function` (30 lines)
+---
+
+## 2026-02-13 - US-018
+- Implemented `toContainValue`, `toContainValues`, `toContainAllValues`, `toContainAnyValues` matchers
+- Files changed: to-contain-value.ts, to-contain-value.spec.ts, to-contain-values.ts, to-contain-values.spec.ts, to-contain-all-values.ts, to-contain-all-values.spec.ts, to-contain-any-values.ts, to-contain-any-values.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - Object values extraction: `for (const [, value] of actual as Map<string, unknown>)` — no `Object.values()` in Luau
+  - All value matchers use `contains()` from `src/utils` with `this.equals`/`this["customTesters"]` for deep equality
+  - `toContainValue` = single value exists; `toContainValues` = all expected exist; `toContainAllValues` = exact match (count + values); `toContainAnyValues` = any expected exists
+  - Lint `test/max-expects` limits to 5 assertions per test — split tests exceeding limit
+  - Helper function extraction (`getPass`) keeps exported function under `max-lines-per-function` (30 lines)
 ---
