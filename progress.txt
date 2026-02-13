@@ -44,6 +44,9 @@
 - Object entries extraction: `for (const [key, value] of actual as Map<string, unknown>)` — no `Object.entries()` in Luau
 - Array `slice` doesn't exist on `defined[]` in roblox-ts — use `remaining.remove(index)` instead of `slice` + spread for removing elements
 - ESLint segfaults when lint-staged runs it on individual files without a warm cache — run `pnpm lint` before committing to warm the ESLint cache
+- Mock matchers: avoid `jest.MockInstance<T, Y>` cast — use inline type `{ mock: { calls: Array<Array<unknown>> } }` instead
+- Lint `id-length` max is 30 chars — add `eslint-disable-next-line id-length` for long upstream matcher names
+- Lint `sonar/no-nested-template-literals` — use const for repeated hint strings, don't nest template literals
 
 ---
 
@@ -268,4 +271,19 @@
   - `toIncludeAllPartialMembers`: array of expected partials, every partial must match some array element
   - `toIncludeSamePartialMembers`: same length + 1:1 matching (uses `remaining.remove(index)` pattern like `toIncludeSameMembers`)
   - Linter auto-sorts types.d.ts alphabetically — JSDoc can get detached from declarations if inserted in wrong position
+---
+
+## 2026-02-13 - US-022
+- Implemented `toHaveBeenCalledOnce` and `toHaveBeenCalledExactlyOnceWith` matchers
+- Files changed: to-have-been-called-once.ts, to-have-been-called-once.spec.ts, to-have-been-called-exactly-once-with.ts, to-have-been-called-exactly-once-with.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `MockInstance<T, Y>` requires 2 type args — avoid casting to it; use inline type `{ mock: { calls: Array<Array<unknown>> } }` instead
+  - `isJestMockOrSpy()` from `src/utils` validates mock — guard before accessing `.mock.calls`
+  - `jest.fn()` returns `[mock, fn]` — always destructure both in tests
+  - Lint `id-length` fires on names > 30 chars — add `eslint-disable-next-line id-length` for long matcher names
+  - Lint `sonar/no-duplicate-string` fires on 3+ repeated string literals — extract to a `const`
+  - Lint `sonar/no-nested-template-literals` — avoid template literals inside template literals; use a separate const
+  - Lint `sonar/no-nested-conditional` — use early-return `if` blocks instead of nested ternaries
+  - `mock.mock.calls.size()` for call count (Luau array, not JS `.length`)
+  - `context.equals(expected, actual, context["customTesters"])` for argument deep equality
 ---
