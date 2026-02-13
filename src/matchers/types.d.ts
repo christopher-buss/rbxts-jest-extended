@@ -45,7 +45,6 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeBetween: (startDate: DateTime, endDate: DateTime) => R;
-	toBeBoolean: () => R;
 	/**
 	 * Use `.toBeBoolean` when checking if a value is a `boolean`.
 	 *
@@ -56,6 +55,7 @@ interface CustomMatchers<R> {
 	 * expect(count).never.toBeBoolean();
 	 * ```
 	 */
+	toBeBoolean: () => R;
 	/**
 	 * Use `.toBeEmpty` when checking if a `String` `''`, `Array` `[]`, or
 	 * `Object` `{}` is empty.
@@ -70,6 +70,17 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeEmpty: () => R;
+	/**
+	 * Use `.toBeEmptyObject` when checking if a value is an empty `Object`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({}).toBeEmptyObject();
+	 * expect({ key: "value" }).never.toBeEmptyObject();
+	 * ```
+	 */
+	toBeEmptyObject: () => R;
 	/**
 	 * Use `.toBeEven` when checking if a value is an even `Number`.
 	 *
