@@ -308,6 +308,30 @@ interface CustomMatchers<R> {
 	 */
 	toInclude: (substring: string) => R;
 	/**
+	 * Use `.toIncludeMultiple` when checking if a `String` includes all of the
+	 * given substrings.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("hello world").toIncludeMultiple(["hello", "world"]);
+	 * expect("hello world").never.toIncludeMultiple(["hello", "bob"]);
+	 * ```
+	 */
+	toIncludeMultiple: (substrings: ReadonlyArray<string>) => R;
+	/**
+	 * Use `.toIncludeRepeated` when checking if a `String` includes the given
+	 * `String` substring the correct number of times.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("hello world").toIncludeRepeated("l", 3);
+	 * expect("hello world").never.toIncludeRepeated("l", 1);
+	 * ```
+	 */
+	toIncludeRepeated: (substring: string, times: number) => R;
+	/**
 	 * Use `.toStartWith` when checking if a `String` starts with a given
 	 * `String` prefix.
 	 *
