@@ -30,6 +30,7 @@ export { toContainAllKeys } from "./to-contain-all-keys";
 export { toContainAllValues } from "./to-contain-all-values";
 export { toContainAnyKeys } from "./to-contain-any-keys";
 export { toContainAnyValues } from "./to-contain-any-values";
+export { toContainEntries } from "./to-contain-entries";
 export { toContainEntry } from "./to-contain-entry";
 export { toContainKey } from "./to-contain-key";
 export { toContainKeys } from "./to-contain-keys";
