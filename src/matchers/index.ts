@@ -4,5 +4,6 @@ export { toBeBoolean } from "./to-be-boolean";
 export { toBeFalse } from "./to-be-false";
 export { toBeFunction } from "./to-be-function";
 export { toBeNumber } from "./to-be-number";
+export { toBeObject } from "./to-be-object";
 export { toBeString } from "./to-be-string";
 export { toBeTrue } from "./to-be-true";

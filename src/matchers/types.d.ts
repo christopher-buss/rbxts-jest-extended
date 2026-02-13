@@ -23,6 +23,17 @@ interface CustomMatchers<R> {
 	 */
 	pass: (message?: string) => R;
 	/**
+	 * Use `.toBeArray` when checking if a value is an `Array`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(items).toBeArray();
+	 * expect(count).never.toBeArray();
+	 * ```
+	 */
+	toBeArray: () => R;
+	/**
 	 * Use `.toBeBoolean` when checking if a value is a `boolean`.
 	 *
 	 * @example
@@ -66,6 +77,17 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeNumber: () => R;
+	/**
+	 * Use `.toBeObject` when checking if a value is an `Object`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(config).toBeObject();
+	 * expect(count).never.toBeObject();
+	 * ```
+	 */
+	toBeObject: () => R;
 	/**
 	 * Use `.toBeString` when checking if a value is a `string`.
 	 *
