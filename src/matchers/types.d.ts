@@ -519,6 +519,30 @@ interface CustomMatchers<R> {
 	 */
 	toEqualIgnoringWhitespace: (value: string) => R;
 	/**
+	 * Use `.toHaveBeenCalledExactlyOnceWith` to check if a `Mock` was called
+	 * exactly one time with the expected value.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(mockFn).toHaveBeenCalledExactlyOnceWith("hello");
+	 * expect(mockFn).never.toHaveBeenCalledExactlyOnceWith("hello");
+	 * ```
+	 */
+	toHaveBeenCalledExactlyOnceWith: (...args: Array<unknown>) => R;
+	/**
+	 * Use `.toHaveBeenCalledOnce` to check if a `Mock` was called exactly one
+	 * time.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(mockFn).toHaveBeenCalledOnce();
+	 * expect(mockFn).never.toHaveBeenCalledOnce();
+	 * ```
+	 */
+	toHaveBeenCalledOnce: () => R;
+	/**
 	 * Use `.toInclude` when checking if a `String` includes the given `String`
 	 * substring.
 	 *

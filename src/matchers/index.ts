@@ -41,6 +41,7 @@ export { toContainValues } from "./to-contain-values";
 export { toEndWith } from "./to-end-with";
 export { toEqualCaseInsensitive } from "./to-equal-case-insensitive";
 export { toEqualIgnoringWhitespace } from "./to-equal-ignoring-whitespace";
+export { toHaveBeenCalledOnce } from "./to-have-been-called-once";
 export { toInclude } from "./to-include";
 export { toIncludeAllMembers } from "./to-include-all-members";
 export { toIncludeAllPartialMembers } from "./to-include-all-partial-members";
