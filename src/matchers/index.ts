@@ -4,6 +4,7 @@ export { toBeArray } from "./to-be-array";
 export { toBeArrayOfSize } from "./to-be-array-of-size";
 export { toBeBetween } from "./to-be-between";
 export { toBeBoolean } from "./to-be-boolean";
+export { toBeDate } from "./to-be-date";
 export { toBeEmpty } from "./to-be-empty";
 export { toBeEmptyObject } from "./to-be-empty-object";
 export { toBeEven } from "./to-be-even";

@@ -68,6 +68,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeBoolean: () => R;
 	/**
+	 * Use `.toBeDate` when checking if a value is a `DateTime`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(DateTime.now()).toBeDate();
+	 * expect("not a date").never.toBeDate();
+	 * ```
+	 */
+	toBeDate: () => R;
+	/**
 	 * Use `.toBeEmpty` when checking if a `String` `''`, `Array` `[]`, or
 	 * `Object` `{}` is empty.
 	 *
