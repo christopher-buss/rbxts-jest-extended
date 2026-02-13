@@ -39,6 +39,9 @@
 - `key in obj` works after `typeIs(actual, "table")` guard — no `hasOwnProperty` needed
 - Getting object values: `for (const [, value] of actual as Map<string, unknown>)` — no `Object.values()` in Luau
 - Lint `test/max-expects` limits assertions to 5 per test — split tests with 6+ assertions into multiple tests
+- `readonly [string, unknown]` must be cast to `[string, unknown]` when passing to `containsEntry()` — TS4104 readonly mismatch
+- `containsEntry()` from `src/utils` handles key existence + value equality for entry matchers
+- Object entries extraction: `for (const [key, value] of actual as Map<string, unknown>)` — no `Object.entries()` in Luau
 
 ---
 
@@ -227,4 +230,15 @@
   - `toContainValue` = single value exists; `toContainValues` = all expected exist; `toContainAllValues` = exact match (count + values); `toContainAnyValues` = any expected exists
   - Lint `test/max-expects` limits to 5 assertions per test — split tests exceeding limit
   - Helper function extraction (`getPass`) keeps exported function under `max-lines-per-function` (30 lines)
+---
+
+## 2026-02-13 - US-019
+- Implemented `toContainEntry`, `toContainEntries`, `toContainAllEntries`, `toContainAnyEntries` matchers
+- Files changed: to-contain-entry.ts, to-contain-entry.spec.ts, to-contain-entries.ts, to-contain-entries.spec.ts, to-contain-all-entries.ts, to-contain-all-entries.spec.ts, to-contain-any-entries.ts, to-contain-any-entries.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `containsEntry()` from `src/utils` handles key existence + value equality — reuse for all entry matchers
+  - `readonly [string, unknown]` must be cast to `[string, unknown]` when passing to `containsEntry()` (TS4104 readonly error)
+  - `toContainEntry` = single entry; `toContainEntries` = all entries present (every); `toContainAllEntries` = exact match (count + all entries); `toContainAnyEntries` = any entry present (some)
+  - `toContainAnyEntries` uses `contains()` with extracted entries array (different pattern from others which use `containsEntry()` directly)
+  - Object entries extraction: `for (const [key, value] of actual as Map<string, unknown>)` then push `[key, value]` into array
 ---
