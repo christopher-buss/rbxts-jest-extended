@@ -322,6 +322,17 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toChangeTo: (checker: () => unknown, to: unknown) => R;
+	/**
+	 * Use `.toContainKey` when checking if an object contains the provided key.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ name: "Steve" }).toContainKey("name");
+	 * expect({ name: "Steve" }).never.toContainKey("age");
+	 * ```
+	 */
+	toContainKey: (key: string) => R;
 	toEndWith: (suffix: string) => R;
 	/**
 	 * Use `.toEndWith` when checking if a `String` ends with a given `String`

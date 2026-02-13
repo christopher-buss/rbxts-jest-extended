@@ -26,6 +26,7 @@ export { toBeWithin } from "./to-be-within";
 export { toChange } from "./to-change";
 export { toChangeBy } from "./to-change-by";
 export { toChangeTo } from "./to-change-to";
+export { toContainKey } from "./to-contain-key";
 export { toEndWith } from "./to-end-with";
 export { toEqualCaseInsensitive } from "./to-equal-case-insensitive";
 export { toEqualIgnoringWhitespace } from "./to-equal-ignoring-whitespace";
