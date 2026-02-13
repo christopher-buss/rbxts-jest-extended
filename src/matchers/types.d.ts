@@ -189,6 +189,18 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeTrue: () => R;
+	/**
+	 * Use `.toBeWithin` when checking if a number is in between the given
+	 * bounds of: start (inclusive) and end (exclusive).
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(5).toBeWithin(1, 10);
+	 * expect(10).never.toBeWithin(1, 10);
+	 * ```
+	 */
+	toBeWithin: (start: number, end: number) => R;
 }
 
 declare module "@rbxts/jest-globals" {

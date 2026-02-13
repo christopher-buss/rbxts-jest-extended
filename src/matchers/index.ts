@@ -15,3 +15,4 @@ export { toBeOdd } from "./to-be-odd";
 export { toBePositive } from "./to-be-positive";
 export { toBeString } from "./to-be-string";
 export { toBeTrue } from "./to-be-true";
+export { toBeWithin } from "./to-be-within";
