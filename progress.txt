@@ -49,6 +49,10 @@
 - Lint `sonar/no-nested-template-literals` — use const for repeated hint strings, don't nest template literals
 - `values[0]` on `Array<number>` returns `number | undefined` — use `math.huge` as initial value instead of non-null assertion (lint forbids `!`)
 - Mock `invocationCallOrder`: `(mock as { mock: { invocationCallOrder: Array<number> } }).mock.invocationCallOrder` — tracks global call order
+- roblox-ts classes compile to tables (not functions) — validate constructor params with `typeIs(x, "function") || typeIs(x, "table")`, not just `typeIs(x, "function")`
+- `isInstanceOf` via metatable chain: `getmetatable(instance)` returns class table, walk `mt.__index` for inheritance
+- `pcall` preserves metatables on thrown table values — `error(MyClass.new())` returns table with metatable intact
+- `Date` → `DateTime` type check: `typeOf(actual) === "DateTime"` — DateTime is always valid (no invalid state)
 
 ---
 
@@ -300,4 +304,27 @@
   - `toHaveBeenCalledAfter`: `smallest(first) > smallest(second)`, fails if second empty, respects `failIfNoFirstInvocation`
   - Extract `mockFailResult` helper for checking both actual and expected are mocks (different error messages for received vs expected)
   - `toThrowErrorMatchingSnapshot()` works for invocationCallOrder values — counter is deterministic within test file execution order
+---
+
+## 2026-02-13 - US-025
+- Implemented `toThrowWithMessage` matcher
+- Fixed debug `warn()` and `DEBUG` prefix left in implementation
+- Fixed validation: roblox-ts classes are tables not functions — accept both in type check
+- Renamed `klass` param to `target` to fix cspell warning; removed broken JSDoc
+- Files changed: to-throw-with-message.ts, to-throw-with-message.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - roblox-ts classes compile to `setmetatable({}, {...})` — they are tables, not functions
+  - Validate constructor params with `typeIs(x, "function") || typeIs(x, "table")`
+  - `isInstanceOf` via metatable chain: `getmetatable(instance)` returns class table, walk `mt.__index` for inheritance
+  - `pcall` preserves metatables on thrown table values — `error(MyClass.new())` returns table with metatable intact
+  - `getmetatable(classTable)` returns the class's own metatable `{ __tostring, ... }`, not the parent class directly — must check `mt.__index` for the parent
+---
+
+## 2026-02-13 - US-026
+- Implemented `toBeDate` and `toBeValidDate` matchers
+- Files changed: to-be-date.ts, to-be-date.spec.ts, to-be-valid-date.ts, to-be-valid-date.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `Date` → `DateTime` in Roblox — check via `typeOf(actual) === "DateTime"`
+  - DateTime values are always valid in Roblox (no `new Date('invalid')` equivalent) — `toBeDate` and `toBeValidDate` have identical logic, differ only in error messages
+  - No `NaN` date concept — removed invalid date test cases from upstream
 ---
