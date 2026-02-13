@@ -163,6 +163,8 @@ Prefer polyfill methods over manual implementations where available.
 - No `hasOwnProperty` — use `key in obj`
 - No `BigInt`, `Set`, `Map`, generators — remove from test values
 - `Date` → `DateTime`, compare via `UnixTimestampMillis`
+- Async custom matchers are **not supported** — skip any upstream matcher that
+  returns `Promise<CustomMatcherResult>`
 - `expect.assertions(N)` in every test — use a number, not `hasAssertions()`
 - `expect.assertions(2)` for tests containing `toThrow` (inner expect + toThrow
   both count)
