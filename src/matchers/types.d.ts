@@ -205,6 +205,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeOdd: () => R;
 	/**
+	 * Use `.toBeOneOf` when checking if a value is a member of a given `Array`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(1).toBeOneOf([1, 2, 3]);
+	 * expect(4).never.toBeOneOf([1, 2, 3]);
+	 * ```
+	 */
+	toBeOneOf: (members: ReadonlyArray<unknown>) => R;
+	/**
 	 * Use `.toBePositive` when checking if a value is a positive `Number`.
 	 *
 	 * @example

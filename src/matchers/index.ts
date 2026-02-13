@@ -16,6 +16,7 @@ export { toBeNegative } from "./to-be-negative";
 export { toBeNumber } from "./to-be-number";
 export { toBeObject } from "./to-be-object";
 export { toBeOdd } from "./to-be-odd";
+export { toBeOneOf } from "./to-be-one-of";
 export { toBePositive } from "./to-be-positive";
 export { toBeString } from "./to-be-string";
 export { toBeTrue } from "./to-be-true";
