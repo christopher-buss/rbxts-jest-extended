@@ -47,6 +47,8 @@
 - Mock matchers: avoid `jest.MockInstance<T, Y>` cast — use inline type `{ mock: { calls: Array<Array<unknown>> } }` instead
 - Lint `id-length` max is 30 chars — add `eslint-disable-next-line id-length` for long upstream matcher names
 - Lint `sonar/no-nested-template-literals` — use const for repeated hint strings, don't nest template literals
+- `values[0]` on `Array<number>` returns `number | undefined` — use `math.huge` as initial value instead of non-null assertion (lint forbids `!`)
+- Mock `invocationCallOrder`: `(mock as { mock: { invocationCallOrder: Array<number> } }).mock.invocationCallOrder` — tracks global call order
 
 ---
 
@@ -286,4 +288,16 @@
   - Lint `sonar/no-nested-conditional` — use early-return `if` blocks instead of nested ternaries
   - `mock.mock.calls.size()` for call count (Luau array, not JS `.length`)
   - `context.equals(expected, actual, context["customTesters"])` for argument deep equality
+---
+
+## 2026-02-13 - US-023
+- Implemented `toHaveBeenCalledBefore` and `toHaveBeenCalledAfter` matchers
+- Files changed: to-have-been-called-before.ts, to-have-been-called-before.spec.ts, to-have-been-called-after.ts, to-have-been-called-after.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `mock.mock.invocationCallOrder` is `number[]` on `MockContext` — tracks call order across all mocks
+  - `smallest()` helper finds earliest invocation — use `math.huge` as initial value (avoids non-null assertion lint error on `values[0]`)
+  - `toHaveBeenCalledBefore`: `smallest(first) < smallest(second)`, fails if first empty, respects `failIfNoSecondInvocation`
+  - `toHaveBeenCalledAfter`: `smallest(first) > smallest(second)`, fails if second empty, respects `failIfNoFirstInvocation`
+  - Extract `mockFailResult` helper for checking both actual and expected are mocks (different error messages for received vs expected)
+  - `toThrowErrorMatchingSnapshot()` works for invocationCallOrder values — counter is deterministic within test file execution order
 ---
