@@ -2,6 +2,17 @@ import "@rbxts/jest-globals";
 
 interface CustomMatchers<R> {
 	/**
+	 * Use `.fail` to explicitly force a test to fail with an optional message.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect().fail("this test failed");
+	 * expect().never.fail();
+	 * ```
+	 */
+	fail: (message?: string) => R;
+	/**
 	 * Use `.pass` to explicitly force a test to pass with an optional message.
 	 *
 	 * @example
