@@ -67,6 +67,18 @@ interface CustomMatchers<R> {
 	 */
 	toBeFalse: () => R;
 	/**
+	 * Use `.toBeFinite` when checking if a value is a finite `Number`, not
+	 * `NaN` or `Infinity`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(score).toBeFinite();
+	 * expect(math.huge).never.toBeFinite();
+	 * ```
+	 */
+	toBeFinite: () => R;
+	/**
 	 * Use `.toBeFunction` when checking if a value is a `function`.
 	 *
 	 * @example
@@ -77,6 +89,17 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeFunction: () => R;
+	/**
+	 * Use `.toBeInteger` when checking if a value is an integer.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(count).toBeInteger();
+	 * expect(1.5).never.toBeInteger();
+	 * ```
+	 */
+	toBeInteger: () => R;
 	/**
 	 * Use `.toBeNegative` when checking if a value is a negative `Number`.
 	 *
