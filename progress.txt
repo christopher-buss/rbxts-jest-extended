@@ -42,6 +42,8 @@
 - `readonly [string, unknown]` must be cast to `[string, unknown]` when passing to `containsEntry()` — TS4104 readonly mismatch
 - `containsEntry()` from `src/utils` handles key existence + value equality for entry matchers
 - Object entries extraction: `for (const [key, value] of actual as Map<string, unknown>)` — no `Object.entries()` in Luau
+- Array `slice` doesn't exist on `defined[]` in roblox-ts — use `remaining.remove(index)` instead of `slice` + spread for removing elements
+- ESLint segfaults when lint-staged runs it on individual files without a warm cache — run `pnpm lint` before committing to warm the ESLint cache
 
 ---
 
@@ -241,4 +243,17 @@
   - `toContainEntry` = single entry; `toContainEntries` = all entries present (every); `toContainAllEntries` = exact match (count + all entries); `toContainAnyEntries` = any entry present (some)
   - `toContainAnyEntries` uses `contains()` with extracted entries array (different pattern from others which use `containsEntry()` directly)
   - Object entries extraction: `for (const [key, value] of actual as Map<string, unknown>)` then push `[key, value]` into array
+---
+
+## 2026-02-13 - US-020
+- Implemented `toIncludeAllMembers`, `toIncludeAnyMembers`, `toIncludeSameMembers` matchers
+- Files changed: to-include-all-members.ts, to-include-all-members.spec.ts, to-include-any-members.ts, to-include-any-members.spec.ts, to-include-same-members.ts, to-include-same-members.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - All three use `contains()` from `src/utils` with `this.equals`/`this["customTesters"]` for deep equality
+  - `toIncludeAllMembers`: every expected member found in actual (via `every` + `contains`)
+  - `toIncludeAnyMembers`: any expected member found in actual (via `some` + `contains`)
+  - `toIncludeSameMembers`: same length + every actual element matched in expected (removes matched via `remaining.remove(index)`)
+  - Array `slice` doesn't exist on `defined[]` — use `remaining.remove(index)` for element removal
+  - No `Set`/`Map` in test values — removed from upstream tests
+  - ESLint segfaults when lint-staged invokes on individual files without warm cache — run `pnpm lint` before committing
 ---
