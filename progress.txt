@@ -33,6 +33,8 @@
 - `Array<unknown>` `.every()`/`.some()` fails typecheck — cast to `Array<defined>` for array method `this` context
 - `Array.isArray()` narrows to `unknown[]` — cast to `Array<defined>` before the guard to avoid conflict
 - Lint `id-length` forbids single-char param names — use `value`/`element` instead of `n`/`a`
+- `sonar/no-nested-incdec` forbids `value++` inside expressions (e.g. arrow returns) — extract to `{ value += 1; }` block
+- Extract helper functions for matchers exceeding `max-lines-per-function` (30 lines) — place after exported function (hoisting works)
 
 ---
 
@@ -188,4 +190,15 @@
   - `toSatisfyAny` guards with `Array.isArray()` — non-arrays always fail (pass = false)
   - Predicate params use `(x: unknown) => boolean` — no generic type params (lint forbids single-use type params)
   - Lint `id-length` forbids single-char param names — use `value`/`element` instead of `n`/`a`
+---
+
+## 2026-02-13 - US-016
+- Implemented `toChange`, `toChangeBy`, `toChangeTo` matchers
+- Files changed: to-change.ts, to-change.spec.ts, to-change-by.ts, to-change-by.spec.ts, to-change-to.ts, to-change-to.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `toChange`/`toChangeBy`/`toChangeTo`: `actual` = mutator function, additional params = checker/delta/target
+  - `sonar/no-nested-incdec` forbids `value++` inside arrow returns — use `{ value += 1; }` block instead
+  - `toChangeTo` needed helper extraction (`originalStateResult`) to stay under `max-lines-per-function` (30 lines)
+  - Linter auto-removes redundant type annotations on default params (e.g. `by: number = 1` → `by = 1`)
+  - No BigInt in Luau — removed all BigInt tests and support from upstream
 ---
