@@ -128,6 +128,28 @@ describe(".never.toBeTrue", () => {
 });
 ```
 
+## Luau Polyfill
+
+`@rbxts/luau-polyfill` is available as a dependency. Import via:
+
+```ts
+import { Array, Object, Number, String, Boolean, Symbol, console, Math, Error } from "@rbxts/luau-polyfill";
+```
+
+Key APIs available:
+
+- `Number.isFinite()`, `Number.isInteger()`, `Number.isNaN()`,
+  `Number.isSafeInteger()`
+- `Object` and `Array` utilities
+- `String.startsWith()`, `String.endsWith()`, `String.includes()`,
+  `String.split()`, `String.trim()`, `String.slice()`, etc.
+- `Boolean.toJSBoolean()` — converts Luau truthy/falsy to JS boolean
+- `Error` constructor with `message`, `name`, `stack`
+- `console.log()`, `console.warn()`, `console.error()`, etc.
+- `Math` polyfill
+
+Prefer polyfill methods over manual implementations where available.
+
 ## Common Gotchas (roblox-ts / Luau)
 
 - In `types.d.ts`, declare matchers as arrow functions not method shorthand:
@@ -138,11 +160,8 @@ describe(".never.toBeTrue", () => {
 - `0` is **truthy** in Luau — never include `0` in falsy-value test lists
 - `jest.fn()` returns `[mock, fn]` — always destructure both values
 - No `RegExp` — use `string.match` with Luau patterns
-- No `Number.isFinite` / `Number.isInteger` — use manual checks (see
-  porting-rules.md)
-- No `Object.isFrozen` — use `table.isfrozen(x as object)`
 - No `hasOwnProperty` — use `key in obj`
-- No `Symbol`, `BigInt`, `Set`, `Map`, generators — remove from test values
+- No `BigInt`, `Set`, `Map`, generators — remove from test values
 - `Date` → `DateTime`, compare via `UnixTimestampMillis`
 - `expect.assertions(N)` in every test — use a number, not `hasAssertions()`
 - `expect.assertions(2)` for tests containing `toThrow` (inner expect + toThrow

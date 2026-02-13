@@ -54,9 +54,9 @@ catalogs:
       specifier: ^2.13.1
       version: 2.13.1
   prod:
-    '@rbxts/regexp':
-      specifier: ^0.2.1-ts.4
-      version: 0.2.1-ts.4
+    '@rbxts/luau-polyfill':
+      specifier: ^1.1.3
+      version: 1.1.3
   script:
     jiti:
       specifier: ^2.6.1
@@ -103,9 +103,9 @@ importers:
       '@rbxts-js/jest-diff':
         specifier: catalog:test
         version: 3.13.3-ts.3
-      '@rbxts/regexp':
+      '@rbxts/luau-polyfill':
         specifier: catalog:prod
-        version: 0.2.1-ts.4
+        version: 1.1.3
     devDependencies:
       '@isentinel/eslint-config':
         specifier: catalog:lint
@@ -957,11 +957,11 @@ packages:
   '@rbxts/jest@3.13.3-ts.1':
     resolution: {integrity: sha512-3Nd0PTYG+Dej1Gz0MSJlzirycbaahZtGFKXvFnu2pNZKqvti9QCzFVHsMZ2GYWAYG3DwlgYRsaxNfLsQ/gMy8A==}
 
+  '@rbxts/luau-polyfill@1.1.3':
+    resolution: {integrity: sha512-HhTeV1aeCDrr6PoTCc0khnAAxyBcDm0iXeu/t7l96u2Mr1fyA+0ugZd66A1xpThZwz/7YbTSFpiFp5SIFeu2Ug==}
+
   '@rbxts/pretty-format@3.13.3-ts.1':
     resolution: {integrity: sha512-uTSxVdfQv/cD+kvttLzw/LfyNC35mxAsJrSqom+F94etDYlz7ZRvG75izSPfzG2oVRSrhv6roaeWPeTqkpcIug==}
-
-  '@rbxts/regexp@0.2.1-ts.4':
-    resolution: {integrity: sha512-UGHGq9xJ86ObpfY4bKkOeoBSQz6GpCwhfYteoxh5M15QFNS1MG8Ut9BPp8m3r8VOKftk94yY5X0hZ1bKYm439g==}
 
   '@rbxts/types@1.0.906':
     resolution: {integrity: sha512-WmuBYq/EqFXi687DnaKMQOpXorypR2Kq2JEsiWxz1OBKTg9Vvcy7w8y9UV5JPaJK+GgVp5rw0MjnxYffKHsldA==}
@@ -5278,11 +5278,11 @@ snapshots:
       '@rbxts/jest-globals': 3.13.3-ts.1(patch_hash=b0b766997536504f041b9ed201607d7bef3afae6ba3d6d070cde971ec2bcfd04)
       '@rbxts/pretty-format': 3.13.3-ts.1
 
+  '@rbxts/luau-polyfill@1.1.3': {}
+
   '@rbxts/pretty-format@3.13.3-ts.1':
     dependencies:
       '@rbxts-js/pretty-format': 3.13.3-ts.3
-
-  '@rbxts/regexp@0.2.1-ts.4': {}
 
   '@rbxts/types@1.0.906': {}
 

@@ -14,9 +14,9 @@ Rules for porting each jest-extended matcher to roblox-ts.
 - `import type { jest } from "@rbxts/jest-globals"` for MatcherContext
 - `this: jest.MatcherContext` first param, return `jest.CustomMatcherResult`
 - `.not.` → `.never.` in all `matcherHint` strings
-- `Number.isFinite(x)` →
-  `typeIs(x, "number") && x === x && x !== math.huge && x !== -math.huge`
-- `Number.isInteger(x)` → `typeIs(x, "number") && x === x && x % 1 === 0`
+- `Number.isFinite(x)` / `Number.isInteger(x)` → use `@rbxts/luau-polyfill`:
+  `import { Number } from "@rbxts/luau-polyfill"` then `Number.isFinite(x)`,
+  `Number.isInteger(x)`
 - `Object.isFrozen(x)` → `table.isfrozen(x as object)`
 - No `hasOwnProperty` → `key in obj` (Luau table keys are all "own")
 - No `RegExp` → use `string.match` with Luau patterns
