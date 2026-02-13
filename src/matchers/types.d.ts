@@ -34,6 +34,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeArray: () => R;
 	/**
+	 * Use `.toBeArrayOfSize` when checking if a value is an `Array` of size x.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([1, 2, 3]).toBeArrayOfSize(3);
+	 * expect([]).never.toBeArrayOfSize(1);
+	 * ```
+	 */
+	toBeArrayOfSize: (size: number) => R;
+	/**
 	 * Use `.toBeBetween` when checking if a `DateTime` occurs between
 	 * `startDate` and `endDate` (inclusive).
 	 *

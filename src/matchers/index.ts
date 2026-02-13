@@ -1,6 +1,7 @@
 export { fail } from "./fail";
 export { pass } from "./pass";
 export { toBeArray } from "./to-be-array";
+export { toBeArrayOfSize } from "./to-be-array-of-size";
 export { toBeBetween } from "./to-be-between";
 export { toBeBoolean } from "./to-be-boolean";
 export { toBeEmpty } from "./to-be-empty";
