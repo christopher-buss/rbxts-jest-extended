@@ -7,6 +7,7 @@ export { toBeEven } from "./to-be-even";
 export { toBeFalse } from "./to-be-false";
 export { toBeFinite } from "./to-be-finite";
 export { toBeFunction } from "./to-be-function";
+export { toBeInRange } from "./to-be-in-range";
 export { toBeInteger } from "./to-be-integer";
 export { toBeNegative } from "./to-be-negative";
 export { toBeNumber } from "./to-be-number";

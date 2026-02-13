@@ -102,6 +102,18 @@ interface CustomMatchers<R> {
 	 */
 	toBeFunction: () => R;
 	/**
+	 * Use `.toBeInRange` when checking if an array has all elements in range
+	 * min (inclusive) and max (exclusive).
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([4, 5, 7, 9]).toBeInRange(4, 10);
+	 * expect([4, 5, 11]).never.toBeInRange(4, 10);
+	 * ```
+	 */
+	toBeInRange: (min: number, max: number) => R;
+	/**
 	 * Use `.toBeInteger` when checking if a value is an integer.
 	 *
 	 * @example
