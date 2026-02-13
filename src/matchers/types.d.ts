@@ -54,6 +54,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeBoolean: () => R;
 	toBeFalse: () => R;
+	/**
+	 * Use `.toBeNumber` when checking if a value is a `number`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(count).toBeNumber();
+	 * expect(name).never.toBeNumber();
+	 * ```
+	 */
+	toBeNumber: () => R;
 	toBeTrue: () => R;
 }
 
