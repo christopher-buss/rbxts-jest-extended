@@ -335,6 +335,18 @@ interface CustomMatchers<R> {
 	 */
 	toContainAllKeys: (keys: ReadonlyArray<string>) => R;
 	/**
+	 * Use `.toContainAllValues` when checking if an object only contains all of
+	 * the provided values.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar" }).toContainAllValues(["foo", "bar"]);
+	 * expect({ a: "foo", b: "bar" }).never.toContainAllValues(["foo"]);
+	 * ```
+	 */
+	toContainAllValues: (values: ReadonlyArray<unknown>) => R;
+	/**
 	 * Use `.toContainAnyKeys` when checking if an object contains at least one
 	 * of the provided keys.
 	 *
@@ -346,6 +358,18 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toContainAnyKeys: (keys: ReadonlyArray<string>) => R;
+	/**
+	 * Use `.toContainAnyValues` when checking if an object contains at least
+	 * one of the provided values.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar" }).toContainAnyValues(["foo", "baz"]);
+	 * expect({ a: "foo" }).never.toContainAnyValues(["bar", "baz"]);
+	 * ```
+	 */
+	toContainAnyValues: (values: ReadonlyArray<unknown>) => R;
 	/**
 	 * Use `.toContainKey` when checking if an object contains the provided key.
 	 *
@@ -369,6 +393,30 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toContainKeys: (keys: ReadonlyArray<string>) => R;
+	/**
+	 * Use `.toContainValue` when checking if an object contains the provided
+	 * value.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ name: "Steve" }).toContainValue("Steve");
+	 * expect({ name: "Steve" }).never.toContainValue("John");
+	 * ```
+	 */
+	toContainValue: (value: unknown) => R;
+	/**
+	 * Use `.toContainValues` when checking if an object contains all of the
+	 * provided values.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar" }).toContainValues(["foo", "bar"]);
+	 * expect({ a: "foo" }).never.toContainValues(["foo", "baz"]);
+	 * ```
+	 */
+	toContainValues: (values: ReadonlyArray<unknown>) => R;
 	toEndWith: (suffix: string) => R;
 	/**
 	 * Use `.toEndWith` when checking if a `String` ends with a given `String`
