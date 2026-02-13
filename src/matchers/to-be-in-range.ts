@@ -2,7 +2,7 @@ import type { jest } from "@rbxts/jest-globals";
 
 export function toBeInRange(
 	this: jest.MatcherContext,
-	actual: unknown,
+	actual: Array<unknown>,
 	min: number,
 	max: number,
 ): jest.CustomMatcherResult {
@@ -10,16 +10,14 @@ export function toBeInRange(
 
 	let outOfRange: unknown;
 
-	if (typeIs(actual, "table")) {
-		for (const value of actual as Array<unknown>) {
-			if (!typeIs(value, "number") || value < min || value >= max) {
-				outOfRange = value;
-				break;
-			}
+	for (const value of actual) {
+		if (!typeIs(value, "number") || value < min || value >= max) {
+			outOfRange = value;
+			break;
 		}
 	}
 
-	const pass = typeIs(actual, "table") && outOfRange === undefined;
+	const pass = outOfRange === undefined;
 
 	return {
 		message: () => {
