@@ -42,6 +42,17 @@ interface CustomMatchers<R> {
 	 * expect(isLoggedIn).never.toBeFalse();
 	 * ```
 	 */
+	/**
+	 * Use `.toBeBoolean` when checking if a value is a `boolean`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(isActive).toBeBoolean();
+	 * expect(count).never.toBeBoolean();
+	 * ```
+	 */
+	toBeBoolean: () => R;
 	toBeFalse: () => R;
 	toBeTrue: () => R;
 }
