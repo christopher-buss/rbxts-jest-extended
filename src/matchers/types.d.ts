@@ -34,6 +34,18 @@ interface CustomMatchers<R> {
 	 */
 	toBeArray: () => R;
 	/**
+	 * Use `.toBeBetween` when checking if a `DateTime` occurs between
+	 * `startDate` and `endDate` (inclusive).
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(eventTime).toBeBetween(startTime, endTime);
+	 * expect(eventTime).never.toBeBetween(startTime, endTime);
+	 * ```
+	 */
+	toBeBetween: (startDate: DateTime, endDate: DateTime) => R;
+	/**
 	 * Use `.toBeBoolean` when checking if a value is a `boolean`.
 	 *
 	 * @example
