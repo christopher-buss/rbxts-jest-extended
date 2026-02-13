@@ -543,6 +543,22 @@ interface CustomMatchers<R> {
 	 */
 	toIncludeAllMembers: (members: ReadonlyArray<unknown>) => R;
 	/**
+	 * Use `.toIncludeAllPartialMembers` when checking if an `Array` contains
+	 * all the same partial members of a given set.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([{ foo: "bar", baz: "qux" }]).toIncludeAllPartialMembers([
+	 * 	{ foo: "bar" },
+	 * ]);
+	 * expect([{ foo: "bar" }]).never.toIncludeAllPartialMembers([
+	 * 	{ foo: "qux" },
+	 * ]);
+	 * ```
+	 */
+	toIncludeAllPartialMembers: (members: ReadonlyArray<unknown>) => R;
+	/**
 	 * Use `.toIncludeAnyMembers` when checking if an `Array` contains any of
 	 * the members of a given set.
 	 *
@@ -590,6 +606,20 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toIncludeSameMembers: (members: ReadonlyArray<unknown>) => R;
+	/**
+	 * Use `.toPartiallyContain` when checking if any array value matches the
+	 * partial member.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([{ foo: "bar", baz: "qux" }]).toPartiallyContain({
+	 * 	foo: "bar",
+	 * });
+	 * expect([{ a: 1 }]).never.toPartiallyContain({ b: 2 });
+	 * ```
+	 */
+	toPartiallyContain: (member: unknown) => R;
 	/**
 	 * Use `.toSatisfy` when you want to use a custom matcher by supplying a
 	 * predicate function that returns a `Boolean`.

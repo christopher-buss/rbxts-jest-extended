@@ -47,6 +47,7 @@ export { toIncludeAnyMembers } from "./to-include-any-members";
 export { toIncludeMultiple } from "./to-include-multiple";
 export { toIncludeRepeated } from "./to-include-repeated";
 export { toIncludeSameMembers } from "./to-include-same-members";
+export { toPartiallyContain } from "./to-partially-contain";
 export { toSatisfy } from "./to-satisfy";
 export { toSatisfyAll } from "./to-satisfy-all";
 export { toSatisfyAny } from "./to-satisfy-any";
