@@ -29,6 +29,7 @@ export { toChangeTo } from "./to-change-to";
 export { toContainAllEntries } from "./to-contain-all-entries";
 export { toContainAllKeys } from "./to-contain-all-keys";
 export { toContainAllValues } from "./to-contain-all-values";
+export { toContainAnyEntries } from "./to-contain-any-entries";
 export { toContainAnyKeys } from "./to-contain-any-keys";
 export { toContainAnyValues } from "./to-contain-any-values";
 export { toContainEntries } from "./to-contain-entries";
