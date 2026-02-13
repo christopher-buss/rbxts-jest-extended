@@ -18,7 +18,10 @@
 - Lint forbids self-compare (`x === x`) — use `Number.isNaN()` from `@rbxts/luau-polyfill` for NaN checks
 - `end` is a reserved Luau keyword — use `finish` as parameter name instead (`roblox/no-invalid-identifier`)
 - `toBeBetween` uses `DateTime` + `UnixTimestampMillis` instead of JS `Date`
-- Iterate arrays from `unknown` with `for (const value of actual as Array<unknown>)` — not `for [,value] of`
+- `this.customTesters` must use bracket access `this["customTesters"]` (index signature) + eslint-disable `ts/no-unsafe-argument`
+- `contains()` from `src/utils` expects `ReadonlyArray<defined>` not `ReadonlyArray<unknown>`
+- `table.isfrozen(actual)` works directly after `typeIs(actual, "table")` — no `as object` cast needed
+- Lint forbids single-use type parameters (`ts/no-unnecessary-type-parameters`) — use `ReadonlyArray<unknown>` not `<E>(members: ReadonlyArray<E>)`
 
 ---
 
@@ -111,4 +114,15 @@
   - `toBeEmptyObject`: same as `toBeEmpty` for tables — `typeIs(actual, "table") && next(actual)[0] === undefined`
   - Empty tables `{}` pass both `toBeEmpty` and `toBeEmptyObject` (can't distinguish array vs object for empty)
   - Linter auto-sort can displace JSDoc from declarations in types.d.ts — verify JSDoc stays attached after edits
+---
+
+## 2026-02-13 - US-010
+- Implemented `toBeFrozen` and `toBeOneOf` matchers
+- Files changed: to-be-frozen.ts, to-be-frozen.spec.ts, to-be-one-of.ts, to-be-one-of.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `toBeFrozen`: `typeIs(actual, "table") && table.isfrozen(actual)` — no `as object` cast needed after typeIs guard
+  - `toBeOneOf` uses `contains()` from `src/utils` with `this.equals` and `this["customTesters"]`
+  - `this.customTesters` must use bracket access (index signature) + eslint-disable `ts/no-unsafe-argument`
+  - `contains()` param type is `ReadonlyArray<defined>` — use `defined` not `unknown` for the array param
+  - Lint forbids single-use type params — use `ReadonlyArray<unknown>` in types.d.ts, not generic `<E>`
 ---
