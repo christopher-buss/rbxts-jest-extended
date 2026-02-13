@@ -43,6 +43,7 @@ export { toEqualCaseInsensitive } from "./to-equal-case-insensitive";
 export { toEqualIgnoringWhitespace } from "./to-equal-ignoring-whitespace";
 export { toInclude } from "./to-include";
 export { toIncludeAllMembers } from "./to-include-all-members";
+export { toIncludeAllPartialMembers } from "./to-include-all-partial-members";
 export { toIncludeAnyMembers } from "./to-include-any-members";
 export { toIncludeMultiple } from "./to-include-multiple";
 export { toIncludeRepeated } from "./to-include-repeated";
