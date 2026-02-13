@@ -519,6 +519,18 @@ interface CustomMatchers<R> {
 	 */
 	toEqualIgnoringWhitespace: (value: string) => R;
 	/**
+	 * Use `.toHaveBeenCalledBefore` when checking if a `Mock` was called before
+	 * another `Mock`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(mockFn1).toHaveBeenCalledBefore(mockFn2);
+	 * expect(mockFn1).never.toHaveBeenCalledBefore(mockFn2);
+	 * ```
+	 */
+	toHaveBeenCalledBefore: (mock: unknown, failIfNoSecondInvocation?: boolean) => R;
+	/**
 	 * Use `.toHaveBeenCalledExactlyOnceWith` to check if a `Mock` was called
 	 * exactly one time with the expected value.
 	 *
