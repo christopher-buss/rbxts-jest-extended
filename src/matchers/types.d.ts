@@ -733,6 +733,26 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toStartWith: (prefix: string) => R;
+	/**
+	 * Use `.toThrowWithMessage` when checking if a callback function throws an
+	 * error of a given type with a given error message.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(() => {
+	 * 	throw new CustomError("oops");
+	 * }).toThrowWithMessage(CustomError, "oops");
+	 * expect(() => {
+	 * 	throw new CustomError("oops");
+	 * }).never.toThrowWithMessage(OtherError, "oops");
+	 * ```
+	 */
+
+	toThrowWithMessage: (
+		type: new (...args: Array<never>) => { message: string },
+		message: string,
+	) => R;
 }
 
 declare module "@rbxts/jest-globals" {

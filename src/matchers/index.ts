@@ -58,3 +58,4 @@ export { toSatisfy } from "./to-satisfy";
 export { toSatisfyAll } from "./to-satisfy-all";
 export { toSatisfyAny } from "./to-satisfy-any";
 export { toStartWith } from "./to-start-with";
+export { toThrowWithMessage } from "./to-throw-with-message";
