@@ -22,6 +22,8 @@
 - `contains()` from `src/utils` expects `ReadonlyArray<defined>` not `ReadonlyArray<unknown>`
 - `table.isfrozen(actual)` works directly after `typeIs(actual, "table")` — no `as object` cast needed
 - Lint forbids single-use type parameters (`ts/no-unnecessary-type-parameters`) — use `ReadonlyArray<unknown>` not `<E>(members: ReadonlyArray<E>)`
+- On-save linter auto-converts `string.match` to `@rbxts/regexp` — use `RegExp` from `@rbxts/regexp` directly for regex patterns
+- `\b` in string literal = backspace control char → don't use `\b` in RegExp strings (use `^...$` anchors instead)
 
 ---
 
@@ -125,4 +127,15 @@
   - `this.customTesters` must use bracket access (index signature) + eslint-disable `ts/no-unsafe-argument`
   - `contains()` param type is `ReadonlyArray<defined>` — use `defined` not `unknown` for the array param
   - Lint forbids single-use type params — use `ReadonlyArray<unknown>` in types.d.ts, not generic `<E>`
+---
+
+## 2026-02-13 - US-011
+- Implemented `toBeHexadecimal` and `toBeArrayOfSize` matchers
+- Files changed: to-be-hexadecimal.ts, to-be-hexadecimal.spec.ts, to-be-array-of-size.ts, to-be-array-of-size.spec.ts, types.d.ts, index.ts, package.json, pnpm-lock.yaml, pnpm-workspace.yaml
+- **Learnings for future iterations:**
+  - On-save linter auto-converts `string.match` (Luau patterns) to `@rbxts/regexp` — use `RegExp` from `@rbxts/regexp` directly instead of `string.match`
+  - `@rbxts/regexp` was auto-added as dependency by linter — include package.json changes in commit
+  - Hex pattern: `RegExp("^#[a-fA-F0-9]{6}$")` and `RegExp("^#[a-fA-F0-9]{3}$")` — no `\b` (becomes control char in string literals)
+  - `toBeArrayOfSize`: uses `Array.isArray(actual)` from luau-polyfill + `actual.size() === expected`
+  - `determinePropertyMessage()` from `src/utils` useful for showing "length" property in error messages
 ---
