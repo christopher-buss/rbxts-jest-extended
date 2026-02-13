@@ -14,6 +14,7 @@ describe(".toEqualIgnoringWhitespace", () => {
 			'  SELECT * from TABLE   WHERE CONDITION = "5"  ',
 		);
 
+		// cspell:disable-next-line -- concatenated SQL without spaces
 		expect(SQL_QUERY).toEqualIgnoringWhitespace('SELECT*fromTABLEWHERECONDITION="5"');
 
 		expect("  hello   world  ").toEqualIgnoringWhitespace("hello world");

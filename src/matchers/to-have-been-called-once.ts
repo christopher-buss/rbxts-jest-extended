@@ -6,22 +6,10 @@ export function toHaveBeenCalledOnce(
 	this: jest.MatcherContext,
 	actual: unknown,
 ): jest.CustomMatcherResult {
-	const { matcherHint, printReceived, printWithType } = this.utils;
+	const { matcherHint, printReceived } = this.utils;
 
 	if (!isJestMockOrSpy(actual)) {
-		return {
-			message: () => {
-				return (
-					`${matcherHint(".toHaveBeenCalledOnce")}\n\n` +
-					`Matcher error: ${printReceived("received")} must be a mock or spy function\n\n${printWithType(
-						"Received",
-						actual,
-						printReceived,
-					)}`
-				);
-			},
-			pass: false,
-		};
+		return mockFailResult(this, actual);
 	}
 
 	const callCount = (actual as { mock: { calls: Array<unknown> } }).mock.calls.size();
@@ -37,5 +25,23 @@ export function toHaveBeenCalledOnce(
 						`  ${printReceived(callCount)} times`;
 		},
 		pass,
+	};
+}
+
+function mockFailResult(context: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
+	const { matcherHint, printReceived, printWithType } = context.utils;
+
+	return {
+		message: () => {
+			return (
+				`${matcherHint(".toHaveBeenCalledOnce")}\n\n` +
+				`Matcher error: ${printReceived("received")} must be a mock or spy function\n\n${printWithType(
+					"Received",
+					actual,
+					printReceived,
+				)}`
+			);
+		},
+		pass: false,
 	};
 }
