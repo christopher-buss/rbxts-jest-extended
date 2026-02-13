@@ -283,6 +283,7 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeWithin: (start: number, end: number) => R;
+	toEndWith: (suffix: string) => R;
 	/**
 	 * Use `.toEndWith` when checking if a `String` ends with a given `String`
 	 * suffix.
@@ -294,7 +295,18 @@ interface CustomMatchers<R> {
 	 * expect("hello world").never.toEndWith("hello");
 	 * ```
 	 */
-	toEndWith: (suffix: string) => R;
+	/**
+	 * Use `.toEqualCaseInsensitive` when checking if a string is equal (`===`)
+	 * to another ignoring the casing of both strings.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("HELLO WORLD").toEqualCaseInsensitive("hello world");
+	 * expect("hello").never.toEqualCaseInsensitive("world");
+	 * ```
+	 */
+	toEqualCaseInsensitive: (value: string) => R;
 	/**
 	 * Use `.toInclude` when checking if a `String` includes the given `String`
 	 * substring.
