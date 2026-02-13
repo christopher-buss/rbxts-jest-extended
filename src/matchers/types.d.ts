@@ -607,6 +607,22 @@ interface CustomMatchers<R> {
 	 */
 	toIncludeSameMembers: (members: ReadonlyArray<unknown>) => R;
 	/**
+	 * Use `.toIncludeSamePartialMembers` when checking if an `Array` contains
+	 * exactly the same partial members as a given set, in any order.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([{ foo: "bar", baz: "qux" }]).toIncludeSamePartialMembers([
+	 * 	{ foo: "bar" },
+	 * ]);
+	 * expect([{ a: 1 }, { b: 2 }]).never.toIncludeSamePartialMembers([
+	 * 	{ a: 1 },
+	 * ]);
+	 * ```
+	 */
+	toIncludeSamePartialMembers: (members: ReadonlyArray<unknown>) => R;
+	/**
 	 * Use `.toPartiallyContain` when checking if any array value matches the
 	 * partial member.
 	 *
