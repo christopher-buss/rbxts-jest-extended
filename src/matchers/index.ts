@@ -1,7 +1,11 @@
 export { fail } from "./fail";
 export { pass } from "./pass";
+export { toBeAfter } from "./to-be-after";
+export { toBeAfterOrEqualTo } from "./to-be-after-or-equal-to";
 export { toBeArray } from "./to-be-array";
 export { toBeArrayOfSize } from "./to-be-array-of-size";
+export { toBeBefore } from "./to-be-before";
+export { toBeBeforeOrEqualTo } from "./to-be-before-or-equal-to";
 export { toBeBetween } from "./to-be-between";
 export { toBeBoolean } from "./to-be-boolean";
 export { toBeDate } from "./to-be-date";

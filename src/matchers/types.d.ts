@@ -23,6 +23,29 @@ interface CustomMatchers<R> {
 	 */
 	pass: (message?: string) => R;
 	/**
+	 * Use `.toBeAfter` when checking if a `DateTime` occurs after `date`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(DateTime.now()).toBeAfter(yesterday);
+	 * expect(yesterday).never.toBeAfter(DateTime.now());
+	 * ```
+	 */
+	toBeAfter: (date: DateTime) => R;
+	/**
+	 * Use `.toBeAfterOrEqualTo` when checking if a `DateTime` equals to or
+	 * occurs after `date`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(DateTime.now()).toBeAfterOrEqualTo(yesterday);
+	 * expect(yesterday).never.toBeAfterOrEqualTo(DateTime.now());
+	 * ```
+	 */
+	toBeAfterOrEqualTo: (date: DateTime) => R;
+	/**
 	 * Use `.toBeArray` when checking if a value is an `Array`.
 	 *
 	 * @example
@@ -44,6 +67,29 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeArrayOfSize: (size: number) => R;
+	/**
+	 * Use `.toBeBefore` when checking if a `DateTime` occurs before `date`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(yesterday).toBeBefore(DateTime.now());
+	 * expect(DateTime.now()).never.toBeBefore(yesterday);
+	 * ```
+	 */
+	toBeBefore: (date: DateTime) => R;
+	/**
+	 * Use `.toBeBeforeOrEqualTo` when checking if a `DateTime` equals to or
+	 * occurs before `date`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(yesterday).toBeBeforeOrEqualTo(DateTime.now());
+	 * expect(DateTime.now()).never.toBeBeforeOrEqualTo(yesterday);
+	 * ```
+	 */
+	toBeBeforeOrEqualTo: (date: DateTime) => R;
 	/**
 	 * Use `.toBeBetween` when checking if a `DateTime` occurs between
 	 * `startDate` and `endDate` (inclusive).
