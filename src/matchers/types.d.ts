@@ -333,6 +333,18 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toContainKey: (key: string) => R;
+	/**
+	 * Use `.toContainKeys` when checking if an object has all of the provided
+	 * keys.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar", c: "baz" }).toContainKeys(["b", "c"]);
+	 * expect({ a: "foo" }).never.toContainKeys(["a", "d"]);
+	 * ```
+	 */
+	toContainKeys: (keys: ReadonlyArray<string>) => R;
 	toEndWith: (suffix: string) => R;
 	/**
 	 * Use `.toEndWith` when checking if a `String` ends with a given `String`
