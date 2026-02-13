@@ -308,6 +308,18 @@ interface CustomMatchers<R> {
 	 */
 	toEqualCaseInsensitive: (value: string) => R;
 	/**
+	 * Use `.toEqualIgnoringWhitespace` when checking if a `String` is equal
+	 * (`===`) to given `String` ignoring white-space.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("hello  world").toEqualIgnoringWhitespace("hello world");
+	 * expect("hello").never.toEqualIgnoringWhitespace("world");
+	 * ```
+	 */
+	toEqualIgnoringWhitespace: (value: string) => R;
+	/**
 	 * Use `.toInclude` when checking if a `String` includes the given `String`
 	 * substring.
 	 *

@@ -25,6 +25,7 @@ export { toBeTrue } from "./to-be-true";
 export { toBeWithin } from "./to-be-within";
 export { toEndWith } from "./to-end-with";
 export { toEqualCaseInsensitive } from "./to-equal-case-insensitive";
+export { toEqualIgnoringWhitespace } from "./to-equal-ignoring-whitespace";
 export { toInclude } from "./to-include";
 export { toIncludeMultiple } from "./to-include-multiple";
 export { toIncludeRepeated } from "./to-include-repeated";
