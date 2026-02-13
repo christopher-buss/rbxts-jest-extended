@@ -65,6 +65,17 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeNumber: () => R;
+	/**
+	 * Use `.toBeString` when checking if a value is a `string`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(name).toBeString();
+	 * expect(count).never.toBeString();
+	 * ```
+	 */
+	toBeString: () => R;
 	toBeTrue: () => R;
 }
 
