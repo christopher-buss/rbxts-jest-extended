@@ -1,5 +1,6 @@
 export { fail } from "./fail";
 export { pass } from "./pass";
+export { toBeArray } from "./to-be-array";
 export { toBeBoolean } from "./to-be-boolean";
 export { toBeFalse } from "./to-be-false";
 export { toBeFunction } from "./to-be-function";
