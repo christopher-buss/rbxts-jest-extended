@@ -31,6 +31,7 @@ export { toContainAnyKeys } from "./to-contain-any-keys";
 export { toContainKey } from "./to-contain-key";
 export { toContainKeys } from "./to-contain-keys";
 export { toContainValue } from "./to-contain-value";
+export { toContainValues } from "./to-contain-values";
 export { toEndWith } from "./to-end-with";
 export { toEqualCaseInsensitive } from "./to-equal-case-insensitive";
 export { toEqualIgnoringWhitespace } from "./to-equal-ignoring-whitespace";
