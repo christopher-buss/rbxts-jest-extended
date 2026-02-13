@@ -1,7 +1,27 @@
 import "@rbxts/jest-globals";
 
 interface CustomMatchers<R> {
-	toBeTrue(): R;
+	/**
+	 * Use `.pass` to explicitly force a test to pass with an optional message.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect().pass("this test passed");
+	 * ```
+	 */
+	pass: (message?: string) => R;
+	/**
+	 * Use `.toBeTrue` when checking a value is equal (`===`) to `true`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(isLoggedIn).toBeTrue();
+	 * expect(hasErrors).never.toBeTrue();
+	 * ```
+	 */
+	toBeTrue: () => R;
 }
 
 declare module "@rbxts/jest-globals" {
