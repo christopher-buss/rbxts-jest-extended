@@ -35,6 +35,8 @@
 - Lint `id-length` forbids single-char param names — use `value`/`element` instead of `n`/`a`
 - `sonar/no-nested-incdec` forbids `value++` inside expressions (e.g. arrow returns) — extract to `{ value += 1; }` block
 - Extract helper functions for matchers exceeding `max-lines-per-function` (30 lines) — place after exported function (hoisting works)
+- Getting object keys: `for (const [key] of actual as Map<string, unknown>)` — no `Object.keys()` in Luau
+- `key in obj` works after `typeIs(actual, "table")` guard — no `hasOwnProperty` needed
 
 ---
 
@@ -201,4 +203,15 @@
   - `toChangeTo` needed helper extraction (`originalStateResult`) to stay under `max-lines-per-function` (30 lines)
   - Linter auto-removes redundant type annotations on default params (e.g. `by: number = 1` → `by = 1`)
   - No BigInt in Luau — removed all BigInt tests and support from upstream
+---
+
+## 2026-02-13 - US-017
+- Implemented `toContainKey`, `toContainKeys`, `toContainAllKeys`, `toContainAnyKeys` matchers
+- Files changed: to-contain-key.ts, to-contain-key.spec.ts, to-contain-keys.ts, to-contain-keys.spec.ts, to-contain-all-keys.ts, to-contain-all-keys.spec.ts, to-contain-any-keys.ts, to-contain-any-keys.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `key in obj` works directly after `typeIs(actual, "table")` — no `hasOwnProperty` needed in Luau
+  - `toContainKeys` = every key present; `toContainAllKeys` = exact key match (count + contains); `toContainAnyKeys` = some key present
+  - `toContainAllKeys` uses `contains()` from `src/utils` with `this.equals`/`this["customTesters"]` for custom equality support
+  - Getting object keys in Luau: iterate `for (const [key] of actual as Map<string, unknown>)` — no `Object.keys()` available
+  - Helper function extraction needed for `toContainAllKeys` to stay under `max-lines-per-function` (30 lines)
 ---
