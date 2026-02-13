@@ -4,6 +4,7 @@ export { toBeArray } from "./to-be-array";
 export { toBeBoolean } from "./to-be-boolean";
 export { toBeEven } from "./to-be-even";
 export { toBeFalse } from "./to-be-false";
+export { toBeFinite } from "./to-be-finite";
 export { toBeFunction } from "./to-be-function";
 export { toBeInteger } from "./to-be-integer";
 export { toBeNegative } from "./to-be-negative";
