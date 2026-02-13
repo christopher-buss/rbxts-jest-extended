@@ -10,6 +10,7 @@ export { toBeFalse } from "./to-be-false";
 export { toBeFinite } from "./to-be-finite";
 export { toBeFrozen } from "./to-be-frozen";
 export { toBeFunction } from "./to-be-function";
+export { toBeHexadecimal } from "./to-be-hexadecimal";
 export { toBeInRange } from "./to-be-in-range";
 export { toBeInteger } from "./to-be-integer";
 export { toBeNegative } from "./to-be-negative";

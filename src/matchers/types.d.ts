@@ -138,6 +138,18 @@ interface CustomMatchers<R> {
 	 */
 	toBeFunction: () => R;
 	/**
+	 * Use `.toBeHexadecimal` when checking if a value is a valid HTML
+	 * hexadecimal color.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("#ECECEC").toBeHexadecimal();
+	 * expect("not-hex").never.toBeHexadecimal();
+	 * ```
+	 */
+	toBeHexadecimal: () => R;
+	/**
 	 * Use `.toBeInRange` when checking if an array has all elements in range
 	 * min (inclusive) and max (exclusive).
 	 *
