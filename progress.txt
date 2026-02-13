@@ -257,3 +257,15 @@
   - No `Set`/`Map` in test values — removed from upstream tests
   - ESLint segfaults when lint-staged invokes on individual files without warm cache — run `pnpm lint` before committing
 ---
+
+## 2026-02-13 - US-021
+- Implemented `toPartiallyContain`, `toIncludeAllPartialMembers`, `toIncludeSamePartialMembers` matchers
+- Files changed: to-partially-contain.ts, to-partially-contain.spec.ts, to-include-all-partial-members.ts, to-include-all-partial-members.spec.ts, to-include-same-partial-members.ts, to-include-same-partial-members.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - All three partial matchers use `containsEntry()` from `src/utils` to check individual key-value pairs
+  - Partial match = iterate entries of expected object via `for (const [key, val] of partial as Map<string, unknown>)`, check each with `containsEntry()`
+  - `toPartiallyContain`: single expected object, checks if any array element partially matches
+  - `toIncludeAllPartialMembers`: array of expected partials, every partial must match some array element
+  - `toIncludeSamePartialMembers`: same length + 1:1 matching (uses `remaining.remove(index)` pattern like `toIncludeSameMembers`)
+  - Linter auto-sorts types.d.ts alphabetically — JSDoc can get detached from declarations if inserted in wrong position
+---
