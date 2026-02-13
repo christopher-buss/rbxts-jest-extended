@@ -38,7 +38,7 @@
 		"pre-commit": "pnpm lint-staged"
 	},
 	"lint-staged": {
-		"*": "pnpm exec eslint --fix --cache --no-warn-ignored",
+		"*": "pnpm exec eslint --fix --no-warn-ignored",
 		"*.ts": [
 			"sh -c 'pnpm exec tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit'"
 		]

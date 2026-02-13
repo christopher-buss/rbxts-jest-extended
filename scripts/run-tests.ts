@@ -11,7 +11,7 @@ const OUT_DIR = join(ROOT, "out");
 const SRC_DIR = join(ROOT, "src");
 const args = process.argv.slice(2);
 
-async function getNewestMtime(directory: string, pattern = "**/*.ts"): Promise<number> {
+async function getNewestMtime(directory: string, pattern = "**/*.{ts,luau}"): Promise<number> {
 	let newest = 0;
 
 	for await (const path of glob(pattern, { cwd: directory })) {
