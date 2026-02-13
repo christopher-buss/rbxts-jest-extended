@@ -23,3 +23,6 @@ export { toBePositive } from "./to-be-positive";
 export { toBeString } from "./to-be-string";
 export { toBeTrue } from "./to-be-true";
 export { toBeWithin } from "./to-be-within";
+export { toEndWith } from "./to-end-with";
+export { toInclude } from "./to-include";
+export { toStartWith } from "./to-start-with";

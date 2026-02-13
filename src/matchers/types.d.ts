@@ -283,6 +283,42 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeWithin: (start: number, end: number) => R;
+	/**
+	 * Use `.toEndWith` when checking if a `String` ends with a given `String`
+	 * suffix.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("hello world").toEndWith("world");
+	 * expect("hello world").never.toEndWith("hello");
+	 * ```
+	 */
+	toEndWith: (suffix: string) => R;
+	/**
+	 * Use `.toInclude` when checking if a `String` includes the given `String`
+	 * substring.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("hello world").toInclude("llo");
+	 * expect("hello world").never.toInclude("foo");
+	 * ```
+	 */
+	toInclude: (substring: string) => R;
+	/**
+	 * Use `.toStartWith` when checking if a `String` starts with a given
+	 * `String` prefix.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect("hello world").toStartWith("hello");
+	 * expect("hello world").never.toStartWith("world");
+	 * ```
+	 */
+	toStartWith: (prefix: string) => R;
 }
 
 declare module "@rbxts/jest-globals" {
