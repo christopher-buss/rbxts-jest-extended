@@ -335,6 +335,18 @@ interface CustomMatchers<R> {
 	 */
 	toContainAllKeys: (keys: ReadonlyArray<string>) => R;
 	/**
+	 * Use `.toContainAnyKeys` when checking if an object contains at least one
+	 * of the provided keys.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ name: "Steve", age: 37 }).toContainAnyKeys(["name"]);
+	 * expect({ name: "Steve" }).never.toContainAnyKeys(["occupation"]);
+	 * ```
+	 */
+	toContainAnyKeys: (keys: ReadonlyArray<string>) => R;
+	/**
 	 * Use `.toContainKey` when checking if an object contains the provided key.
 	 *
 	 * @example
