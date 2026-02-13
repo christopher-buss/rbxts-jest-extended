@@ -323,6 +323,23 @@ interface CustomMatchers<R> {
 	 */
 	toChangeTo: (checker: () => unknown, to: unknown) => R;
 	/**
+	 * Use `.toContainAllEntries` when checking if an object only contains all
+	 * of the provided entries.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar" }).toContainAllEntries([
+	 * 	["a", "foo"],
+	 * 	["b", "bar"],
+	 * ]);
+	 * expect({ a: "foo", b: "bar" }).never.toContainAllEntries([
+	 * 	["a", "foo"],
+	 * ]);
+	 * ```
+	 */
+	toContainAllEntries: (entries: ReadonlyArray<readonly [string, unknown]>) => R;
+	/**
 	 * Use `.toContainAllKeys` when checking if an object only contains all of
 	 * the provided keys.
 	 *
@@ -347,6 +364,24 @@ interface CustomMatchers<R> {
 	 */
 	toContainAllValues: (values: ReadonlyArray<unknown>) => R;
 	/**
+	 * Use `.toContainAnyEntries` when checking if an object contains at least
+	 * one of the provided entries.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar" }).toContainAnyEntries([
+	 * 	["a", "foo"],
+	 * 	["c", "baz"],
+	 * ]);
+	 * expect({ a: "foo" }).never.toContainAnyEntries([
+	 * 	["b", "bar"],
+	 * 	["c", "baz"],
+	 * ]);
+	 * ```
+	 */
+	toContainAnyEntries: (entries: ReadonlyArray<readonly [string, unknown]>) => R;
+	/**
 	 * Use `.toContainAnyKeys` when checking if an object contains at least one
 	 * of the provided keys.
 	 *
@@ -370,6 +405,36 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toContainAnyValues: (values: ReadonlyArray<unknown>) => R;
+	/**
+	 * Use `.toContainEntries` when checking if an object contains all of the
+	 * provided entries.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar" }).toContainEntries([
+	 * 	["a", "foo"],
+	 * 	["b", "bar"],
+	 * ]);
+	 * expect({ a: "foo" }).never.toContainEntries([
+	 * 	["a", "foo"],
+	 * 	["b", "bar"],
+	 * ]);
+	 * ```
+	 */
+	toContainEntries: (entries: ReadonlyArray<readonly [string, unknown]>) => R;
+	/**
+	 * Use `.toContainEntry` when checking if an object contains the provided
+	 * entry.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "foo", b: "bar" }).toContainEntry(["a", "foo"]);
+	 * expect({ a: "foo" }).never.toContainEntry(["a", "bar"]);
+	 * ```
+	 */
+	toContainEntry: (entry: readonly [string, unknown]) => R;
 	/**
 	 * Use `.toContainKey` when checking if an object contains the provided key.
 	 *
