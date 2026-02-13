@@ -45,6 +45,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeBoolean: () => R;
 	/**
+	 * Use `.toBeEven` when checking if a value is an even `Number`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(value).toBeEven();
+	 * expect(oddNumber).never.toBeEven();
+	 * ```
+	 */
+	toBeEven: () => R;
+	/**
 	 * Use `.toBeFalse` when checking a value is equal (`===`) to `false`.
 	 *
 	 * @example

@@ -2,6 +2,7 @@ export { fail } from "./fail";
 export { pass } from "./pass";
 export { toBeArray } from "./to-be-array";
 export { toBeBoolean } from "./to-be-boolean";
+export { toBeEven } from "./to-be-even";
 export { toBeFalse } from "./to-be-false";
 export { toBeFunction } from "./to-be-function";
 export { toBeNumber } from "./to-be-number";
