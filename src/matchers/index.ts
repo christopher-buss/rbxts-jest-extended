@@ -26,6 +26,7 @@ export { toBeWithin } from "./to-be-within";
 export { toChange } from "./to-change";
 export { toChangeBy } from "./to-change-by";
 export { toChangeTo } from "./to-change-to";
+export { toContainAllKeys } from "./to-contain-all-keys";
 export { toContainKey } from "./to-contain-key";
 export { toContainKeys } from "./to-contain-keys";
 export { toEndWith } from "./to-end-with";

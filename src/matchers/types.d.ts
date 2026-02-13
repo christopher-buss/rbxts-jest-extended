@@ -323,6 +323,18 @@ interface CustomMatchers<R> {
 	 */
 	toChangeTo: (checker: () => unknown, to: unknown) => R;
 	/**
+	 * Use `.toContainAllKeys` when checking if an object only contains all of
+	 * the provided keys.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect({ a: "hello", b: "world" }).toContainAllKeys(["a", "b"]);
+	 * expect({ a: "hello", b: "world" }).never.toContainAllKeys(["a"]);
+	 * ```
+	 */
+	toContainAllKeys: (keys: ReadonlyArray<string>) => R;
+	/**
 	 * Use `.toContainKey` when checking if an object contains the provided key.
 	 *
 	 * @example
