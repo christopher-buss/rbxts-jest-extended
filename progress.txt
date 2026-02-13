@@ -153,3 +153,13 @@
   - `find(pattern, 1, true)` does plain text substring search (no Luau pattern matching)
   - Lint `sonar/no-duplicate-string` fires on 4+ repeated string literals in specs — extract to a const
 ---
+
+## 2026-02-13 - US-013
+- Implemented `toIncludeMultiple` and `toIncludeRepeated` matchers
+- Files changed: to-include-multiple.ts, to-include-multiple.spec.ts, to-include-repeated.ts, to-include-repeated.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `toIncludeMultiple` uses `every()` + `find(value, 1, true)` for plain substring checks
+  - `toIncludeRepeated` counts occurrences via iterative `find()` loop — no RegExp needed
+  - Extract helper (`countOccurrences`) to keep exported function under `max-lines-per-function` (30 lines)
+  - Linter moves non-exported functions after exported ones (`perfectionist/sort-modules`)
+---
