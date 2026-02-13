@@ -8,6 +8,7 @@ export { toBeEmptyObject } from "./to-be-empty-object";
 export { toBeEven } from "./to-be-even";
 export { toBeFalse } from "./to-be-false";
 export { toBeFinite } from "./to-be-finite";
+export { toBeFrozen } from "./to-be-frozen";
 export { toBeFunction } from "./to-be-function";
 export { toBeInRange } from "./to-be-in-range";
 export { toBeInteger } from "./to-be-integer";

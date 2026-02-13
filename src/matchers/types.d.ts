@@ -116,6 +116,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeFinite: () => R;
 	/**
+	 * Use `.toBeFrozen` when checking if an object is frozen.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(table.freeze(config)).toBeFrozen();
+	 * expect(mutableObj).never.toBeFrozen();
+	 * ```
+	 */
+	toBeFrozen: () => R;
+	/**
 	 * Use `.toBeFunction` when checking if a value is a `function`.
 	 *
 	 * @example
