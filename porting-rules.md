@@ -33,7 +33,7 @@ Rules for porting each jest-extended matcher to roblox-ts.
   count)
 - Test titles start with "should"
 - `.not.` → `.never.` in describe blocks and test descriptions
-- `toThrowErrorMatchingSnapshot()` → `toThrow("matcherName")`
+- `toThrowErrorMatchingSnapshot()` is supported — use as-is
 - Remove JS-only test values: Symbol, BigInt, generators, Set/Map iterables,
   `new Boolean()`
 - `0` is truthy in Luau — remove from falsy-value test lists
