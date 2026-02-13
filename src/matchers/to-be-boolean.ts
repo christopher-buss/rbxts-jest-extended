@@ -3,7 +3,7 @@ import type { jest } from "@rbxts/jest-globals";
 export function toBeBoolean(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeOf(actual) === "boolean";
+	const pass = typeIs(actual, "boolean");
 
 	return {
 		message: () => {

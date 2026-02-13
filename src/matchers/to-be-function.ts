@@ -3,7 +3,7 @@ import type { jest } from "@rbxts/jest-globals";
 export function toBeFunction(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeOf(actual) === "function";
+	const pass = typeIs(actual, "function");
 
 	return {
 		message: () => {

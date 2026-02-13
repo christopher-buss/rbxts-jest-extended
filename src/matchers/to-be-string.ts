@@ -3,7 +3,7 @@ import type { jest } from "@rbxts/jest-globals";
 export function toBeString(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
-	const pass = typeOf(actual) === "string";
+	const pass = typeIs(actual, "string");
 
 	return {
 		message: () => {

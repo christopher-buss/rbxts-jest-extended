@@ -3,7 +3,7 @@ import type { jest } from "@rbxts/jest-globals";
 export function toBeEven(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeOf(actual) === "number" && (actual as number) % 2 === 0;
+	const pass = typeIs(actual, "number") && actual % 2 === 0;
 
 	return {
 		message: () => {

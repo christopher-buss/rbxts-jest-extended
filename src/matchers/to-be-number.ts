@@ -3,7 +3,7 @@ import type { jest } from "@rbxts/jest-globals";
 export function toBeNumber(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeOf(actual) === "number";
+	const pass = typeIs(actual, "number");
 
 	return {
 		message: () => {
