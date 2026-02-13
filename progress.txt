@@ -24,6 +24,10 @@
 - Lint forbids single-use type parameters (`ts/no-unnecessary-type-parameters`) — use `ReadonlyArray<unknown>` not `<E>(members: ReadonlyArray<E>)`
 - On-save linter auto-converts `string.match` to `@rbxts/regexp` — use `RegExp` from `@rbxts/regexp` directly for regex patterns
 - `\b` in string literal = backspace control char → don't use `\b` in RegExp strings (use `^...$` anchors instead)
+- String `startsWith`: `actual.sub(1, expected.size()) === expected` (no polyfill needed)
+- String `endsWith`: `expected === "" || actual.sub(-expected.size()) === expected` (guard empty — `sub(-0)` returns whole string)
+- String `includes`: `actual.find(expected, 1, true)[0] !== undefined` (plain find, no pattern matching)
+- Lint `sonar/no-duplicate-string` fires on 4+ repeated literals in tests — extract to a `const`
 
 ---
 
@@ -138,4 +142,14 @@
   - Hex pattern: `RegExp("^#[a-fA-F0-9]{6}$")` and `RegExp("^#[a-fA-F0-9]{3}$")` — no `\b` (becomes control char in string literals)
   - `toBeArrayOfSize`: uses `Array.isArray(actual)` from luau-polyfill + `actual.size() === expected`
   - `determinePropertyMessage()` from `src/utils` useful for showing "length" property in error messages
+---
+
+## 2026-02-13 - US-012
+- Implemented `toStartWith`, `toEndWith`, `toInclude` matchers
+- Files changed: to-start-with.ts, to-start-with.spec.ts, to-end-with.ts, to-end-with.spec.ts, to-include.ts, to-include.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - String `startsWith`/`endsWith` don't exist in roblox-ts — use `sub()` comparisons
+  - `sub(-0)` returns whole string (Luau treats -0 as 0) — guard `endsWith` with `expected === ""` check
+  - `find(pattern, 1, true)` does plain text substring search (no Luau pattern matching)
+  - Lint `sonar/no-duplicate-string` fires on 4+ repeated string literals in specs — extract to a const
 ---

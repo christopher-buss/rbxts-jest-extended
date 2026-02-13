@@ -218,7 +218,7 @@
 				"Tests pass (pnpm test)"
 			],
 			"priority": 12,
-			"passes": false,
+			"passes": true,
 			"notes": "Implement each matcher one at a time. Per matcher: impl + spec + types + exports → typecheck → lint → test → commit. Use semantic commits with matcher name as scope, e.g. feat(pass): add pass matcher. Then start next matcher."
 		},
 		{
