@@ -100,6 +100,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeObject: () => R;
 	/**
+	 * Use `.toBeOdd` when checking if a value is an odd `Number`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(value).toBeOdd();
+	 * expect(evenNumber).never.toBeOdd();
+	 * ```
+	 */
+	toBeOdd: () => R;
+	/**
 	 * Use `.toBeString` when checking if a value is a `string`.
 	 *
 	 * @example
