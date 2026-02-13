@@ -23,26 +23,6 @@ interface CustomMatchers<R> {
 	 */
 	pass: (message?: string) => R;
 	/**
-	 * Use `.toBeTrue` when checking a value is equal (`===`) to `true`.
-	 *
-	 * @example
-	 *
-	 * ```ts
-	 * expect(isLoggedIn).toBeTrue();
-	 * expect(hasErrors).never.toBeTrue();
-	 * ```
-	 */
-	/**
-	 * Use `.toBeFalse` when checking a value is equal (`===`) to `false`.
-	 *
-	 * @example
-	 *
-	 * ```ts
-	 * expect(hasErrors).toBeFalse();
-	 * expect(isLoggedIn).never.toBeFalse();
-	 * ```
-	 */
-	/**
 	 * Use `.toBeBoolean` when checking if a value is a `boolean`.
 	 *
 	 * @example
@@ -53,7 +33,28 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeBoolean: () => R;
+	/**
+	 * Use `.toBeFalse` when checking a value is equal (`===`) to `false`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(hasErrors).toBeFalse();
+	 * expect(isLoggedIn).never.toBeFalse();
+	 * ```
+	 */
 	toBeFalse: () => R;
+	/**
+	 * Use `.toBeFunction` when checking if a value is a `function`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(onClick).toBeFunction();
+	 * expect(value).never.toBeFunction();
+	 * ```
+	 */
+	toBeFunction: () => R;
 	/**
 	 * Use `.toBeNumber` when checking if a value is a `number`.
 	 *
@@ -76,6 +77,16 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeString: () => R;
+	/**
+	 * Use `.toBeTrue` when checking a value is equal (`===`) to `true`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(isLoggedIn).toBeTrue();
+	 * expect(hasErrors).never.toBeTrue();
+	 * ```
+	 */
 	toBeTrue: () => R;
 }
 
