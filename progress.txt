@@ -28,6 +28,8 @@
 - String `endsWith`: `expected === "" || actual.sub(-expected.size()) === expected` (guard empty — `sub(-0)` returns whole string)
 - String `includes`: `actual.find(expected, 1, true)[0] !== undefined` (plain find, no pattern matching)
 - Lint `sonar/no-duplicate-string` fires on 4+ repeated literals in tests — extract to a `const`
+- `str.gsub("%s+", "")` strips whitespace — returns LuaTuple, destructure: `const [result] = str.gsub(...)`
+- `str.lower()` / `str.upper()` for case conversion — native Luau string methods
 
 ---
 
@@ -162,4 +164,14 @@
   - `toIncludeRepeated` counts occurrences via iterative `find()` loop — no RegExp needed
   - Extract helper (`countOccurrences`) to keep exported function under `max-lines-per-function` (30 lines)
   - Linter moves non-exported functions after exported ones (`perfectionist/sort-modules`)
+---
+
+## 2026-02-13 - US-014
+- Implemented `toEqualCaseInsensitive` and `toEqualIgnoringWhitespace` matchers
+- Files changed: to-equal-case-insensitive.ts, to-equal-case-insensitive.spec.ts, to-equal-ignoring-whitespace.ts, to-equal-ignoring-whitespace.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `toEqualCaseInsensitive`: `actual.lower() === expected.lower()` — Luau strings have `.lower()` method
+  - `toEqualIgnoringWhitespace`: use `str.gsub("%s+", "")` to strip all whitespace — returns LuaTuple, destructure with `const [result] = ...`
+  - No `jest-diff` available — simplified error message for whitespace matcher (no inline diff highlighting)
+  - `gsub` with Luau patterns is not auto-converted by linter (unlike `string.match`)
 ---
