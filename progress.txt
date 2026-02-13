@@ -328,3 +328,14 @@
   - DateTime values are always valid in Roblox (no `new Date('invalid')` equivalent) — `toBeDate` and `toBeValidDate` have identical logic, differ only in error messages
   - No `NaN` date concept — removed invalid date test cases from upstream
 ---
+
+## 2026-02-13 - US-027
+- Implemented `toBeAfter`, `toBeBefore`, `toBeAfterOrEqualTo`, `toBeBeforeOrEqualTo` matchers
+- Files changed: to-be-after.ts, to-be-after.spec.ts, to-be-before.ts, to-be-before.spec.ts, to-be-after-or-equal-to.ts, to-be-after-or-equal-to.spec.ts, to-be-before-or-equal-to.ts, to-be-before-or-equal-to.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - All four DateTime comparison matchers follow identical pattern: `typeOf(actual) === "DateTime"` + `UnixTimestampMillis` comparison
+  - `toBeAfter` = `>`, `toBeBefore` = `<`, `toBeAfterOrEqualTo` = `>=`, `toBeBeforeOrEqualTo` = `<=`
+  - Linter auto-sorts types.d.ts alphabetically — inserting new types can detach JSDoc from existing entries (fix manually)
+  - lint-staged ESLint segfaults are non-deterministic on Windows — retrying often succeeds
+  - Describe block names exceeding 30 chars need `eslint-disable-next-line id-length` comment
+---
