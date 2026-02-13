@@ -17,14 +17,24 @@ describe(".toBeOdd", () => {
 		expect(-3).toBeOdd();
 	});
 
-	it.each([[2], [true], [false], ["string"], [{}], [[]], [undefined], [tonumber("nan")]])(
-		"should fail when given a non-odd value: %s",
-		(given) => {
-			expect.assertions(1);
+	it.each([
+		[0],
+		[2],
+		[true],
+		[false],
+		["string"],
+		[{}],
+		[[]],
+		[undefined],
+		[tonumber("nan")],
+		[math.huge],
+		[-math.huge],
+		[() => {}],
+	])("should fail when given a non-odd value: %s", (given) => {
+		expect.assertions(1);
 
-			expect(given).never.toBeOdd();
-		},
-	);
+		expect(given).never.toBeOdd();
+	});
 
 	it("should fail when given an even number", () => {
 		expect.assertions(2);

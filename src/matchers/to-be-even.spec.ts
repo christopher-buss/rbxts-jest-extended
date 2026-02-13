@@ -23,14 +23,23 @@ describe(".toBeEven", () => {
 		expect(-4).toBeEven();
 	});
 
-	it.each([[1], [true], [false], ["string"], [{}], [[]], [undefined], [tonumber("nan")]])(
-		"should fail when given a non-even value: %s",
-		(given) => {
-			expect.assertions(1);
+	it.each([
+		[1],
+		[true],
+		[false],
+		["string"],
+		[{}],
+		[[]],
+		[undefined],
+		[tonumber("nan")],
+		[math.huge],
+		[-math.huge],
+		[() => {}],
+	])("should fail when given a non-even value: %s", (given) => {
+		expect.assertions(1);
 
-			expect(given).never.toBeEven();
-		},
-	);
+		expect(given).never.toBeEven();
+	});
 
 	it("should fail when given an odd number", () => {
 		expect.assertions(2);

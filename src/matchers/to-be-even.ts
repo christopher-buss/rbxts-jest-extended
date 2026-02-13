@@ -1,9 +1,10 @@
 import type { jest } from "@rbxts/jest-globals";
+import { Number } from "@rbxts/luau-polyfill";
 
 export function toBeEven(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeIs(actual, "number") && actual % 2 === 0;
+	const pass = Number.isFinite(actual) && actual % 2 === 0;
 
 	return {
 		message: () => {
