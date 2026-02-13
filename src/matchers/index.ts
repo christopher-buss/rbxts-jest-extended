@@ -29,4 +29,7 @@ export { toEqualIgnoringWhitespace } from "./to-equal-ignoring-whitespace";
 export { toInclude } from "./to-include";
 export { toIncludeMultiple } from "./to-include-multiple";
 export { toIncludeRepeated } from "./to-include-repeated";
+export { toSatisfy } from "./to-satisfy";
+export { toSatisfyAll } from "./to-satisfy-all";
+export { toSatisfyAny } from "./to-satisfy-any";
 export { toStartWith } from "./to-start-with";

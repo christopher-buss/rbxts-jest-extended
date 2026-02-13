@@ -356,6 +356,43 @@ interface CustomMatchers<R> {
 	 */
 	toIncludeRepeated: (substring: string, times: number) => R;
 	/**
+	 * Use `.toSatisfy` when you want to use a custom matcher by supplying a
+	 * predicate function that returns a `Boolean`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(2).toSatisfy((n) => n === 2);
+	 * expect(3).never.toSatisfy((n) => n === 2);
+	 * ```
+	 */
+	toSatisfy: (predicate: (x: unknown) => boolean) => R;
+	/**
+	 * Use `.toSatisfyAll` when you want to use a custom matcher by supplying a
+	 * predicate function that returns a `Boolean` for all values in an array.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([1, 3, 5, 7]).toSatisfyAll((n) => n % 2 === 1);
+	 * expect([1, 3, 4, 5]).never.toSatisfyAll((n) => n % 2 === 1);
+	 * ```
+	 */
+	toSatisfyAll: (predicate: (x: unknown) => boolean) => R;
+	/**
+	 * Use `.toSatisfyAny` when you want to use a custom matcher by supplying a
+	 * predicate function that returns `true` for any matching value in an
+	 * array.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([2, 3, 6, 8]).toSatisfyAny((n) => n % 2 === 1);
+	 * expect([2, 4, 6, 8]).never.toSatisfyAny((n) => n % 2 === 1);
+	 * ```
+	 */
+	toSatisfyAny: (predicate: (x: unknown) => boolean) => R;
+	/**
 	 * Use `.toStartWith` when checking if a `String` starts with a given
 	 * `String` prefix.
 	 *
