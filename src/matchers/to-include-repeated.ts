@@ -8,25 +8,7 @@ export function toIncludeRepeated(
 ): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
-	let pass = false;
-
-	if (typeIs(actual, "string")) {
-		let count = 0;
-		let startPosition = 1;
-
-		for (;;) {
-			const [foundPosition] = actual.find(expected, startPosition, true);
-
-			if (foundPosition === undefined) {
-				break;
-			}
-
-			count++;
-			startPosition = foundPosition + 1;
-		}
-
-		pass = count === occurrences;
-	}
+	const pass = typeIs(actual, "string") && countOccurrences(actual, expected) === occurrences;
 
 	return {
 		message: () => {
@@ -44,4 +26,22 @@ export function toIncludeRepeated(
 		},
 		pass,
 	};
+}
+
+function countOccurrences(haystack: string, needle: string): number {
+	let count = 0;
+	let startPosition = 1;
+
+	for (;;) {
+		const [foundPosition] = haystack.find(needle, startPosition, true);
+
+		if (foundPosition === undefined) {
+			break;
+		}
+
+		count++;
+		startPosition = foundPosition + 1;
+	}
+
+	return count;
 }
