@@ -32,6 +32,17 @@ interface CustomMatchers<R> {
 	 * expect(hasErrors).never.toBeTrue();
 	 * ```
 	 */
+	/**
+	 * Use `.toBeFalse` when checking a value is equal (`===`) to `false`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(hasErrors).toBeFalse();
+	 * expect(isLoggedIn).never.toBeFalse();
+	 * ```
+	 */
+	toBeFalse: () => R;
 	toBeTrue: () => R;
 }
 
