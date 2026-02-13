@@ -23,6 +23,7 @@ export { toBeOneOf } from "./to-be-one-of";
 export { toBePositive } from "./to-be-positive";
 export { toBeString } from "./to-be-string";
 export { toBeTrue } from "./to-be-true";
+export { toBeValidDate } from "./to-be-valid-date";
 export { toBeWithin } from "./to-be-within";
 export { toChange } from "./to-change";
 export { toChangeBy } from "./to-change-by";

@@ -283,6 +283,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeTrue: () => R;
 	/**
+	 * Use `.toBeValidDate` when checking if a value is a valid `DateTime`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(DateTime.now()).toBeValidDate();
+	 * expect("not a date").never.toBeValidDate();
+	 * ```
+	 */
+	toBeValidDate: () => R;
+	/**
 	 * Use `.toBeWithin` when checking if a number is in between the given
 	 * bounds of: start (inclusive) and end (exclusive).
 	 *
