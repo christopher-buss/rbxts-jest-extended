@@ -24,10 +24,18 @@ describe(".toBeObject", () => {
 			expect(false).toBeObject();
 		}).toThrow("toBeObject");
 	});
+
+	it("should fail when given a non-empty array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect([1, 2, 3]).toBeObject();
+		}).toThrow("toBeObject");
+	});
 });
 
 describe(".never.toBeObject", () => {
-	it.each([[false], [""], [0], [undefined], [tonumber("nan")]])(
+	it.each([[false], [""], [0], [undefined], [tonumber("nan")], [[1, 2, 3]]])(
 		"should pass when not given an object: %s",
 		(given) => {
 			expect.assertions(1);

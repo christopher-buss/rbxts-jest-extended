@@ -1,0 +1,63 @@
+## Codebase Patterns
+
+- Source snapshots live in `src/matchers/__snapshots__/*.snap.luau` — the build copies them to `out/`
+- Snapshot files use Luau format with `[=[...]=]` string delimiters
+- `out/` is gitignored; `src/matchers/__snapshots__/` is committed
+- Pre-commit hook runs eslint fix + typecheck via lint-staged automatically
+- `toBeBoolean` uses `typeOf(actual) === "boolean"` — no `instanceof Boolean` in Luau
+- Remove self-compare expressions (`1 === 1`) from tests — lint forbids them
+- Use `tonumber("nan")` to get NaN in tests (lint forbids `0/0`)
+- Always add types.d.ts + index.ts export before writing spec files (hook typechecks on write)
+- Lint requires exported functions before non-exported (`perfectionist/sort-modules`)
+- Lint requires `Array<T>` not `T[]` (`ts/array-type`)
+- Lint requires braces on all `if` blocks (`curly`)
+- `toBeObject` = `typeIs(actual, "table") && !isNonEmptyArray()` — empty tables pass as both object and array
+- luau-polyfill `Array.isArray({})` returns `true` — guard with `next(value)[0] !== undefined` before calling it
+- ESLint `ts/no-unnecessary-condition` fires on `next(value)[0] !== undefined` — suppress with eslint-disable comment
+- `toBeArray` = `typeIs(actual, "table")` + verify all keys are numbers and count matches `#t`
+
+---
+
+## 2026-02-13 - US-001
+- Implemented `fail` matcher (pass was already done in previous commit)
+- Fixed pre-existing snapshot mismatch in pass.spec ("never" vs "not")
+- Files changed: fail.ts, fail.spec.ts, fail.spec.snap.luau, pass.spec.snap.luau, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `fail` is exact inverse of `pass` — always returns `pass: false`
+  - Snapshot files in `src/matchers/__snapshots__/` must match test strings exactly
+  - The test runner auto-rebuilds (`dev:build`) when source is newer than build output
+  - `toThrowErrorMatchingSnapshot()` writes snapshots on first run, fails on mismatch after
+---
+
+## 2026-02-13 - US-002
+- Implemented `toBeFalse` and `toBeBoolean` matchers
+- Files changed: to-be-false.ts, to-be-false.spec.ts, to-be-boolean.ts, to-be-boolean.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `toBeBoolean` uses `typeOf(actual) === "boolean"` — no `instanceof Boolean` in Luau
+  - Lint forbids self-compare (`1 === 1`) — remove "boolean expression" tests from upstream
+  - Remove `new Boolean()` tests (no boxed primitives in Luau)
+---
+
+## 2026-02-13 - US-003
+- Implemented `toBeNumber`, `toBeString`, `toBeFunction` matchers
+- Files changed: to-be-number.ts, to-be-number.spec.ts, to-be-string.ts, to-be-string.spec.ts, to-be-function.ts, to-be-function.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - Simple type-check matchers all follow same pattern: `typeOf(actual) === "typename"`
+  - Use `tonumber("nan")` to get NaN in tests (lint forbids `0/0` self-compare)
+  - No `instanceof String` / boxed primitives in Luau — just `typeOf` check
+  - Always add types.d.ts + index.ts export before writing spec (hook typechecks on write)
+---
+
+## 2026-02-13 - US-004
+- Implemented `toBeObject` and `toBeArray` matchers
+- Fixed `toBeObject` to exclude non-empty arrays using `Array.isArray()` from `@rbxts/luau-polyfill`
+- Added `isNonEmptyArray()` helper: checks `next(value)[0] !== undefined` before `Array.isArray()`
+- Files changed: to-be-object.ts, to-be-object.spec.ts, to-be-array.ts, to-be-array.spec.ts, types.d.ts, index.ts
+- **Learnings for future iterations:**
+  - `toBeObject` uses `typeIs(actual, "table") && !isNonEmptyArray(actual)` — excludes arrays but allows empty tables
+  - luau-polyfill `Array.isArray({})` returns `true` (empty table = array in polyfill) — must guard with `next()` check
+  - `toBeArray` uses `Array.isArray()` from polyfill directly (empty tables passing as arrays is fine)
+  - Lint: export functions must come before non-exported (`perfectionist/sort-modules`)
+  - Lint: use `Array<T>` not `T[]`, braces on all `if` blocks
+  - Empty tables `{}` pass both `toBeObject` and `toBeArray` (can't distinguish in Luau)
+---

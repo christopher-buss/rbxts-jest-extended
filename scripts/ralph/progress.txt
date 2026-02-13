@@ -1,3 +1,20 @@
 # Ralph Progress Log
 Started: Thu, Feb 12, 2026  3:04:57 PM
+
+## Codebase Patterns
+- `@rbxts/luau-polyfill` provides `Array.isArray()` but it treats empty tables as arrays — if you need empty tables to pass as objects, guard with `next(value)[0] !== undefined` before calling `Array.isArray()`
+- ESLint `ts/no-unnecessary-condition` fires on `next(value)[0] !== undefined` checks — suppress with eslint-disable comment explaining Luau table ambiguity
+- `eslint_d` daemon can cache stale type info — if you see phantom errors that don't match `pnpm typecheck`, restart with `pnpm exec eslint_d restart` and delete `.eslintcache`
+---
+
+## 2026-02-13 - US-004 (fix)
+- Fixed toBeObject to exclude non-empty arrays using `Array.isArray()` from `@rbxts/luau-polyfill`
+- Empty tables still pass as objects since Luau can't distinguish `{}` as array vs object
+- Added `isNonEmptyArray()` helper that checks `next(value)[0] !== undefined` before `Array.isArray()`
+- Added test cases for array exclusion in to-be-object.spec.ts
+- Files changed: src/matchers/to-be-object.ts, src/matchers/to-be-object.spec.ts
+- **Learnings for future iterations:**
+  - luau-polyfill `Array.isArray({})` returns `true` — empty tables are always "arrays" in the polyfill
+  - When matching upstream JS behavior, remember Luau tables are both arrays and objects — empty table edge case needs special handling
+  - Always check the reference impl at `reference/jest-extended/src/matchers/<camelCase>/` for the exact logic
 ---
