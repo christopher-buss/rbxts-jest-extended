@@ -531,6 +531,30 @@ interface CustomMatchers<R> {
 	 */
 	toInclude: (substring: string) => R;
 	/**
+	 * Use `.toIncludeAllMembers` when checking if an `Array` contains all of
+	 * the same members of a given set.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([1, 2, 3]).toIncludeAllMembers([2, 1, 3]);
+	 * expect([1, 2, 3]).never.toIncludeAllMembers([4, 5, 6]);
+	 * ```
+	 */
+	toIncludeAllMembers: (members: ReadonlyArray<unknown>) => R;
+	/**
+	 * Use `.toIncludeAnyMembers` when checking if an `Array` contains any of
+	 * the members of a given set.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([1, 2, 3]).toIncludeAnyMembers([2, 3, 4]);
+	 * expect([1, 2, 3]).never.toIncludeAnyMembers([4, 5, 6]);
+	 * ```
+	 */
+	toIncludeAnyMembers: (members: ReadonlyArray<unknown>) => R;
+	/**
 	 * Use `.toIncludeMultiple` when checking if a `String` includes all of the
 	 * given substrings.
 	 *
@@ -554,6 +578,18 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toIncludeRepeated: (substring: string, times: number) => R;
+	/**
+	 * Use `.toIncludeSameMembers` when checking if two arrays contain equal
+	 * values, in any order.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect([1, 2, 3]).toIncludeSameMembers([3, 1, 2]);
+	 * expect([1, 2, 3]).never.toIncludeSameMembers([1, 2]);
+	 * ```
+	 */
+	toIncludeSameMembers: (members: ReadonlyArray<unknown>) => R;
 	/**
 	 * Use `.toSatisfy` when you want to use a custom matcher by supplying a
 	 * predicate function that returns a `Boolean`.
