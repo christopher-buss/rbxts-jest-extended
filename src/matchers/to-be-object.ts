@@ -1,9 +1,10 @@
 import type { jest } from "@rbxts/jest-globals";
+import { Array } from "@rbxts/luau-polyfill";
 
 export function toBeObject(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeIs(actual, "table");
+	const pass = typeIs(actual, "table") && !Array.isArray(actual);
 
 	return {
 		message: () => {
