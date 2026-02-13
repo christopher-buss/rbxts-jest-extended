@@ -283,6 +283,45 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeWithin: (start: number, end: number) => R;
+	/**
+	 * Use `.toChange` when checking if a value has changed after calling a
+	 * mutator function.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * let count = 0;
+	 * expect(() => count++).toChange(() => count);
+	 * expect(() => {}).never.toChange(() => count);
+	 * ```
+	 */
+	toChange: (checker: () => unknown) => R;
+	/**
+	 * Use `.toChangeBy` when checking if a value changed by a specific amount
+	 * after calling a mutator function.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * let count = 0;
+	 * expect(() => (count += 5)).toChangeBy(() => count, 5);
+	 * expect(() => count++).never.toChangeBy(() => count, 5);
+	 * ```
+	 */
+	toChangeBy: (checker: () => number, by?: number) => R;
+	/**
+	 * Use `.toChangeTo` when checking if a value changed to a specific value
+	 * after calling a mutator function.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * let status = "idle";
+	 * expect(() => (status = "active")).toChangeTo(() => status, "active");
+	 * expect(() => {}).never.toChangeTo(() => status, "done");
+	 * ```
+	 */
+	toChangeTo: (checker: () => unknown, to: unknown) => R;
 	toEndWith: (suffix: string) => R;
 	/**
 	 * Use `.toEndWith` when checking if a `String` ends with a given `String`
