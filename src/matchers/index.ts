@@ -26,6 +26,7 @@ export { toBeWithin } from "./to-be-within";
 export { toChange } from "./to-change";
 export { toChangeBy } from "./to-change-by";
 export { toChangeTo } from "./to-change-to";
+export { toContainAllEntries } from "./to-contain-all-entries";
 export { toContainAllKeys } from "./to-contain-all-keys";
 export { toContainAllValues } from "./to-contain-all-values";
 export { toContainAnyKeys } from "./to-contain-any-keys";
