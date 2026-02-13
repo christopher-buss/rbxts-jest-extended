@@ -78,6 +78,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeFunction: () => R;
 	/**
+	 * Use `.toBeNegative` when checking if a value is a negative `Number`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(balance).toBeNegative();
+	 * expect(count).never.toBeNegative();
+	 * ```
+	 */
+	toBeNegative: () => R;
+	/**
 	 * Use `.toBeNumber` when checking if a value is a `number`.
 	 *
 	 * @example
@@ -110,6 +121,17 @@ interface CustomMatchers<R> {
 	 * ```
 	 */
 	toBeOdd: () => R;
+	/**
+	 * Use `.toBePositive` when checking if a value is a positive `Number`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(count).toBePositive();
+	 * expect(balance).never.toBePositive();
+	 * ```
+	 */
+	toBePositive: () => R;
 	/**
 	 * Use `.toBeString` when checking if a value is a `string`.
 	 *
