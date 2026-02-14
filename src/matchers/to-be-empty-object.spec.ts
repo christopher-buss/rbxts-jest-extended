@@ -11,6 +11,13 @@ describe(".toBeEmptyObject", () => {
 		expect({}).toBeEmptyObject();
 	});
 
+	// empty arrays are indistinguishable from empty objects in Luau
+	it("should pass when given an empty array", () => {
+		expect.assertions(1);
+
+		expect([]).toBeEmptyObject();
+	});
+
 	it("should fail when given a non-empty object", () => {
 		expect.assertions(2);
 
