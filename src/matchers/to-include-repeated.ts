@@ -40,7 +40,7 @@ function countOccurrences(haystack: string, needle: string): number {
 		}
 
 		count++;
-		startPosition = foundPosition + 1;
+		startPosition = foundPosition + needle.size();
 	}
 
 	return count;

@@ -19,6 +19,12 @@ describe(".toIncludeRepeated", () => {
 		expect(helloWorld).toIncludeRepeated("l", 3);
 	});
 
+	it("should not count overlapping occurrences", () => {
+		expect.assertions(1);
+
+		expect("aaa").toIncludeRepeated("aa", 1);
+	});
+
 	it("should fail when string does not include substring", () => {
 		expect.assertions(2);
 
