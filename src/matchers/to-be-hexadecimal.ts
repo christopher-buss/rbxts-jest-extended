@@ -1,5 +1,8 @@
 import type { jest } from "@rbxts/jest-globals";
-import RegExp from "@rbxts/regexp";
+
+const HEX = "[a-fA-F0-9]";
+const SHORT_PATTERN = `^#${HEX}${HEX}${HEX}$`;
+const LONG_PATTERN = `^#${HEX}${HEX}${HEX}${HEX}${HEX}${HEX}$`;
 
 export function toBeHexadecimal(
 	this: jest.MatcherContext,
@@ -8,8 +11,9 @@ export function toBeHexadecimal(
 	const { matcherHint, printReceived } = this.utils;
 
 	const pass =
-		(typeIs(actual, "string") && longRegex.test(actual)) ||
-		(typeIs(actual, "string") && shortRegex.test(actual));
+		typeIs(actual, "string") &&
+		(actual.match(LONG_PATTERN)[0] !== undefined ||
+			actual.match(SHORT_PATTERN)[0] !== undefined);
 
 	return {
 		message: () => {
@@ -24,6 +28,3 @@ export function toBeHexadecimal(
 		pass,
 	};
 }
-
-const longRegex = RegExp("^#[a-fA-F0-9]{6}$");
-const shortRegex = RegExp("^#[a-fA-F0-9]{3}$");

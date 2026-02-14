@@ -45,8 +45,7 @@
 	},
 	"dependencies": {
 		"@rbxts-js/jest-diff": "catalog:test",
-		"@rbxts/luau-polyfill": "catalog:prod",
-		"@rbxts/regexp": "catalog:prod"
+		"@rbxts/luau-polyfill": "catalog:prod"
 	},
 	"devDependencies": {
 		"@isentinel/eslint-config": "catalog:lint",

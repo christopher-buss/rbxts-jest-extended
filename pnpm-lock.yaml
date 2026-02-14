@@ -57,9 +57,6 @@ catalogs:
     '@rbxts/luau-polyfill':
       specifier: ^1.1.3
       version: 1.1.3
-    '@rbxts/regexp':
-      specifier: ^0.2.1-ts.4
-      version: 0.2.1-ts.4
   script:
     jiti:
       specifier: ^2.6.1
@@ -109,9 +106,6 @@ importers:
       '@rbxts/luau-polyfill':
         specifier: catalog:prod
         version: 1.1.3
-      '@rbxts/regexp':
-        specifier: catalog:prod
-        version: 0.2.1-ts.4
     devDependencies:
       '@isentinel/eslint-config':
         specifier: catalog:lint
@@ -968,9 +962,6 @@ packages:
 
   '@rbxts/pretty-format@3.13.3-ts.1':
     resolution: {integrity: sha512-uTSxVdfQv/cD+kvttLzw/LfyNC35mxAsJrSqom+F94etDYlz7ZRvG75izSPfzG2oVRSrhv6roaeWPeTqkpcIug==}
-
-  '@rbxts/regexp@0.2.1-ts.4':
-    resolution: {integrity: sha512-UGHGq9xJ86ObpfY4bKkOeoBSQz6GpCwhfYteoxh5M15QFNS1MG8Ut9BPp8m3r8VOKftk94yY5X0hZ1bKYm439g==}
 
   '@rbxts/types@1.0.906':
     resolution: {integrity: sha512-WmuBYq/EqFXi687DnaKMQOpXorypR2Kq2JEsiWxz1OBKTg9Vvcy7w8y9UV5JPaJK+GgVp5rw0MjnxYffKHsldA==}
@@ -5292,8 +5283,6 @@ snapshots:
   '@rbxts/pretty-format@3.13.3-ts.1':
     dependencies:
       '@rbxts-js/pretty-format': 3.13.3-ts.3
-
-  '@rbxts/regexp@0.2.1-ts.4': {}
 
   '@rbxts/types@1.0.906': {}
 
