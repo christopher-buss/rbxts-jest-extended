@@ -4,7 +4,7 @@ import { Number } from "@rbxts/luau-polyfill";
 export function toBeNegative(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeIs(actual, "number") && actual < 0 && !Number.isNaN(actual);
+	const pass = !Number.isNaN(actual) && Number.isFinite(actual) && actual < 0;
 
 	return {
 		message: () => {

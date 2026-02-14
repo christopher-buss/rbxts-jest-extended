@@ -17,20 +17,22 @@ describe(".toBeNegative", () => {
 		expect(-0.5).toBeNegative();
 	});
 
-	it("should pass when given negative infinity", () => {
+	it.each([
+		[0],
+		[1],
+		[-math.huge],
+		[true],
+		[false],
+		["string"],
+		[{}],
+		[[]],
+		[undefined],
+		[tonumber("nan")],
+	])("should fail when given a non-negative value: %s", (given) => {
 		expect.assertions(1);
 
-		expect(-math.huge).toBeNegative();
+		expect(given).never.toBeNegative();
 	});
-
-	it.each([[0], [1], [true], [false], ["string"], [{}], [[]], [undefined], [tonumber("nan")]])(
-		"should fail when given a non-negative value: %s",
-		(given) => {
-			expect.assertions(1);
-
-			expect(given).never.toBeNegative();
-		},
-	);
 
 	it("should fail when given a positive number", () => {
 		expect.assertions(2);

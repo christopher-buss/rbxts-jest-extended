@@ -17,20 +17,22 @@ describe(".toBePositive", () => {
 		expect(0.5).toBePositive();
 	});
 
-	it("should pass when given math.huge", () => {
+	it.each([
+		[0],
+		[-1],
+		[math.huge],
+		[true],
+		[false],
+		["string"],
+		[{}],
+		[[]],
+		[undefined],
+		[tonumber("nan")],
+	])("should fail when given a non-positive value: %s", (given) => {
 		expect.assertions(1);
 
-		expect(math.huge).toBePositive();
+		expect(given).never.toBePositive();
 	});
-
-	it.each([[0], [-1], [true], [false], ["string"], [{}], [[]], [undefined], [tonumber("nan")]])(
-		"should fail when given a non-positive value: %s",
-		(given) => {
-			expect.assertions(1);
-
-			expect(given).never.toBePositive();
-		},
-	);
 
 	it("should fail when given a negative number", () => {
 		expect.assertions(2);
