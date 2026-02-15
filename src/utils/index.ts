@@ -33,6 +33,6 @@ export function determinePropertyMessage(
 	return message;
 }
 
-export function isJestMockOrSpy(value: unknown): boolean {
+export function isJestMockOrSpy(value: unknown): value is jest.Mock<unknown, Array<unknown>> {
 	return jest.isMockFunction(value);
 }
