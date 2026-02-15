@@ -318,6 +318,17 @@ interface CustomMatchers<R> {
 	 */
 	toBeString: () => R;
 	/**
+	 * Use `.toBeSymbol` when checking if a value is a `Symbol`.
+	 *
+	 * @example
+	 *
+	 * ```ts
+	 * expect(Symbol("test")).toBeSymbol();
+	 * expect("not a symbol").never.toBeSymbol();
+	 * ```
+	 */
+	toBeSymbol: () => R;
+	/**
 	 * Use `.toBeTrue` when checking a value is equal (`===`) to `true`.
 	 *
 	 * @example

@@ -26,6 +26,7 @@ export { toBeOdd } from "./to-be-odd";
 export { toBeOneOf } from "./to-be-one-of";
 export { toBePositive } from "./to-be-positive";
 export { toBeString } from "./to-be-string";
+export { toBeSymbol } from "./to-be-symbol";
 export { toBeTrue } from "./to-be-true";
 export { toBeValidDate } from "./to-be-valid-date";
 export { toBeWithin } from "./to-be-within";

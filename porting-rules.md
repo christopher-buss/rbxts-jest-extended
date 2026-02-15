@@ -39,19 +39,18 @@ Rules for porting each jest-extended matcher to roblox-ts.
 - `0` is truthy in Luau — remove from falsy-value test lists
 - `jest.fn()` returns `[mock, fn]` — destructure both values
 
-## Skipped matchers (7)
+## Skipped matchers (6)
 
 | Matcher          | Reason                   |
 | ---------------- | ------------------------ |
 | `toBeBigInt`     | No BigInt in Luau        |
-| `toBeSymbol`     | No Symbol in Luau        |
 | `toBeSealed`     | No `Object.isSealed`     |
 | `toBeExtensible` | No `Object.isExtensible` |
 | `toBeNil`        | Already in base jest     |
 | `toBeNaN`        | Already in base jest     |
 | `toBeDateString` | No string→date parsing   |
 
-## Matchers to port (69)
+## Matchers to port (70)
 
 - [x] toBeTrue
 - [x] pass
@@ -113,6 +112,7 @@ Rules for porting each jest-extended matcher to roblox-ts.
 - [x] toHaveBeenCalledExactlyOnceWith
 - [x] toHaveBeenCalledBefore
 - [x] toHaveBeenCalledAfter
+- [x] toBeSymbol
 - [ ] toResolve
 - [ ] toReject
 - [x] toThrowWithMessage
