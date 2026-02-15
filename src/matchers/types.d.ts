@@ -819,7 +819,7 @@ interface CustomMatchers<R> {
 
 	toThrowWithMessage: (
 		type: new (...args: Array<never>) => { message: string },
-		message: string,
+		message: import("@rbxts/regexp") | string,
 	) => R;
 }
 
@@ -830,5 +830,12 @@ declare module "@rbxts/jest-globals" {
 
 		// eslint-disable-next-line ts/no-empty-object-type -- must match upstream Matchers signature
 		interface Matchers<R, T = {}> extends CustomMatchers<R> {}
+
+		// Jest v29 adds customTesters to MatcherContext. Our runtime (v27) does
+		// not support this yet, but we forward the value to this.equals() so it
+		// will work if the runtime is upgraded.
+		interface MatcherUtils {
+			customTesters?: Array<EqualityTester>;
+		}
 	}
 }

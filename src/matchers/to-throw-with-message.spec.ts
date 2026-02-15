@@ -1,6 +1,7 @@
 /* eslint-disable max-classes-per-file -- need distinct error types for instanceof testing */
 /* eslint-disable ts/only-throw-error -- testing custom error classes with instanceof */
 import { describe, expect, it } from "@rbxts/jest-globals";
+import RegExp from "@rbxts/regexp";
 
 import * as matcher from "./to-throw-with-message";
 
@@ -78,6 +79,24 @@ describe(".toThrowWithMessage", () => {
 			expect(() => {
 				throw new TestError("actual message");
 			}).toThrowWithMessage(TestError, EXPECTED_MSG);
+		}).toThrow("toThrowWithMessage");
+	});
+
+	it("should pass when message matches RegExp pattern", () => {
+		expect.assertions(1);
+
+		expect(() => {
+			throw new TestError("expected message");
+		}).toThrowWithMessage(TestError, RegExp("expected"));
+	});
+
+	it("should fail when message does not match RegExp pattern", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(() => {
+				throw new TestError("actual message");
+			}).toThrowWithMessage(TestError, RegExp("^expected"));
 		}).toThrow("toThrowWithMessage");
 	});
 });
