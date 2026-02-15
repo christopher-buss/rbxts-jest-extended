@@ -3,6 +3,10 @@
 	"version": "1.0.1-beta.2",
 	"description": "Additional Jest matchers for roblox-ts projects.",
 	"keywords": ["roblox", "roblox-ts", "jest", "matchers", "testing"],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/christopher-buss/rbxts-jest-extended"
+	},
 	"license": "MIT",
 	"author": "Christopher Buss <christopher.buss@pm.me> (https://github.com/christopher-buss)",
 	"contributors": [
