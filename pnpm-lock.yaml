@@ -66,8 +66,8 @@ catalogs:
       version: 2.6.1
   test:
     '@isentinel/jest-roblox':
-      specifier: ^0.0.2
-      version: 0.0.2
+      specifier: ^0.0.3
+      version: 0.0.3
     '@rbxts-js/jest-diff':
       specifier: ^3.13.3-ts.3
       version: 3.13.3-ts.3
@@ -118,7 +118,7 @@ importers:
         version: 4.8.2(@types/estree@1.0.8)(@typescript-eslint/utils@8.55.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint-plugin-jest@29.15.0(@typescript-eslint/eslint-plugin@8.49.0(@typescript-eslint/parser@8.49.0(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint-plugin-n@17.23.2(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint-plugin-react-naming-convention@2.12.2(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3))(eslint@9.39.2(jiti@2.6.1))(typescript@5.9.3)
       '@isentinel/jest-roblox':
         specifier: catalog:test
-        version: 0.0.2
+        version: 0.0.3
       '@isentinel/tsconfig':
         specifier: catalog:tsc
         version: 1.2.0(typescript@5.9.3)
@@ -639,8 +639,8 @@ packages:
     peerDependencies:
       eslint: '>=8.0.0'
 
-  '@isentinel/jest-roblox@0.0.2':
-    resolution: {integrity: sha512-tglYH/0v5Xzt0yiCEYQA5sz4J8WveQ8s5YEqITMJbtIt8aLkR/ySwyyI90LT98O4exMg6Cbe+TKbZ6MRIk1Hkw==}
+  '@isentinel/jest-roblox@0.0.3':
+    resolution: {integrity: sha512-oNsqXbufNnpg0NQ7O+zFwQOUUfIREpRaWW8HQTQtf2lMq5u419RVZRDN4bm2IoKW7CnyaaWZxclhEDgdZBpOvw==}
     engines: {node: '>=20.0.0'}
     hasBin: true
 
@@ -4785,7 +4785,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@isentinel/jest-roblox@0.0.2':
+  '@isentinel/jest-roblox@0.0.3':
     dependencies:
       arktype: 2.1.29
       highlight.js: 11.11.1

@@ -5,6 +5,7 @@
 flamework.build
 .eslintcache
 *.tgz
+*.log
 
 # Misc
 .DS_Store
