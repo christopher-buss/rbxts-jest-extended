@@ -1,6 +1,6 @@
 {
 	"name": "@rbxts/jest-extended",
-	"version": "1.0.0",
+	"version": "1.0.1-beta.1",
 	"description": "Additional Jest matchers for roblox-ts projects.",
 	"keywords": ["roblox", "roblox-ts", "jest", "matchers", "testing"],
 	"license": "MIT",
@@ -30,6 +30,7 @@
 		"lint:ci": "eslint --cache --cache-strategy content",
 		"prepack": "nr build",
 		"prepare": "simple-git-hooks",
+		"release": "bumpp",
 		"serve": "rojo serve test.project.json",
 		"test": "node ./scripts/run-tests.ts",
 		"typecheck": "tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit"
