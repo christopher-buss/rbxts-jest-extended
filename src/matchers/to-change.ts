@@ -2,13 +2,13 @@ import type { jest } from "@rbxts/jest-globals";
 
 export function toChange(
 	this: jest.MatcherContext,
-	actual: unknown,
+	actual: () => unknown,
 	expected: () => unknown,
 ): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
 	const before = expected();
-	(actual as () => void)();
+	actual();
 	const received = expected();
 
 	const pass = received !== before;

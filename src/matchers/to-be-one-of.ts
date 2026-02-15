@@ -9,14 +9,7 @@ export function toBeOneOf(
 ): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
-	const pass = contains(
-		(a: unknown, b: unknown) => {
-			// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-			return this.equals(a, b, this["customTesters"]);
-		},
-		expected,
-		actual,
-	);
+	const pass = contains((a, b) => this.equals(a, b, this.customTesters), expected, actual);
 
 	return {
 		message: () => {

@@ -37,14 +37,13 @@ function getPass(
 		return false;
 	}
 
-	if ((actual as Array<defined>).size() !== (expected as Array<defined>).size()) {
+	if (actual.size() !== expected.size()) {
 		return false;
 	}
 
 	return predicate(
-		(a: unknown, b: unknown) => {
-			// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-			return context.equals(a, b, context["customTesters"]);
+		(a, b) => {
+			return context.equals(a, b, context.customTesters);
 		},
 		actual as Array<defined>,
 		expected as Array<defined>,

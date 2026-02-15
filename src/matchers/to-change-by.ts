@@ -2,14 +2,14 @@ import type { jest } from "@rbxts/jest-globals";
 
 export function toChangeBy(
 	this: jest.MatcherContext,
-	actual: unknown,
+	actual: () => unknown,
 	checker: () => number,
 	by = 1,
 ): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
 	const before = checker();
-	(actual as () => void)();
+	actual();
 	const after = checker();
 
 	const received = after - before;

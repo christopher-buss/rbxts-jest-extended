@@ -9,10 +9,9 @@ export function toSatisfyAny(
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
 	let pass = false;
-	const array = actual as Array<defined>;
 
 	if (Array.isArray(actual)) {
-		pass = array.some(expected);
+		pass = (actual as Array<defined>).some(expected as (x: defined) => boolean);
 	}
 
 	return {

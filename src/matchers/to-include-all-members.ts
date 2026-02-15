@@ -41,9 +41,8 @@ function getPass(
 
 	return (expected as Array<defined>).every((value) => {
 		return contains(
-			(a: unknown, b: unknown) => {
-				// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-				return context.equals(a, b, context["customTesters"]);
+			(a, b) => {
+				return context.equals(a, b, context.customTesters);
 			},
 			actual as ReadonlyArray<defined>,
 			value,

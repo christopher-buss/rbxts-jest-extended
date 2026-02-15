@@ -1,10 +1,10 @@
 import type { jest } from "@rbxts/jest-globals";
 
-export function toChangeTo(
+export function toChangeTo<E = unknown>(
 	this: jest.MatcherContext,
-	actual: unknown,
-	checker: () => unknown,
-	to: unknown,
+	actual: () => unknown,
+	checker: () => E,
+	to: E,
 ): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 	const before = checker();
@@ -13,7 +13,7 @@ export function toChangeTo(
 		return originalStateResult(hint, printReceived, before);
 	}
 
-	(actual as () => void)();
+	actual();
 	const received = checker();
 	const pass = received !== before && received === to;
 	return {

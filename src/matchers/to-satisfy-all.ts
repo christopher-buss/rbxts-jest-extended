@@ -1,13 +1,13 @@
 import type { jest } from "@rbxts/jest-globals";
 
-export function toSatisfyAll(
+export function toSatisfyAll<E = unknown>(
 	this: jest.MatcherContext,
-	actual: unknown,
-	expected: (x: unknown) => boolean,
+	actual: Array<E>,
+	expected: (x: E) => boolean,
 ): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
-	const pass = (actual as Array<defined>).every(expected);
+	const pass = (actual as Array<defined>).every(expected as (x: defined) => boolean);
 
 	return {
 		message: () => {

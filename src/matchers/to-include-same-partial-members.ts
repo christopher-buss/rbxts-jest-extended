@@ -46,10 +46,7 @@ function getPass(
 		return false;
 	}
 
-	const equals = (a: unknown, b: unknown): boolean => {
-		// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-		return context.equals(a, b, context["customTesters"]);
-	};
+	const equals = (a: unknown, b: unknown): boolean => context.equals(a, b, context.customTesters);
 
 	return predicate(equals, actualArray, expectedArray);
 }
