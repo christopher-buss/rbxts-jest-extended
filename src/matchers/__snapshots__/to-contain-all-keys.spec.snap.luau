@@ -17,7 +17,7 @@ exports[ [=[.toContainAllKeys should fail when actual is not an object 1]=] ] = 
 Expected object to contain all keys:
   {\"a\", \"b\"}
 Received:
-  {}"
+  nil"
 ]=]
 
 exports[ [=[.toContainAllKeys should fail when actual is not an object 2]=] ] = [=[
@@ -27,7 +27,7 @@ exports[ [=[.toContainAllKeys should fail when actual is not an object 2]=] ] = 
 Expected object to contain all keys:
   {\"a\", \"b\"}
 Received:
-  {}"
+  42"
 ]=]
 
 exports[ [=[.toContainAllKeys should fail when given an empty object 1]=] ] = [=[

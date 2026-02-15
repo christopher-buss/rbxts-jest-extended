@@ -20,6 +20,14 @@ describe(".toContainAnyKeys", () => {
 			expect(testObject).toContainAnyKeys(["occupation"]);
 		}).toThrowErrorMatchingSnapshot();
 	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["name"]).toContainAnyKeys(["name"]);
+		}).toThrowErrorMatchingSnapshot();
+	});
 });
 
 describe(".never.toContainAnyKeys", () => {

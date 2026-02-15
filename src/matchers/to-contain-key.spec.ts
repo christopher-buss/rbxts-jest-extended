@@ -32,6 +32,14 @@ describe(".toContainKey", () => {
 			expect(42).toContainKey("hello");
 		}).toThrowErrorMatchingSnapshot();
 	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["hello"]).toContainKey("hello");
+		}).toThrowErrorMatchingSnapshot();
+	});
 });
 
 describe(".never.toContainKey", () => {

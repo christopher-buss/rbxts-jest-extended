@@ -20,6 +20,14 @@ describe(".toContainKeys", () => {
 			expect(data).toContainKeys(["a", "d"]);
 		}).toThrowErrorMatchingSnapshot();
 	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["foo", "bar"]).toContainKeys(["foo", "bar"]);
+		}).toThrowErrorMatchingSnapshot();
+	});
 });
 
 describe(".never.toContainKeys", () => {

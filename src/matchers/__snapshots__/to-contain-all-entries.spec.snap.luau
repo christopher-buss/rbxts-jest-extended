@@ -10,6 +10,16 @@ Received:
   {\"a\": \"foo\", \"b\": \"bar\", \"c\": \"baz\"}"
 ]=]
 
+exports[ [=[.toContainAllEntries should fail when actual is an array 1]=] ] = [=[
+
+"expect(received).toContainAllEntries(expected)
+
+Expected object to only contain all of the given entries:
+  {{\"a\", \"foo\"}, {\"b\", \"bar\"}, {\"c\", \"baz\"}}
+Received:
+  {\"foo\", \"bar\", \"baz\"}"
+]=]
+
 exports[ [=[.toContainAllEntries should fail when actual is not an object 1]=] ] = [=[
 
 "expect(received).toContainAllEntries(expected)

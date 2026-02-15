@@ -6,7 +6,6 @@ expect.extend(matcher);
 
 const shallow = { hello: "world" };
 const deep = { message: shallow };
-const deepArray = { message: [shallow] };
 
 describe(".toContainValue", () => {
 	it("should pass when given object contains primitive value", () => {
@@ -27,12 +26,6 @@ describe(".toContainValue", () => {
 		expect(deep).toContainValue({ hello: "world" });
 	});
 
-	it("should pass when given object contains array value", () => {
-		expect.assertions(1);
-
-		expect(deepArray).toContainValue([{ hello: "world" }]);
-	});
-
 	it("should fail when given object does not contain primitive value", () => {
 		expect.assertions(2);
 
@@ -49,14 +42,6 @@ describe(".toContainValue", () => {
 		}).toThrowErrorMatchingSnapshot();
 	});
 
-	it("should fail when given object does not contain array value", () => {
-		expect.assertions(2);
-
-		expect(() => {
-			expect(deepArray).toContainValue([{ world: "hello" }]);
-		}).toThrowErrorMatchingSnapshot();
-	});
-
 	it("should fail when actual is not an object", () => {
 		expect.assertions(4);
 
@@ -66,6 +51,14 @@ describe(".toContainValue", () => {
 
 		expect(() => {
 			expect(42).toContainValue("world");
+		}).toThrowErrorMatchingSnapshot();
+	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["world"]).toContainValue("world");
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
@@ -83,12 +76,6 @@ describe(".never.toContainValue", () => {
 		expect(deep).never.toContainValue({ foo: "bar" });
 	});
 
-	it("should pass when given object does not contain array value", () => {
-		expect.assertions(1);
-
-		expect(deepArray).never.toContainValue([{ foo: "bar" }]);
-	});
-
 	it("should fail when given object contains primitive value", () => {
 		expect.assertions(2);
 
@@ -102,14 +89,6 @@ describe(".never.toContainValue", () => {
 
 		expect(() => {
 			expect(deep).never.toContainValue({ hello: "world" });
-		}).toThrowErrorMatchingSnapshot();
-	});
-
-	it("should fail when given object contains array value", () => {
-		expect.assertions(2);
-
-		expect(() => {
-			expect(deepArray).never.toContainValue([{ hello: "world" }]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });

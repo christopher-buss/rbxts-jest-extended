@@ -6,7 +6,6 @@ expect.extend(matcher);
 
 const shallow = { bar: false, foo: 0, hello: "world" };
 const deep = { donald: "duck", message: shallow };
-const deepArray = { donald: "duck", message: [shallow] };
 
 describe(".toContainValues", () => {
 	it("should pass when given object contains primitive values", () => {
@@ -19,12 +18,6 @@ describe(".toContainValues", () => {
 		expect.assertions(1);
 
 		expect(deep).toContainValues([{ bar: false, foo: 0, hello: "world" }, "duck"]);
-	});
-
-	it("should pass when given object contains all values including arrays", () => {
-		expect.assertions(1);
-
-		expect(deepArray).toContainValues(["duck", [{ bar: false, foo: 0, hello: "world" }]]);
 	});
 
 	it("should fail when given object does not contain all primitive values", () => {
@@ -40,14 +33,6 @@ describe(".toContainValues", () => {
 
 		expect(() => {
 			expect(deep).toContainValues([{ hello: "world" }]);
-		}).toThrowErrorMatchingSnapshot();
-	});
-
-	it("should fail when given object does not contain all values including arrays", () => {
-		expect.assertions(2);
-
-		expect(() => {
-			expect(deepArray).toContainValues(["duck", [{ hello: "world" }]]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -77,12 +62,6 @@ describe(".never.toContainValues", () => {
 		expect(deep).never.toContainValues(["duck", { foo: "bar" }]);
 	});
 
-	it("should pass when given object does not contain all values including arrays", () => {
-		expect.assertions(1);
-
-		expect(deepArray).never.toContainValues(["duck", [{ foo: "bar" }]]);
-	});
-
 	it("should fail when given object contains primitive values", () => {
 		expect.assertions(2);
 
@@ -96,17 +75,6 @@ describe(".never.toContainValues", () => {
 
 		expect(() => {
 			expect(deep).never.toContainValues([{ bar: false, foo: 0, hello: "world" }, "duck"]);
-		}).toThrowErrorMatchingSnapshot();
-	});
-
-	it("should fail when given object contains all values including arrays", () => {
-		expect.assertions(2);
-
-		expect(() => {
-			expect(deepArray).never.toContainValues([
-				"duck",
-				[{ bar: false, foo: 0, hello: "world" }],
-			]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });

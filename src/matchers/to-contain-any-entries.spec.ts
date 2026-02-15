@@ -44,6 +44,14 @@ describe(".toContainAnyEntries", () => {
 			]);
 		}).toThrowErrorMatchingSnapshot();
 	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["foo"]).toContainAnyEntries([["a", "foo"]]);
+		}).toThrowErrorMatchingSnapshot();
+	});
 });
 
 describe(".never.toContainAnyEntries", () => {

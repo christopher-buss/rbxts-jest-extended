@@ -10,6 +10,16 @@ Received:
   {\"hello\": \"world\"}"
 ]=]
 
+exports[ [=[.toContainKey should fail when actual is an array 1]=] ] = [=[
+
+"expect(received).toContainKey(expected)
+
+Expected object to contain key:
+  \"hello\"
+Received:
+  {\"hello\"}"
+]=]
+
 exports[ [=[.toContainKey should fail when actual is not an object 1]=] ] = [=[
 
 "expect(received).toContainKey(expected)

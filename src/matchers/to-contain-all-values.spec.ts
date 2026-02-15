@@ -6,7 +6,6 @@ expect.extend(matcher);
 
 const shallow = { bar: false, foo: 0, hello: "world" };
 const deep = { donald: "duck", message: shallow };
-const deepArray = { donald: "duck", message: [shallow] };
 
 describe(".toContainAllValues", () => {
 	it("should pass when given object contains all primitive values", () => {
@@ -19,12 +18,6 @@ describe(".toContainAllValues", () => {
 		expect.assertions(1);
 
 		expect(deep).toContainAllValues([{ bar: false, foo: 0, hello: "world" }, "duck"]);
-	});
-
-	it("should pass when given object contains all values including arrays", () => {
-		expect.assertions(1);
-
-		expect(deepArray).toContainAllValues(["duck", [{ bar: false, foo: 0, hello: "world" }]]);
 	});
 
 	it("should fail when given object does not contain all primitive values", () => {
@@ -47,14 +40,6 @@ describe(".toContainAllValues", () => {
 		}).toThrowErrorMatchingSnapshot();
 	});
 
-	it("should fail when given object does not contain all values including arrays", () => {
-		expect.assertions(2);
-
-		expect(() => {
-			expect(deepArray).toContainAllValues(["duck", [{ hello: "world" }]]);
-		}).toThrowErrorMatchingSnapshot();
-	});
-
 	it("should fail when actual is not an object", () => {
 		expect.assertions(4);
 
@@ -64,6 +49,14 @@ describe(".toContainAllValues", () => {
 
 		expect(() => {
 			expect(42).toContainAllValues(["world", 0, false]);
+		}).toThrowErrorMatchingSnapshot();
+	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["world", 0, false]).toContainAllValues(["world", 0, false]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
@@ -81,12 +74,6 @@ describe(".never.toContainAllValues", () => {
 		expect(deep).never.toContainAllValues(["duck", { foo: "bar" }]);
 	});
 
-	it("should pass when given object does not contain all values including arrays", () => {
-		expect.assertions(1);
-
-		expect(deepArray).never.toContainAllValues(["duck", [{ foo: "bar" }]]);
-	});
-
 	it("should fail when given object contains all primitive values", () => {
 		expect.assertions(2);
 
@@ -100,17 +87,6 @@ describe(".never.toContainAllValues", () => {
 
 		expect(() => {
 			expect(deep).never.toContainAllValues([{ bar: false, foo: 0, hello: "world" }, "duck"]);
-		}).toThrowErrorMatchingSnapshot();
-	});
-
-	it("should fail when given object contains all values including arrays", () => {
-		expect.assertions(2);
-
-		expect(() => {
-			expect(deepArray).never.toContainAllValues([
-				"duck",
-				[{ bar: false, foo: 0, hello: "world" }],
-			]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });

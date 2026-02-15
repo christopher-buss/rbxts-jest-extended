@@ -47,6 +47,14 @@ describe(".toContainAnyValues", () => {
 			expect(42).toContainAnyValues(["foo"]);
 		}).toThrowErrorMatchingSnapshot();
 	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["foo"]).toContainAnyValues(["foo"]);
+		}).toThrowErrorMatchingSnapshot();
+	});
 });
 
 describe(".never.toContainAnyValues", () => {

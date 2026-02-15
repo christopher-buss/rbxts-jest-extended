@@ -30,6 +30,16 @@ Received:
   {\"donald\": \"duck\", \"message\": {\"bar\": false, \"foo\": 0, \"hello\": \"world\"}}"
 ]=]
 
+exports[ [=[.toContainAllValues should fail when actual is an array 1]=] ] = [=[
+
+"expect(received).toContainAllValues(expected)
+
+Expected object to contain all values:
+  {\"world\", 0, false}
+Received:
+  {\"world\", 0, false}"
+]=]
+
 exports[ [=[.toContainAllValues should fail when actual is not an object 1]=] ] = [=[
 
 "expect(received).toContainAllValues(expected)

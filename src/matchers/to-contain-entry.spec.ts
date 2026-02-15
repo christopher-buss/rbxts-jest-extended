@@ -22,6 +22,14 @@ describe(".toContainEntry", () => {
 			expect(data).toContainEntry(["b", "foo"]);
 		}).toThrowErrorMatchingSnapshot();
 	});
+
+	it("should fail when actual is an array", () => {
+		expect.assertions(2);
+
+		expect(() => {
+			expect(["foo"]).toContainEntry(["a", "foo"]);
+		}).toThrowErrorMatchingSnapshot();
+	});
 });
 
 describe(".never.toContainEntry", () => {

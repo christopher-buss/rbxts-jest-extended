@@ -10,6 +10,16 @@ Received:
   {\"age\": 37, \"name\": \"Steve the Pirate\"}"
 ]=]
 
+exports[ [=[.toContainAnyKeys should fail when actual is an array 1]=] ] = [=[
+
+"expect(received).toContainAnyKeys(expected)
+
+Expected object to contain any of the following keys:
+  {\"name\"}
+Received:
+  {\"name\"}"
+]=]
+
 exports[ [=[.toContainAnyKeys should fail when object does not contain any keys 1]=] ] = [=[
 
 "expect(received).toContainAnyKeys(expected)
