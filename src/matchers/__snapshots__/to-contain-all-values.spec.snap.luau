@@ -10,16 +10,6 @@ Received:
   {\"bar\": false, \"foo\": 0, \"hello\": \"world\"}"
 ]=]
 
-exports[ [=[.never.toContainAllValues should fail when given object contains all values including arrays 1]=] ] = [=[
-
-"expect(received).never.toContainAllValues(expected)
-
-Expected object to not contain all values:
-  {\"duck\", {{\"bar\": false, \"foo\": 0, \"hello\": \"world\"}}}
-Received:
-  {\"donald\": \"duck\", \"message\": {{\"bar\": false, \"foo\": 0, \"hello\": \"world\"}}}"
-]=]
-
 exports[ [=[.never.toContainAllValues should fail when given object contains all values including objects 1]=] ] = [=[
 
 "expect(received).never.toContainAllValues(expected)
@@ -78,16 +68,6 @@ Expected object to contain all values:
   {\"world\", 0}
 Received:
   {\"bar\": false, \"foo\": 0, \"hello\": \"world\"}"
-]=]
-
-exports[ [=[.toContainAllValues should fail when given object does not contain all values including arrays 1]=] ] = [=[
-
-"expect(received).toContainAllValues(expected)
-
-Expected object to contain all values:
-  {\"duck\", {{\"hello\": \"world\"}}}
-Received:
-  {\"donald\": \"duck\", \"message\": {{\"bar\": false, \"foo\": 0, \"hello\": \"world\"}}}"
 ]=]
 
 exports[ [=[.toContainAllValues should fail when given object does not contain all values including objects 1]=] ] = [=[
