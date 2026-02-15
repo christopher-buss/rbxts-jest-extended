@@ -1,15 +1,17 @@
 catalogMode: prefer
+
 cleanupUnusedCatalogs: true
 
 publicHoistPattern:
   - "*@rbxts*"
 
 shellEmulator: true
-
 patchedDependencies:
   "@rbxts-js/expect": patches/@rbxts-js__expect.patch
   "@rbxts/jest-globals": patches/@rbxts__jest-globals.patch
 
+catalog:
+  "@antfu/ni": ^28.2.0
 catalogs:
   cli:
     bumpp: ^10.4.1
