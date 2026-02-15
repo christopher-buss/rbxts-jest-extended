@@ -8,8 +8,7 @@ export function toBeAfter(
 	const { matcherHint, printReceived } = this.utils;
 
 	const pass =
-		typeOf(actual) === "DateTime" &&
-		(actual as DateTime).UnixTimestampMillis > after.UnixTimestampMillis;
+		typeIs(actual, "DateTime") && actual.UnixTimestampMillis > after.UnixTimestampMillis;
 
 	return {
 		message: () => {

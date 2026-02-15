@@ -3,7 +3,7 @@ import type { jest } from "@rbxts/jest-globals";
 export function toBeDate(this: jest.MatcherContext, actual: unknown): jest.CustomMatcherResult {
 	const { matcherHint, printReceived } = this.utils;
 
-	const pass = typeOf(actual) === "DateTime";
+	const pass = typeIs(actual, "DateTime");
 
 	return {
 		message: () => {

@@ -8,8 +8,7 @@ export function toBeBefore(
 	const { matcherHint, printReceived } = this.utils;
 
 	const pass =
-		typeOf(actual) === "DateTime" &&
-		(actual as DateTime).UnixTimestampMillis < expected.UnixTimestampMillis;
+		typeIs(actual, "DateTime") && actual.UnixTimestampMillis < expected.UnixTimestampMillis;
 
 	return {
 		message: () => {
