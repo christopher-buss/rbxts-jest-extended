@@ -12,7 +12,7 @@ export function toHaveBeenCalledOnce(
 		return mockFailResult(this, actual);
 	}
 
-	const callCount = (actual as { mock: { calls: Array<unknown> } }).mock.calls.size();
+	const callCount = actual.mock.calls.size();
 	const pass = callCount === 1;
 
 	return {

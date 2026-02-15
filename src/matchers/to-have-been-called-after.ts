@@ -5,14 +5,10 @@ import { isJestMockOrSpy } from "../utils";
 const HINT = ".toHaveBeenCalledAfter";
 const NEVER_HINT = ".never.toHaveBeenCalledAfter";
 
-interface MockType {
-	mock: { invocationCallOrder: Array<number> };
-}
-
 export function toHaveBeenCalledAfter(
 	this: jest.MatcherContext,
 	actual: unknown,
-	expected: unknown,
+	expected: jest.MockInstance<unknown, Array<unknown>>,
 	failIfNoFirstInvocation = true,
 ): jest.CustomMatcherResult {
 	if (!isJestMockOrSpy(actual)) {
@@ -44,13 +40,13 @@ function checkOrder(
 
 function getResult(
 	context: jest.MatcherContext,
-	actual: unknown,
-	expected: unknown,
+	actual: jest.Mock,
+	expected: jest.MockInstance<unknown, Array<unknown>>,
 	failIfNoFirstInvocation: boolean,
 ): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = context.utils;
-	const firstOrder = (actual as MockType).mock.invocationCallOrder;
-	const secondOrder = (expected as MockType).mock.invocationCallOrder;
+	const firstOrder = actual.mock.invocationCallOrder;
+	const secondOrder = expected.mock.invocationCallOrder;
 	const pass = checkOrder(firstOrder, secondOrder, failIfNoFirstInvocation);
 
 	return {

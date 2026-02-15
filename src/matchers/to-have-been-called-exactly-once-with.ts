@@ -76,8 +76,7 @@ function getResult(
 	const callCount = mock.mock.calls.size();
 	const invokedOnce = callCount === 1;
 	const actual = invokedOnce ? mock.mock.calls[0] : undefined;
-	// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-	const pass = invokedOnce && context.equals(expected, actual, context["customTesters"]);
+	const pass = invokedOnce && context.equals(expected, actual, context.customTesters);
 	const state: ResultState = { actual, callCount, expected, invokedOnce, pass };
 
 	return {
