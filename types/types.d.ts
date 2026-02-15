@@ -1,4 +1,4 @@
-import "@rbxts/jest-globals";
+export {};
 
 interface CustomMatchers<R> {
 	/**

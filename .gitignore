@@ -4,6 +4,7 @@
 *.tsbuildinfo
 flamework.build
 .eslintcache
+*.tgz
 
 # Misc
 .DS_Store

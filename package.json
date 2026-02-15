@@ -15,13 +15,16 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
-		".": "./out/index.luau",
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/init.luau"
+		},
 		"./package.json": "./package.json"
 	},
-	"main": "./out/index.luau",
-	"module": "./out/index.luau",
-	"types": "./out/index.d.ts",
-	"files": ["out"],
+	"main": "./dist/init.luau",
+	"module": "./dist/init.luau",
+	"types": "./types/types.d.ts",
+	"files": ["dist", "types", "!dist/**/*.tsbuildinfo"],
 	"scripts": {
 		"build": "rbxtsc --project tsconfig.lib.json",
 		"dev:build": "rbxtsc --type=game --rojo test.project.json",
