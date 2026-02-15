@@ -54,71 +54,71 @@ Rules for porting each jest-extended matcher to roblox-ts.
 ## Matchers to port (69)
 
 - [x] toBeTrue
-- [ ] pass
-- [ ] fail
-- [ ] toBeFalse
-- [ ] toBeBoolean
-- [ ] toBeNumber
-- [ ] toBeString
-- [ ] toBeFunction
-- [ ] toBeObject
-- [ ] toBeArray
-- [ ] toBeEven
-- [ ] toBeOdd
-- [ ] toBePositive
-- [ ] toBeNegative
-- [ ] toBeInteger
-- [ ] toBeFinite
-- [ ] toBeBetween
-- [ ] toBeWithin
-- [ ] toBeInRange
-- [ ] toBeEmpty
-- [ ] toBeEmptyObject
-- [ ] toBeFrozen
-- [ ] toBeOneOf
-- [ ] toBeHexadecimal
-- [ ] toBeArrayOfSize
-- [ ] toStartWith
-- [ ] toEndWith
-- [ ] toInclude
-- [ ] toIncludeMultiple
-- [ ] toIncludeRepeated
-- [ ] toEqualCaseInsensitive
-- [ ] toEqualIgnoringWhitespace
-- [ ] toSatisfy
-- [ ] toSatisfyAll
-- [ ] toSatisfyAny
-- [ ] toChange
-- [ ] toChangeBy
-- [ ] toChangeTo
-- [ ] toContainKey
-- [ ] toContainKeys
-- [ ] toContainAllKeys
-- [ ] toContainAnyKeys
-- [ ] toContainValue
-- [ ] toContainValues
-- [ ] toContainAllValues
-- [ ] toContainAnyValues
-- [ ] toContainEntry
-- [ ] toContainEntries
-- [ ] toContainAllEntries
-- [ ] toContainAnyEntries
-- [ ] toIncludeAllMembers
-- [ ] toIncludeAnyMembers
-- [ ] toIncludeSameMembers
-- [ ] toPartiallyContain
-- [ ] toIncludeAllPartialMembers
-- [ ] toIncludeSamePartialMembers
-- [ ] toHaveBeenCalledOnce
-- [ ] toHaveBeenCalledExactlyOnceWith
-- [ ] toHaveBeenCalledBefore
-- [ ] toHaveBeenCalledAfter
+- [x] pass
+- [x] fail
+- [x] toBeFalse
+- [x] toBeBoolean
+- [x] toBeNumber
+- [x] toBeString
+- [x] toBeFunction
+- [x] toBeObject
+- [x] toBeArray
+- [x] toBeEven
+- [x] toBeOdd
+- [x] toBePositive
+- [x] toBeNegative
+- [x] toBeInteger
+- [x] toBeFinite
+- [x] toBeBetween
+- [x] toBeWithin
+- [x] toBeInRange
+- [x] toBeEmpty
+- [x] toBeEmptyObject
+- [x] toBeFrozen
+- [x] toBeOneOf
+- [x] toBeHexadecimal
+- [x] toBeArrayOfSize
+- [x] toStartWith
+- [x] toEndWith
+- [x] toInclude
+- [x] toIncludeMultiple
+- [x] toIncludeRepeated
+- [x] toEqualCaseInsensitive
+- [x] toEqualIgnoringWhitespace
+- [x] toSatisfy
+- [x] toSatisfyAll
+- [x] toSatisfyAny
+- [x] toChange
+- [x] toChangeBy
+- [x] toChangeTo
+- [x] toContainKey
+- [x] toContainKeys
+- [x] toContainAllKeys
+- [x] toContainAnyKeys
+- [x] toContainValue
+- [x] toContainValues
+- [x] toContainAllValues
+- [x] toContainAnyValues
+- [x] toContainEntry
+- [x] toContainEntries
+- [x] toContainAllEntries
+- [x] toContainAnyEntries
+- [x] toIncludeAllMembers
+- [x] toIncludeAnyMembers
+- [x] toIncludeSameMembers
+- [x] toPartiallyContain
+- [x] toIncludeAllPartialMembers
+- [x] toIncludeSamePartialMembers
+- [x] toHaveBeenCalledOnce
+- [x] toHaveBeenCalledExactlyOnceWith
+- [x] toHaveBeenCalledBefore
+- [x] toHaveBeenCalledAfter
 - [ ] toResolve
 - [ ] toReject
-- [ ] toThrowWithMessage
-- [ ] toBeDate
-- [ ] toBeValidDate
-- [ ] toBeAfter
-- [ ] toBeBefore
-- [ ] toBeAfterOrEqualTo
-- [ ] toBeBeforeOrEqualTo
+- [x] toThrowWithMessage
+- [x] toBeDate
+- [x] toBeValidDate
+- [x] toBeAfter
+- [x] toBeBefore
+- [x] toBeAfterOrEqualTo
+- [x] toBeBeforeOrEqualTo
