@@ -59,7 +59,7 @@ describe(".toThrowWithMessage", () => {
 
 		expect(() => {
 			expect(() => {}).toThrowWithMessage(TestError, EXPECTED_MSG);
-		}).toThrow("toThrowWithMessage");
+		}).toThrow("Expected the function to throw an error");
 	});
 
 	it("should fail when error type does not match", () => {
