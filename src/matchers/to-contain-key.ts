@@ -1,4 +1,5 @@
 import type { jest } from "@rbxts/jest-globals";
+import { Array } from "@rbxts/luau-polyfill";
 
 export function toContainKey(
 	this: jest.MatcherContext,
@@ -7,7 +8,7 @@ export function toContainKey(
 ): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
-	const pass = typeIs(actual, "table") && expected in actual;
+	const pass = typeIs(actual, "table") && !Array.isArray(actual) && expected in actual;
 
 	return {
 		message: () => {

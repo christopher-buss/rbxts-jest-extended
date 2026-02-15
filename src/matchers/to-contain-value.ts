@@ -1,4 +1,5 @@
 import type { jest } from "@rbxts/jest-globals";
+import { Array, Object } from "@rbxts/luau-polyfill";
 
 import { contains } from "../utils";
 
@@ -30,21 +31,11 @@ export function toContainValue(
 }
 
 function getPass(context: jest.MatcherContext, actual: unknown, expected: unknown): boolean {
-	if (!typeIs(actual, "table")) {
+	if (!typeIs(actual, "table") || Array.isArray(actual)) {
 		return false;
 	}
 
-	const values: Array<defined> = [];
-	for (const [, value] of actual as Map<string, unknown>) {
-		values.push(value as defined);
-	}
+	const values = Object.values(actual) as Array<defined>;
 
-	return contains(
-		(a: unknown, b: unknown) => {
-			// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-			return context.equals(a, b, context["customTesters"]);
-		},
-		values,
-		expected,
-	);
+	return contains((a, b) => context.equals(a, b, context.customTesters), values, expected);
 }

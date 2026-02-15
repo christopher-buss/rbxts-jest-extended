@@ -1,4 +1,5 @@
 import type { jest } from "@rbxts/jest-globals";
+import { Array, Object } from "@rbxts/luau-polyfill";
 
 import { contains } from "../utils";
 
@@ -34,23 +35,13 @@ function getPass(
 	actual: unknown,
 	expected: ReadonlyArray<readonly [string, unknown]>,
 ): boolean {
-	if (!typeIs(actual, "table")) {
+	if (!typeIs(actual, "table") || Array.isArray(actual)) {
 		return false;
 	}
 
-	const entries: Array<defined> = [];
-	for (const [key, value] of actual as Map<string, unknown>) {
-		entries.push([key, value] as defined);
-	}
+	const entries = Object.entries(actual) as Array<readonly [string, unknown]>;
 
 	return expected.some((entry) => {
-		return contains(
-			(a: unknown, b: unknown) => {
-				// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-				return context.equals(a, b, context["customTesters"]);
-			},
-			entries,
-			entry,
-		);
+		return contains((a, b) => context.equals(a, b, context.customTesters), entries, entry);
 	});
 }

@@ -1,4 +1,5 @@
 import type { jest } from "@rbxts/jest-globals";
+import { Array } from "@rbxts/luau-polyfill";
 
 export function toContainAnyKeys(
 	this: jest.MatcherContext,
@@ -7,7 +8,8 @@ export function toContainAnyKeys(
 ): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
-	const pass = typeIs(actual, "table") && expected.some((key) => key in actual);
+	const pass =
+		typeIs(actual, "table") && !Array.isArray(actual) && expected.some((key) => key in actual);
 
 	return {
 		message: () => {

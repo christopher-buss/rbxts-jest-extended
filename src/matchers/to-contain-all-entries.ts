@@ -1,11 +1,12 @@
 import type { jest } from "@rbxts/jest-globals";
+import { Array, Object } from "@rbxts/luau-polyfill";
 
 import { containsEntry } from "../utils";
 
-export function toContainAllEntries(
+export function toContainAllEntries<E = unknown>(
 	this: jest.MatcherContext,
 	actual: unknown,
-	expected: ReadonlyArray<readonly [string, unknown]>,
+	expected: ReadonlyArray<readonly [keyof E, E[keyof E]]>,
 ): jest.CustomMatcherResult {
 	const { matcherHint, printExpected, printReceived } = this.utils;
 
@@ -29,30 +30,26 @@ export function toContainAllEntries(
 	};
 }
 
-function getPass(
+function getPass<E = unknown>(
 	context: jest.MatcherContext,
 	actual: unknown,
-	expected: ReadonlyArray<readonly [string, unknown]>,
+	expected: ReadonlyArray<readonly [keyof E, E[keyof E]]>,
 ): boolean {
-	if (!typeIs(actual, "table")) {
+	if (!typeIs(actual, "table") || Array.isArray(actual)) {
 		return false;
 	}
 
-	let keyCount = 0;
-	for (const [_key] of actual as Map<string, unknown>) {
-		keyCount += 1;
-	}
+	const keyCount = Object.keys(actual).size();
 
 	return (
 		expected.size() === keyCount &&
 		expected.every((entry) => {
 			return containsEntry(
-				(a: unknown, b: unknown) => {
-					// eslint-disable-next-line ts/no-unsafe-argument -- index signature access
-					return context.equals(a, b, context["customTesters"]);
+				(a, b) => {
+					return context.equals(a, b, context.customTesters);
 				},
 				actual as Record<string, unknown>,
-				entry as [string, unknown],
+				entry as unknown as [string, unknown],
 			);
 		})
 	);
