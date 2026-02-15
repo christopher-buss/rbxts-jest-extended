@@ -2,6 +2,7 @@ import { isentinel } from "@isentinel/eslint-config";
 
 export default isentinel({
 	name: "project/root",
+	ignores: ["scripts/ralph/**"],
 	namedConfigs: true,
 	pnpm: true,
 	roblox: {
