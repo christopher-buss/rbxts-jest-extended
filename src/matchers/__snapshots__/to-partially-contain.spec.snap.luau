@@ -10,14 +10,4 @@ Received:
   {{\"bax\": \"zax\", \"baz\": \"qux\", \"foo\": \"bar\"}}"
 ]=]
 
-exports[ [=[.toPartiallyContain should fail when array does not contain any matching partial object 1]=] ] = [=[
-
-"expect(received).toPartiallyContain(expected)
-
-Expected array to partially contain:
-  {\"baz\": \"qux\", \"foo\": \"bar\"}
-Received:
-  {{\"a\": 1, \"b\": 2}}"
-]=]
-
 return exports
