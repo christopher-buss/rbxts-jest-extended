@@ -55,9 +55,7 @@ describe(".toIncludeSamePartialMembers", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect([{ hello: "world" }]).toIncludeSamePartialMembers(
-				1 as unknown as ReadonlyArray<unknown>,
-			);
+			expect([{ hello: "world" }]).toIncludeSamePartialMembers(1 as never);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });

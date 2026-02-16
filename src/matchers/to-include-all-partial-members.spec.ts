@@ -36,7 +36,7 @@ describe(".toIncludeAllPartialMembers", () => {
 
 		expect(() => {
 			expect([{ hello: "world" }, { baz: "qux", foo: "bar" }]).toIncludeAllPartialMembers(
-				1 as unknown as ReadonlyArray<unknown>,
+				1 as never,
 			);
 		}).toThrowErrorMatchingSnapshot();
 	});

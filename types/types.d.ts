@@ -1,6 +1,8 @@
 export {};
 
-interface CustomMatchers<R> {
+type ArrayElement<T> = T extends ReadonlyArray<infer E> ? E : unknown;
+
+interface CustomMatchers<R, T = unknown> {
 	/**
 	 * Use `.fail` to explicitly force a test to fail with an optional message.
 	 *
@@ -294,7 +296,7 @@ interface CustomMatchers<R> {
 	 * expect(4).never.toBeOneOf([1, 2, 3]);
 	 * ```
 	 */
-	toBeOneOf: (members: ReadonlyArray<unknown>) => R;
+	toBeOneOf: (members: ReadonlyArray<T>) => R;
 	/**
 	 * Use `.toBePositive` when checking if a value is a positive `Number`.
 	 *
@@ -417,7 +419,7 @@ interface CustomMatchers<R> {
 	 * ]);
 	 * ```
 	 */
-	toContainAllEntries: (entries: ReadonlyArray<readonly [string, unknown]>) => R;
+	toContainAllEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, ObjectValue<T>]>) => R;
 	/**
 	 * Use `.toContainAllKeys` when checking if an object only contains all of
 	 * the provided keys.
@@ -429,7 +431,7 @@ interface CustomMatchers<R> {
 	 * expect({ a: "hello", b: "world" }).never.toContainAllKeys(["a"]);
 	 * ```
 	 */
-	toContainAllKeys: (keys: ReadonlyArray<string>) => R;
+	toContainAllKeys: (keys: ReadonlyArray<ObjectKey<T>>) => R;
 	/**
 	 * Use `.toContainAllValues` when checking if an object only contains all of
 	 * the provided values.
@@ -441,7 +443,7 @@ interface CustomMatchers<R> {
 	 * expect({ a: "foo", b: "bar" }).never.toContainAllValues(["foo"]);
 	 * ```
 	 */
-	toContainAllValues: (values: ReadonlyArray<unknown>) => R;
+	toContainAllValues: (values: ReadonlyArray<ObjectValue<T>>) => R;
 	/**
 	 * Use `.toContainAnyEntries` when checking if an object contains at least
 	 * one of the provided entries.
@@ -459,7 +461,7 @@ interface CustomMatchers<R> {
 	 * ]);
 	 * ```
 	 */
-	toContainAnyEntries: (entries: ReadonlyArray<readonly [string, unknown]>) => R;
+	toContainAnyEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, ObjectValue<T>]>) => R;
 	/**
 	 * Use `.toContainAnyKeys` when checking if an object contains at least one
 	 * of the provided keys.
@@ -471,7 +473,7 @@ interface CustomMatchers<R> {
 	 * expect({ name: "Steve" }).never.toContainAnyKeys(["occupation"]);
 	 * ```
 	 */
-	toContainAnyKeys: (keys: ReadonlyArray<string>) => R;
+	toContainAnyKeys: (keys: ReadonlyArray<ObjectKey<T>>) => R;
 	/**
 	 * Use `.toContainAnyValues` when checking if an object contains at least
 	 * one of the provided values.
@@ -483,7 +485,7 @@ interface CustomMatchers<R> {
 	 * expect({ a: "foo" }).never.toContainAnyValues(["bar", "baz"]);
 	 * ```
 	 */
-	toContainAnyValues: (values: ReadonlyArray<unknown>) => R;
+	toContainAnyValues: (values: ReadonlyArray<ObjectValue<T>>) => R;
 	/**
 	 * Use `.toContainEntries` when checking if an object contains all of the
 	 * provided entries.
@@ -501,7 +503,7 @@ interface CustomMatchers<R> {
 	 * ]);
 	 * ```
 	 */
-	toContainEntries: (entries: ReadonlyArray<readonly [string, unknown]>) => R;
+	toContainEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, ObjectValue<T>]>) => R;
 	/**
 	 * Use `.toContainEntry` when checking if an object contains the provided
 	 * entry.
@@ -513,7 +515,7 @@ interface CustomMatchers<R> {
 	 * expect({ a: "foo" }).never.toContainEntry(["a", "bar"]);
 	 * ```
 	 */
-	toContainEntry: (entry: readonly [string, unknown]) => R;
+	toContainEntry: (entry: readonly [ObjectKey<T>, ObjectValue<T>]) => R;
 	/**
 	 * Use `.toContainKey` when checking if an object contains the provided key.
 	 *
@@ -524,7 +526,7 @@ interface CustomMatchers<R> {
 	 * expect({ name: "Steve" }).never.toContainKey("age");
 	 * ```
 	 */
-	toContainKey: (key: string) => R;
+	toContainKey: (key: ObjectKey<T>) => R;
 	/**
 	 * Use `.toContainKeys` when checking if an object has all of the provided
 	 * keys.
@@ -536,7 +538,7 @@ interface CustomMatchers<R> {
 	 * expect({ a: "foo" }).never.toContainKeys(["a", "d"]);
 	 * ```
 	 */
-	toContainKeys: (keys: ReadonlyArray<string>) => R;
+	toContainKeys: (keys: ReadonlyArray<ObjectKey<T>>) => R;
 	/**
 	 * Use `.toContainValue` when checking if an object contains the provided
 	 * value.
@@ -548,7 +550,7 @@ interface CustomMatchers<R> {
 	 * expect({ name: "Steve" }).never.toContainValue("John");
 	 * ```
 	 */
-	toContainValue: (value: unknown) => R;
+	toContainValue: (value: ObjectValue<T>) => R;
 	/**
 	 * Use `.toContainValues` when checking if an object contains all of the
 	 * provided values.
@@ -560,7 +562,7 @@ interface CustomMatchers<R> {
 	 * expect({ a: "foo" }).never.toContainValues(["foo", "baz"]);
 	 * ```
 	 */
-	toContainValues: (values: ReadonlyArray<unknown>) => R;
+	toContainValues: (values: ReadonlyArray<ObjectValue<T>>) => R;
 	/**
 	 * Use `.toEndWith` when checking if a `String` ends with a given `String`
 	 * suffix.
@@ -668,7 +670,7 @@ interface CustomMatchers<R> {
 	 * expect([1, 2, 3]).never.toIncludeAllMembers([4, 5, 6]);
 	 * ```
 	 */
-	toIncludeAllMembers: (members: ReadonlyArray<unknown>) => R;
+	toIncludeAllMembers: <E = unknown>(members: E | ReadonlyArray<E>) => R;
 	/**
 	 * Use `.toIncludeAllPartialMembers` when checking if an `Array` contains
 	 * all the same partial members of a given set.
@@ -684,7 +686,7 @@ interface CustomMatchers<R> {
 	 * ]);
 	 * ```
 	 */
-	toIncludeAllPartialMembers: (members: ReadonlyArray<unknown>) => R;
+	toIncludeAllPartialMembers: (members: ReadonlyArray<Partial<ArrayElement<T>>>) => R;
 	/**
 	 * Use `.toIncludeAnyMembers` when checking if an `Array` contains any of
 	 * the members of a given set.
@@ -732,7 +734,7 @@ interface CustomMatchers<R> {
 	 * expect([1, 2, 3]).never.toIncludeSameMembers([1, 2]);
 	 * ```
 	 */
-	toIncludeSameMembers: (members: ReadonlyArray<unknown>) => R;
+	toIncludeSameMembers: <E = unknown>(members: ReadonlyArray<ArrayElement<E>>) => R;
 	/**
 	 * Use `.toIncludeSamePartialMembers` when checking if an `Array` contains
 	 * exactly the same partial members as a given set, in any order.
@@ -748,7 +750,7 @@ interface CustomMatchers<R> {
 	 * ]);
 	 * ```
 	 */
-	toIncludeSamePartialMembers: (members: ReadonlyArray<unknown>) => R;
+	toIncludeSamePartialMembers: (members: ReadonlyArray<Partial<ArrayElement<T>>>) => R;
 	/**
 	 * Use `.toPartiallyContain` when checking if any array value matches the
 	 * partial member.
@@ -762,7 +764,7 @@ interface CustomMatchers<R> {
 	 * expect([{ a: 1 }]).never.toPartiallyContain({ b: 2 });
 	 * ```
 	 */
-	toPartiallyContain: (member: unknown) => R;
+	toPartiallyContain: (member: Partial<ArrayElement<T>>) => R;
 	/**
 	 * Use `.toSatisfy` when you want to use a custom matcher by supplying a
 	 * predicate function that returns a `Boolean`.
@@ -774,7 +776,7 @@ interface CustomMatchers<R> {
 	 * expect(3).never.toSatisfy((n) => n === 2);
 	 * ```
 	 */
-	toSatisfy: (predicate: (x: unknown) => boolean) => R;
+	toSatisfy: (predicate: (x: T) => boolean) => R;
 	/**
 	 * Use `.toSatisfyAll` when you want to use a custom matcher by supplying a
 	 * predicate function that returns a `Boolean` for all values in an array.
@@ -786,7 +788,7 @@ interface CustomMatchers<R> {
 	 * expect([1, 3, 4, 5]).never.toSatisfyAll((n) => n % 2 === 1);
 	 * ```
 	 */
-	toSatisfyAll: (predicate: (x: unknown) => boolean) => R;
+	toSatisfyAll: (predicate: (x: ArrayElement<T>) => boolean) => R;
 	/**
 	 * Use `.toSatisfyAny` when you want to use a custom matcher by supplying a
 	 * predicate function that returns `true` for any matching value in an
@@ -799,7 +801,7 @@ interface CustomMatchers<R> {
 	 * expect([2, 4, 6, 8]).never.toSatisfyAny((n) => n % 2 === 1);
 	 * ```
 	 */
-	toSatisfyAny: (predicate: (x: unknown) => boolean) => R;
+	toSatisfyAny: (predicate: (x: ArrayElement<T>) => boolean) => R;
 	/**
 	 * Use `.toStartWith` when checking if a `String` starts with a given
 	 * `String` prefix.
@@ -840,7 +842,7 @@ declare module "@rbxts/jest-globals" {
 		interface InverseAsymmetricMatchers extends Expect {}
 
 		// eslint-disable-next-line ts/no-empty-object-type -- must match upstream Matchers signature
-		interface Matchers<R, T = {}> extends CustomMatchers<R> {}
+		interface Matchers<R, T = {}> extends CustomMatchers<R, T> {}
 
 		// Jest v29 adds customTesters to MatcherContext. Our runtime (v27) does
 		// not support this yet, but we forward the value to this.equals() so it
