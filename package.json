@@ -1,6 +1,6 @@
 {
 	"name": "@rbxts/jest-extended",
-	"version": "1.0.1-beta.3",
+	"version": "1.0.1",
 	"description": "Additional Jest matchers for roblox-ts projects.",
 	"keywords": ["roblox", "roblox-ts", "jest", "matchers", "testing"],
 	"repository": {
