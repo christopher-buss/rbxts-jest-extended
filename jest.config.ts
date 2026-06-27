@@ -1,14 +1,21 @@
-import type { Config } from "@isentinel/jest-roblox";
+import { defineConfig } from "@isentinel/jest-roblox";
 
-import process from "node:process";
-
-export default {
+export default defineConfig({
 	backend: "open-cloud",
-	ci: process.env["CI"] === "1",
-	compact: false,
 	outputFile: "jest-output.log",
 	placeFile: "test.rbxl",
-	projects: ["ReplicatedStorage"],
 	rojoProject: "test.project.json",
-	setupFiles: ["TestService/setup"],
-} satisfies Config;
+	test: {
+		projects: [
+			{
+				test: {
+					displayName: "rbxts-jest-extended",
+					include: ["src/**/*.spec.ts"],
+					mockDataModel: true,
+					outDir: "out",
+				},
+			},
+		],
+		setupFiles: ["./test/setup"],
+	},
+});

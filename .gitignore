@@ -20,3 +20,5 @@ sourcemap.json
 
 .vscode/mise-tools/
 .claude/state
+
+.jest-roblox/

@@ -15,9 +15,6 @@
 			"jest-extended": {
 				"$path": "out"
 			},
-			"jest.config": {
-				"$path": "test/jest.config.luau"
-			},
 			"rbxts_include": {
 				"$path": "include",
 				"node_modules": {
