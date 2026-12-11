@@ -1,6 +1,8 @@
 import type { jest } from "@rbxts/jest-globals";
 import type RegExp from "@rbxts/regexp";
 
+import { isInstanceOf } from "../utils";
+
 type ErrorType =
 	| ((...args: Array<unknown>) => { message: string })
 	| (abstract new (...args: Array<unknown>) => { message: string })
@@ -37,13 +39,9 @@ function captureError(actual: unknown, isFromReject: boolean): unknown {
 		return actual;
 	}
 
-	try {
-		(actual as () => void)();
-	} catch (err) {
-		return err;
-	}
-
-	return undefined;
+	// pcall, not try/catch: try/catch compiles to a roblox-ts runtime call.
+	const [success, err] = pcall(actual as () => void);
+	return success ? undefined : err;
 }
 
 function fail(text: string): jest.CustomMatcherResult {
@@ -73,12 +71,13 @@ function getExpectedError(
 	message: RegExp | string,
 ): { message: string; name: string } {
 	const messageStr = tostring(message);
-	try {
+	const [success, expected] = pcall(() => {
 		const ErrorClass = errorType as new (m: string) => { message: string; name: string };
 		return new ErrorClass(messageStr);
-	} catch {
-		return { name: (errorType as { name?: string }).name ?? "Error", message: messageStr };
-	}
+	});
+	return success
+		? expected
+		: { name: (errorType as { name?: string }).name ?? "Error", message: messageStr };
 }
 
 function negativeHint(utils: jest.MatcherContext["utils"]): string {
@@ -104,12 +103,12 @@ function isRegExp(value: unknown): value is RegExp {
 }
 
 function predicate(thrown: unknown, errorType: ErrorType, message: RegExp | string): boolean {
-	if (thrown === undefined || thrown === false || !(thrown instanceof errorType)) {
+	if (thrown === undefined || thrown === false || !isInstanceOf(thrown, errorType)) {
 		return false;
 	}
 
 	const thrownMessage =
-		typeIs(thrown, "table") && "message" in (thrown as object)
+		typeIs(thrown, "table") && "message" in thrown
 			? (thrown as { message: string }).message
 			: undefined;
 	if (thrownMessage === undefined) {
