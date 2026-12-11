@@ -5,7 +5,8 @@ exports[ [=[.never.toEqualIgnoringWhitespace should fail when strings match igno
 "expect(received).never.toEqualIgnoringWhitespace(expected)
 
 Expected values to not be equal while ignoring white-space (using ===):
-Expected: not  \".class  {  cssRule:  value;  }\"
+Expected: not  .class  {  cssRule:  value;  }
+
 "
 ]=]
 
@@ -15,10 +16,10 @@ exports[ [=[.toEqualIgnoringWhitespace should fail when strings are not equal ig
 
 Expected values to be equal while ignoring white-space (using ===):
 Expected:
-  \"#id { cssRule: value; }\"
+  #id { cssRule: value; }
 
 Received:
-  \".class { cssRule: value; }\""
+  .class { cssRule: value; }"
 ]=]
 
 return exports

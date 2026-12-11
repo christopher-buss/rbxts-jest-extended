@@ -4,4 +4,5 @@ _.path = [ '{{config_root}}/node_modules/.bin' ]
 
 [tools]
 "github:rojo-rbx/rojo" = "v7.7.0-rc.1"
-node = { version = "lts", postinstall = "corepack enable" }
+node = "lts"
+pnpm = "10.29.3"
