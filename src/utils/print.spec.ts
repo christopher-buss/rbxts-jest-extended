@@ -1,8 +1,35 @@
+import { diffStringsRaw } from "@rbxts-js/jest-diff";
 import { describe, expect, it } from "@rbxts/jest-globals";
 
-import { tokenize } from "./print";
+import { printExpected, printReceived, tokenize } from "./print";
+
+const MARKER_UTILS = {
+	EXPECTED_COLOR: (value: string) => `<e>${value}</e>`,
+	INVERTED_COLOR: (value: string) => `<i>${value}</i>`,
+	RECEIVED_COLOR: (value: string) => `<r>${value}</r>`,
+};
 
 describe("print-util module", () => {
+	it("should invert only the deleted tokens of the expected string", () => {
+		expect.assertions(1);
+
+		const diff = diffStringsRaw("#id { a }", ".class { a }", false);
+
+		expect(printExpected(MARKER_UTILS, diff)).toBe(
+			"<i><e>#id</e></i> <e>{</e> <e>a</e> <e>}</e>",
+		);
+	});
+
+	it("should invert only the inserted tokens of the received string", () => {
+		expect.assertions(1);
+
+		const diff = diffStringsRaw("#id { a }", ".class { a }", false);
+
+		expect(printReceived(MARKER_UTILS, diff)).toBe(
+			"<i><r>.class</r></i> <r>{</r> <r>a</r> <r>}</r>",
+		);
+	});
+
 	it("should tokenize given string", () => {
 		expect.assertions(1);
 
