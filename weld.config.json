@@ -1,0 +1,9 @@
+{
+	"entry": "luau/init.luau",
+	"luauRoot": ".",
+	"output": "bundle/jest-extended.luau",
+	"project": "bundle.project.json",
+	"deps": {
+		"alwaysBundle": ["@rbxts/luau-polyfill", "@rbxts/regexp", "@rbxts-js/jest-diff"]
+	}
+}

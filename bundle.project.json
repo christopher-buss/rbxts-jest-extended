@@ -1,0 +1,21 @@
+{
+	"name": "jest-extended",
+	"tree": {
+		"$className": "Folder",
+		"dist": {
+			"$path": "dist"
+		},
+		"luau": {
+			"$path": "luau"
+		},
+		"node_modules": {
+			"$className": "Folder",
+			"@rbxts": {
+				"$path": "node_modules/@rbxts"
+			},
+			"@rbxts-js": {
+				"$path": "node_modules/@rbxts-js"
+			}
+		}
+	}
+}
