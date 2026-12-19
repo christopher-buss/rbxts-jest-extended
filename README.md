@@ -25,6 +25,14 @@ import { toBeFalse, toBeTrue } from "@rbxts/jest-extended";
 expect.extend({ toBeFalse, toBeTrue });
 ```
 
+Or register every matcher from your Jest config:
+
+```ts
+export default {
+	setupFilesAfterEnv: ["@rbxts/jest-extended/all"],
+};
+```
+
 Type declarations are included automatically via `types.d.ts`.
 
 ## Matchers

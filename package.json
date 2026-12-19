@@ -16,12 +16,16 @@
 			"url": "https://mattphillips.io/"
 		}
 	],
-	"sideEffects": false,
+	"sideEffects": ["./dist/all.luau"],
 	"type": "module",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
 			"default": "./dist/init.luau"
+		},
+		"./all": {
+			"types": "./dist/all.d.ts",
+			"default": "./dist/all.luau"
 		},
 		"./package.json": "./package.json"
 	},
