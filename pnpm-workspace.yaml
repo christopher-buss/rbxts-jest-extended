@@ -16,6 +16,7 @@ trustPolicyIgnoreAfter: 10080
 
 patchedDependencies:
   "@rbxts-js/expect": patches/@rbxts-js__expect.patch
+  "@rbxts-js/jest-diff": patches/@rbxts-js__jest-diff.patch
 
 catalogs:
   cli:

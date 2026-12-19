@@ -1,6 +1,6 @@
-import { diffStringsRaw } from "@rbxts-js/jest-diff";
 import { describe, expect, it } from "@rbxts/jest-globals";
 
+import { diffStringsRaw } from "./jest-diff";
 import { printExpected, printReceived, tokenize } from "./print";
 
 const MARKER_UTILS = {

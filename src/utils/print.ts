@@ -1,5 +1,5 @@
-import type { Diff } from "@rbxts-js/jest-diff";
-import { DIFF_DELETE, DIFF_EQUAL, DIFF_INSERT } from "@rbxts-js/jest-diff";
+import type { Diff } from "./jest-diff";
+import { DIFF_DELETE, DIFF_EQUAL, DIFF_INSERT } from "./jest-diff";
 
 type ColorFunc = (value: string) => string;
 
