@@ -75,6 +75,7 @@
 		"@isentinel/eslint-config": "catalog:lint",
 		"@isentinel/jest-roblox": "catalog:test",
 		"@isentinel/tsconfig": "catalog:tsc",
+		"@isentinel/weld": "catalog:cli",
 		"@rbxts/compiler-types": "catalog:dev",
 		"@rbxts/jest": "catalog:test",
 		"@rbxts/jest-globals": "catalog:test",
