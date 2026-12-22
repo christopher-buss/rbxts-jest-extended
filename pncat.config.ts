@@ -43,5 +43,5 @@ export default defineConfig({
 			priority: 60,
 		},
 	],
-	postRun: 'eslint --fix "**/package.json" "**/pnpm-workspace.yaml"',
+	postRun: 'isentinel-lint --eslint --fix "**/package.json" "**/pnpm-workspace.yaml"',
 });
