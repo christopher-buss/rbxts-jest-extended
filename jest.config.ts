@@ -1,7 +1,8 @@
 import { defineConfig } from "@isentinel/jest-roblox";
 
 export default defineConfig({
-	backend: "open-cloud",
+	// CI passes `--backend open-cloud`.
+	backend: "studio-cli",
 	outputFile: "jest-output.log",
 	placeFile: "test.rbxl",
 	rojoProject: "test.project.json",

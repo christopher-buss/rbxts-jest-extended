@@ -22,9 +22,10 @@ compiled to Luau via `rbxtsc`. Reference implementation at
 | Test             | `pnpm test`      |
 | Rojo serve       | `pnpm serve`     |
 
-Tests require Roblox Open Cloud env vars (`ROBLOX_OPEN_CLOUD_API_KEY`,
-`ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID`) and run via Studio backend with
-`@isentinel/jest-roblox`.
+Tests run with `@isentinel/jest-roblox`. Locally they use the `studio-cli`
+backend: a hidden Roblox Studio, which must be installed and logged in. CI uses
+`--backend open-cloud`, which needs `ROBLOX_OPEN_CLOUD_API_KEY`,
+`ROBLOX_UNIVERSE_ID` and `ROBLOX_PLACE_ID`.
 
 ## Architecture
 
