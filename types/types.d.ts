@@ -2,6 +2,8 @@ export {};
 
 type ArrayElement<T> = T extends ReadonlyArray<infer E> ? E : unknown;
 
+type ObjectKey<T> = keyof T | string;
+
 interface CustomMatchers<R, T = unknown> {
 	/**
 	 * Use `.fail` to explicitly force a test to fail with an optional message.
@@ -425,7 +427,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * expect({ a: "foo", b: "bar" }).never.toContainAllEntries([["a", "foo"]]);
 	 * ```
 	 */
-	toContainAllEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, ObjectValue<T>]>) => R;
+	toContainAllEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, unknown]>) => R;
 	/**
 	 * Use `.toContainAllKeys` when checking if an object only contains all of
 	 * the provided keys.
@@ -449,7 +451,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * expect({ a: "foo", b: "bar" }).never.toContainAllValues(["foo"]);
 	 * ```
 	 */
-	toContainAllValues: (values: ReadonlyArray<ObjectValue<T>>) => R;
+	toContainAllValues: (values: ReadonlyArray<unknown>) => R;
 	/**
 	 * Use `.toContainAnyEntries` when checking if an object contains at least
 	 * one of the provided entries.
@@ -467,7 +469,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * ]);
 	 * ```
 	 */
-	toContainAnyEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, ObjectValue<T>]>) => R;
+	toContainAnyEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, unknown]>) => R;
 	/**
 	 * Use `.toContainAnyKeys` when checking if an object contains at least one
 	 * of the provided keys.
@@ -491,7 +493,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * expect({ a: "foo" }).never.toContainAnyValues(["bar", "baz"]);
 	 * ```
 	 */
-	toContainAnyValues: (values: ReadonlyArray<ObjectValue<T>>) => R;
+	toContainAnyValues: (values: ReadonlyArray<unknown>) => R;
 	/**
 	 * Use `.toContainEntries` when checking if an object contains all of the
 	 * provided entries.
@@ -509,7 +511,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * ]);
 	 * ```
 	 */
-	toContainEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, ObjectValue<T>]>) => R;
+	toContainEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, unknown]>) => R;
 	/**
 	 * Use `.toContainEntry` when checking if an object contains the provided
 	 * entry.
@@ -521,7 +523,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * expect({ a: "foo" }).never.toContainEntry(["a", "bar"]);
 	 * ```
 	 */
-	toContainEntry: (entry: readonly [ObjectKey<T>, ObjectValue<T>]) => R;
+	toContainEntry: (entry: readonly [ObjectKey<T>, unknown]) => R;
 	/**
 	 * Use `.toContainKey` when checking if an object contains the provided key.
 	 *
@@ -556,7 +558,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * expect({ name: "Steve" }).never.toContainValue("John");
 	 * ```
 	 */
-	toContainValue: (value: ObjectValue<T>) => R;
+	toContainValue: (value: unknown) => R;
 	/**
 	 * Use `.toContainValues` when checking if an object contains all of the
 	 * provided values.
@@ -568,7 +570,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * expect({ a: "foo" }).never.toContainValues(["foo", "baz"]);
 	 * ```
 	 */
-	toContainValues: (values: ReadonlyArray<ObjectValue<T>>) => R;
+	toContainValues: (values: ReadonlyArray<unknown>) => R;
 	/**
 	 * Use `.toEndWith` when checking if a `String` ends with a given `String`
 	 * suffix.
