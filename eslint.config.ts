@@ -20,14 +20,6 @@ export default isentinel(
 		},
 	},
 	{
-		name: "project/package-json",
-		files: ["package.json"],
-		rules: {
-			// pnpm/action-setup v4 only reads `packageManager`.
-			"package-json/consistent-package-manager-declaration": "off",
-		},
-	},
-	{
 		name: "project/matchers",
 		files: SOURCE_FILES,
 		rules: {

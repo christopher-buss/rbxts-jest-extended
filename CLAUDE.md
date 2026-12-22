@@ -53,5 +53,6 @@ build output.
 - **pnpm** — package manager
 - **ESLint** — linting + formatting (no Prettier), auto-fixes on save and
   pre-commit
-- **simple-git-hooks + lint-staged** — pre-commit runs eslint fix + typecheck
-- **mise** — manages Node.js and Rojo versions
+- **hk** — pre-commit runs lint fix + typecheck (`hk.pkl`). Run
+  `hk install --mise` once after `mise install`
+- **mise** — manages Node.js, pnpm, hk and Rojo versions
