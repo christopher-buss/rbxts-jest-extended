@@ -45,8 +45,8 @@ dev) → Rojo syncs to Roblox
 ## Testing
 
 Tests use `@rbxts/jest-globals` (`describe`, `expect`, `it`). Test files are
-`*.spec.ts` in `src/`. The test runner auto-rebuilds if source is newer than
-build output.
+`*.spec.ts` in `src/`. `pnpm test` compiles first (`pretest`), then the CLI
+builds the place and runs it.
 
 ## Tooling
 

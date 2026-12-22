@@ -58,7 +58,8 @@
 		"prepack": "nr build",
 		"release": "bumpp",
 		"serve": "rojo serve test.project.json",
-		"test": "node ./scripts/run-tests.ts",
+		"pretest": "pnpm dev:build",
+		"test": "jest-roblox",
 		"typecheck": "tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit"
 	},
 	"dependencies": {
