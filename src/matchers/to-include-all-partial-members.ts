@@ -30,22 +30,6 @@ export function toIncludeAllPartialMembers(
 	};
 }
 
-function getPass(
-	context: jest.MatcherContext,
-	actual: unknown,
-	expected: ReadonlyArray<unknown>,
-): boolean {
-	if (!Array.isArray(actual) || !Array.isArray(expected)) {
-		return false;
-	}
-
-	const equals = (a: unknown, b: unknown): boolean => context.equals(a, b, context.customTesters);
-
-	return (expected as Array<defined>).every((partial) => {
-		return isPartialMatch(equals, actual as Array<defined>, partial);
-	});
-}
-
 function isPartialMatch(
 	equals: (a: unknown, b: unknown) => boolean,
 	list: Array<defined>,
@@ -67,5 +51,21 @@ function isPartialMatch(
 		}
 
 		return true;
+	});
+}
+
+function getPass(
+	context: jest.MatcherContext,
+	actual: unknown,
+	expected: ReadonlyArray<unknown>,
+): boolean {
+	if (!Array.isArray(actual) || !Array.isArray(expected)) {
+		return false;
+	}
+
+	const equals = (a: unknown, b: unknown): boolean => context.equals(a, b, context.customTesters);
+
+	return (expected as Array<defined>).every((partial) => {
+		return isPartialMatch(equals, actual as Array<defined>, partial);
 	});
 }

@@ -1,4 +1,4 @@
-/* eslint-disable shopify/prefer-module-scope-constants -- Matches the upstream type definitions. */
+/* eslint-disable small-rules/prefer-module-scope-constants -- Matches the upstream type definitions. */
 declare module "@rbxts-js/jest-diff" {
 	import type { CompareKeys } from "@rbxts/pretty-format";
 

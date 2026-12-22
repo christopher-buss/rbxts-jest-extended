@@ -22,6 +22,18 @@ export function toHaveBeenCalledBefore(
 	return getResult(this, actual, expected, failIfNoSecondInvocation);
 }
 
+function smallest(values: Array<number>): number {
+	let result = math.huge;
+
+	for (const value of values) {
+		if (value < result) {
+			result = value;
+		}
+	}
+
+	return result;
+}
+
 function checkOrder(
 	firstOrder: Array<number>,
 	secondOrder: Array<number>,
@@ -88,16 +100,4 @@ function mockFailResult(
 		},
 		pass: false,
 	};
-}
-
-function smallest(values: Array<number>): number {
-	let result = math.huge;
-
-	for (const value of values) {
-		if (value < result) {
-			result = value;
-		}
-	}
-
-	return result;
 }

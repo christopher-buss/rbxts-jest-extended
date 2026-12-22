@@ -30,16 +30,6 @@ export function toPartiallyContain(
 	};
 }
 
-function getPass(context: jest.MatcherContext, actual: unknown, expected: unknown): boolean {
-	if (!Array.isArray(actual) || !typeIs(expected, "table")) {
-		return false;
-	}
-
-	const equals = (a: unknown, b: unknown): boolean => context.equals(a, b, context.customTesters);
-
-	return (actual as Array<defined>).some((value) => isPartialMatch(equals, value, expected));
-}
-
 function isPartialMatch(
 	equals: (a: unknown, b: unknown) => boolean,
 	value: unknown,
@@ -56,4 +46,14 @@ function isPartialMatch(
 	}
 
 	return true;
+}
+
+function getPass(context: jest.MatcherContext, actual: unknown, expected: unknown): boolean {
+	if (!Array.isArray(actual) || !typeIs(expected, "table")) {
+		return false;
+	}
+
+	const equals = (a: unknown, b: unknown): boolean => context.equals(a, b, context.customTesters);
+
+	return (actual as Array<defined>).some((value) => isPartialMatch(equals, value, expected));
 }

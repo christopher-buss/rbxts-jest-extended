@@ -45,9 +45,7 @@ function getPass(
 		values.size() === expected.size() &&
 		values.every((objectValue) => {
 			return contains(
-				(a, b) => {
-					return context.equals(a, b, context.customTesters);
-				},
+				(a, b) => context.equals(a, b, context.customTesters),
 				expected as ReadonlyArray<defined>,
 				objectValue,
 			);

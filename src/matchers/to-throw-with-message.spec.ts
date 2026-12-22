@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file -- need distinct error types for instanceof testing */
 /* eslint-disable ts/only-throw-error -- testing custom error classes with instanceof */
 import { describe, expect, it } from "@rbxts/jest-globals";
 import RegExp from "@rbxts/regexp";
@@ -13,6 +12,7 @@ class OtherError {
 	public message: string;
 	public name = "OtherError";
 
+	// eslint-disable-next-line unicorn/no-unnecessary-parameters -- must have the same shape as TestError
 	constructor(message: string) {
 		this.message = message;
 	}

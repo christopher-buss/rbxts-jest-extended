@@ -45,9 +45,7 @@ function getPass<E = unknown>(
 		expected.size() === keyCount &&
 		expected.every((entry) => {
 			return containsEntry(
-				(a, b) => {
-					return context.equals(a, b, context.customTesters);
-				},
+				(a, b) => context.equals(a, b, context.customTesters),
 				actual as Record<string, unknown>,
 				entry as unknown as [string, unknown],
 			);

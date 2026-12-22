@@ -27,11 +27,9 @@ export function toThrowWithMessage(
 	}
 
 	const expected = getExpectedError(errorType, message);
-	if (predicate(err, errorType, message)) {
-		return { message: () => passMessage(utils, err, expected), pass: true };
-	}
-
-	return { message: () => failMessage(utils, err, expected), pass: false };
+	return predicate(err, errorType, message)
+		? { message: () => passMessage(utils, err, expected), pass: true }
+		: { message: () => failMessage(utils, err, expected), pass: false };
 }
 
 function captureError(actual: unknown, isFromReject: boolean): unknown {
@@ -50,6 +48,10 @@ function captureError(actual: unknown, isFromReject: boolean): unknown {
 
 function fail(text: string): jest.CustomMatcherResult {
 	return { message: () => text, pass: false };
+}
+
+function positiveHint(utils: jest.MatcherContext["utils"]): string {
+	return utils.matcherHint(".toThrowWithMessage", "function", "type", HINT_OPTIONS);
 }
 
 function failMessage(
@@ -72,14 +74,11 @@ function getExpectedError(
 ): { message: string; name: string } {
 	const messageStr = tostring(message);
 	try {
-		return new (errorType as new (m: string) => { message: string; name: string })(messageStr);
+		const ErrorClass = errorType as new (m: string) => { message: string; name: string };
+		return new ErrorClass(messageStr);
 	} catch {
 		return { name: (errorType as { name?: string }).name ?? "Error", message: messageStr };
 	}
-}
-
-function isRegExp(value: unknown): value is RegExp {
-	return typeIs(value, "table") && "test" in value;
 }
 
 function negativeHint(utils: jest.MatcherContext["utils"]): string {
@@ -100,8 +99,8 @@ function passMessage(
 	);
 }
 
-function positiveHint(utils: jest.MatcherContext["utils"]): string {
-	return utils.matcherHint(".toThrowWithMessage", "function", "type", HINT_OPTIONS);
+function isRegExp(value: unknown): value is RegExp {
+	return typeIs(value, "table") && "test" in value;
 }
 
 function predicate(thrown: unknown, errorType: ErrorType, message: RegExp | string): boolean {
