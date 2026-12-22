@@ -1,6 +1,0 @@
-{
-	"*": "pnpm exec isentinel-lint --eslint --fix",
-	"*.ts": [
-		"sh -c 'pnpm exec tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit'"
-	]
-}

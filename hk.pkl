@@ -1,0 +1,40 @@
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
+
+local guards = new Mapping<String, Step> {
+    ["check-merge-conflict"] = (Builtins.check_merge_conflict) {}
+    ["detect-private-key"] = (Builtins.detect_private_key) {}
+}
+
+local lint = new Step {
+    glob = List("*.ts", "*.tsx", "*.js", "*.json", "*.jsonc", "*.md", "*.toml", "*.yaml", "*.yml")
+    check = "isentinel-lint --eslint {{files}}"
+    fix = "isentinel-lint --eslint --fix {{files}}"
+}
+
+// Without the flag, pnpm can install first and rewrite the lockfile mid-commit.
+local typecheck = new Step {
+    glob = List("*.ts", "*.tsx")
+    depends = List("lint")
+    check = "pnpm --config.verify-deps-before-run=false run typecheck"
+}
+
+hooks {
+    ["pre-commit"] {
+        fix = true
+        stash = "none"
+        steps {
+            ...guards
+            ["lint"] = lint
+            ["typecheck"] = typecheck
+        }
+    }
+    ["check"] {
+        steps {
+            ...guards
+            ["lint"] = lint
+            ["typecheck"] = typecheck
+        }
+    }
+}
