@@ -40,9 +40,7 @@ function getPass(
 	}
 
 	return containsEntry(
-		(a, b) => {
-			return context.equals(a, b, context.customTesters);
-		},
+		(a, b) => context.equals(a, b, context.customTesters),
 		actual as Record<string, unknown>,
 		expected as [string, unknown],
 	);

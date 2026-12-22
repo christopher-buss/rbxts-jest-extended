@@ -31,6 +31,7 @@ describe("utils", () => {
 	describe(determinePropertyMessage, () => {
 		it("should return 'Not Accessible' if the value is undefined", () => {
 			expect.assertions(1);
+
 			expect(determinePropertyMessage(undefined, "length")).toBe("Not Accessible");
 		});
 

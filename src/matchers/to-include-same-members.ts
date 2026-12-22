@@ -28,28 +28,6 @@ export function toIncludeSameMembers(
 	};
 }
 
-function getPass(
-	context: jest.MatcherContext,
-	actual: unknown,
-	expected: ReadonlyArray<unknown>,
-): boolean {
-	if (!Array.isArray(actual) || !Array.isArray(expected)) {
-		return false;
-	}
-
-	if (actual.size() !== expected.size()) {
-		return false;
-	}
-
-	return predicate(
-		(a, b) => {
-			return context.equals(a, b, context.customTesters);
-		},
-		actual as Array<defined>,
-		expected as Array<defined>,
-	);
-}
-
 function predicate(
 	equals: (a: unknown, b: unknown) => boolean,
 	actual: Array<defined>,
@@ -68,4 +46,20 @@ function predicate(
 	}
 
 	return remaining.size() === 0;
+}
+
+function getPass(
+	context: jest.MatcherContext,
+	actual: unknown,
+	expected: ReadonlyArray<unknown>,
+): boolean {
+	if (!Array.isArray(actual) || !Array.isArray(expected) || actual.size() !== expected.size()) {
+		return false;
+	}
+
+	return predicate(
+		(a, b) => context.equals(a, b, context.customTesters),
+		actual as Array<defined>,
+		expected as Array<defined>,
+	);
 }

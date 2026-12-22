@@ -17,7 +17,7 @@ function isHookInput(value: unknown): value is HookInput {
 		return false;
 	}
 
-	const { tool_input } = value as { tool_input: unknown };
+	const { tool_input } = value;
 	return typeof tool_input === "object" && tool_input !== null && "file_path" in tool_input;
 }
 
@@ -34,6 +34,8 @@ if (typeof filePath !== "string" || !/\.(ts|tsx)$/.test(filePath)) {
 	process.exit(0);
 }
 
+const TS_ERROR_REGEX = /error TS/i;
+
 // Cache file for tsconfig hash in .claude/state/
 const projectDirectory = process.env["CLAUDE_PROJECT_DIR"] ?? process.cwd();
 const stateDirectory = join(projectDirectory, ".claude", "state");
@@ -42,27 +44,6 @@ if (!existsSync(stateDirectory)) {
 }
 
 const cacheFile = join(stateDirectory, "tsconfig-cache.txt");
-
-function findTsconfigForFile(targetFile: string): string | undefined {
-	let directory = dirname(targetFile);
-	const root = projectDirectory;
-
-	while (directory.length >= root.length) {
-		const solutionConfig = join(directory, "tsconfig.json");
-		if (existsSync(solutionConfig)) {
-			return resolveViaReferences(directory, solutionConfig, targetFile) ?? solutionConfig;
-		}
-
-		const parent = dirname(directory);
-		if (parent === directory) {
-			break;
-		}
-
-		directory = parent;
-	}
-
-	return undefined;
-}
 
 function resolveViaReferences(
 	directory: string,
@@ -92,6 +73,27 @@ function resolveViaReferences(
 	return undefined;
 }
 
+function findTsconfigForFile(targetFile: string): string | undefined {
+	let directory = dirname(targetFile);
+	const root = projectDirectory;
+
+	while (directory.length >= root.length) {
+		const solutionConfig = join(directory, "tsconfig.json");
+		if (existsSync(solutionConfig)) {
+			return resolveViaReferences(directory, solutionConfig, targetFile) ?? solutionConfig;
+		}
+
+		const parent = dirname(directory);
+		if (parent === directory) {
+			break;
+		}
+
+		directory = parent;
+	}
+
+	return undefined;
+}
+
 const tsconfig = findTsconfigForFile(filePath);
 // No tsconfig found, skip
 if (tsconfig === undefined) {
@@ -114,6 +116,7 @@ try {
 		stdio: "pipe",
 	});
 } catch (err_) {
+	// eslint-disable-next-line ts/no-unsafe-type-assertion -- shape of an execSync failure
 	const err = err_ as { message?: string; stderr?: Buffer; stdout?: Buffer };
 	const stdout = err.stdout?.toString() ?? "";
 	const stderr = err.stderr?.toString() ?? "";
@@ -128,9 +131,9 @@ try {
 		output = message;
 	}
 
-	if (/error TS/i.test(output)) {
+	if (TS_ERROR_REGEX.test(output)) {
 		const maxErrors = 5;
-		const allErrors = output.split("\n").filter((line) => /error TS/i.test(line));
+		const allErrors = output.split("\n").filter((line) => TS_ERROR_REGEX.test(line));
 		const errorCount = allErrors.length;
 		const errors = allErrors.slice(0, maxErrors).join("\n");
 		const truncated = errorCount > maxErrors;

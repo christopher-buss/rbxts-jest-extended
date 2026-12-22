@@ -41,9 +41,7 @@ function getPass(
 
 	return (expected as Array<defined>).some((member) => {
 		return contains(
-			(a, b) => {
-				return context.equals(a, b, context.customTesters);
-			},
+			(a, b) => context.equals(a, b, context.customTesters),
 			actual as ReadonlyArray<defined>,
 			member,
 		);

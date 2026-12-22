@@ -30,27 +30,6 @@ export function toIncludeSamePartialMembers(
 	};
 }
 
-function getPass(
-	context: jest.MatcherContext,
-	actual: unknown,
-	expected: ReadonlyArray<unknown>,
-): boolean {
-	if (!Array.isArray(actual) || !Array.isArray(expected)) {
-		return false;
-	}
-
-	const actualArray = actual as Array<defined>;
-	const expectedArray = expected as Array<defined>;
-
-	if (actualArray.size() !== expectedArray.size()) {
-		return false;
-	}
-
-	const equals = (a: unknown, b: unknown): boolean => context.equals(a, b, context.customTesters);
-
-	return predicate(equals, actualArray, expectedArray);
-}
-
 function isPartialMatch(
 	equals: (a: unknown, b: unknown) => boolean,
 	value: unknown,
@@ -89,4 +68,25 @@ function predicate(
 	}
 
 	return remaining.size() === 0;
+}
+
+function getPass(
+	context: jest.MatcherContext,
+	actual: unknown,
+	expected: ReadonlyArray<unknown>,
+): boolean {
+	if (!Array.isArray(actual) || !Array.isArray(expected)) {
+		return false;
+	}
+
+	const actualArray = actual as Array<defined>;
+	const expectedArray = expected as Array<defined>;
+
+	if (actualArray.size() !== expectedArray.size()) {
+		return false;
+	}
+
+	const equals = (a: unknown, b: unknown): boolean => context.equals(a, b, context.customTesters);
+
+	return predicate(equals, actualArray, expectedArray);
 }

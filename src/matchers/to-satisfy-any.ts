@@ -11,7 +11,7 @@ export function toSatisfyAny(
 	let pass = false;
 
 	if (Array.isArray(actual)) {
-		pass = (actual as Array<defined>).some(expected as (x: defined) => boolean);
+		pass = (actual as Array<defined>).some(expected);
 	}
 
 	return {

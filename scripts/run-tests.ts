@@ -14,7 +14,8 @@ const args = process.argv.slice(2);
 async function getNewestMtime(directory: string, pattern = "**/*.{ts,luau}"): Promise<number> {
 	let newest = 0;
 
-	for await (const path of glob(pattern, { cwd: directory })) {
+	const paths = glob(pattern, { cwd: directory });
+	for await (const path of paths) {
 		const stat = statSync(join(directory, path));
 		newest = Math.max(newest, stat.mtimeMs);
 	}

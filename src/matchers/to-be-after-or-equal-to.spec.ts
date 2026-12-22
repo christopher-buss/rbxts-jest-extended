@@ -39,7 +39,7 @@ describe(".never.toBeAfterOrEqualTo", () => {
 	it("should pass when given a non-DateTime value", () => {
 		expect.assertions(1);
 
-		expect("not a date" as unknown).never.toBeAfterOrEqualTo(earlier);
+		expect("not a date").never.toBeAfterOrEqualTo(earlier);
 	});
 
 	it("should fail when given a later date", () => {

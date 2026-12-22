@@ -11,7 +11,7 @@ export function fail(
 		message: () => {
 			return message !== undefined && message !== ""
 				? message
-				: `${matcherHint(".fail", "received", "")}\n\n` + "fails by .fail() assertion";
+				: `${matcherHint(".fail", "received", "")}\n\nfails by .fail() assertion`;
 		},
 		pass: false,
 	};

@@ -11,7 +11,7 @@ export function pass(
 		message: () => {
 			return message !== undefined && message !== ""
 				? message
-				: `${matcherHint(".pass", "received", "")}\n\n` + "passes by .pass() assertion";
+				: `${matcherHint(".pass", "received", "")}\n\npasses by .pass() assertion`;
 		},
 		pass: true,
 	};

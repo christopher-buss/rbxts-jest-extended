@@ -16,43 +16,9 @@ interface Token {
 	value: string;
 }
 
-export function printExpected(utils: PrintUtils, diffs: Array<Diff>): string {
-	return diffs.reduce((accumulator: string, [operation, value]: Diff) => {
-		if (operation === DIFF_EQUAL) {
-			return accumulator + colorTokens(value, utils.EXPECTED_COLOR);
-		}
-
-		if (operation === DIFF_DELETE) {
-			return (
-				accumulator +
-				colorTokens(value, (str: string) => utils.INVERTED_COLOR(utils.EXPECTED_COLOR(str)))
-			);
-		}
-
-		return accumulator;
-	}, "");
-}
-
-export function printReceived(utils: PrintUtils, diffs: Array<Diff>): string {
-	return diffs.reduce((accumulator: string, [operation, value]: Diff) => {
-		if (operation === DIFF_EQUAL) {
-			return accumulator + colorTokens(value, utils.RECEIVED_COLOR);
-		}
-
-		if (operation === DIFF_INSERT) {
-			return (
-				accumulator +
-				colorTokens(value, (str: string) => utils.INVERTED_COLOR(utils.RECEIVED_COLOR(str)))
-			);
-		}
-
-		return accumulator;
-	}, "");
-}
-
 export function tokenize(str: string): Array<Token> {
 	const isWhitespace = (char: string): boolean => string.match(char, "%s")[0] !== undefined;
-	const tokens: Array<Token> = [];
+	const tokens = new Array<Token>();
 	let index = 0;
 	let token: Token | undefined;
 
@@ -85,10 +51,44 @@ export function tokenize(str: string): Array<Token> {
 	return tokens;
 }
 
+export function printExpected(utils: PrintUtils, diffs: Array<Diff>): string {
+	return diffs.reduce((accumulator: string, [operation, value]) => {
+		if (operation === DIFF_EQUAL) {
+			return accumulator + colorTokens(value, utils.EXPECTED_COLOR);
+		}
+
+		if (operation === DIFF_DELETE) {
+			return (
+				accumulator +
+				colorTokens(value, (str) => utils.INVERTED_COLOR(utils.EXPECTED_COLOR(str)))
+			);
+		}
+
+		return accumulator;
+	}, "");
+}
+
+export function printReceived(utils: PrintUtils, diffs: Array<Diff>): string {
+	return diffs.reduce((accumulator: string, [operation, value]) => {
+		if (operation === DIFF_EQUAL) {
+			return accumulator + colorTokens(value, utils.RECEIVED_COLOR);
+		}
+
+		if (operation === DIFF_INSERT) {
+			return (
+				accumulator +
+				colorTokens(value, (str) => utils.INVERTED_COLOR(utils.RECEIVED_COLOR(str)))
+			);
+		}
+
+		return accumulator;
+	}, "");
+}
+
 function colorTokens(str: string, color: ColorFunc): string {
 	const tokens = tokenize(str);
 
-	return tokens.reduce((accumulator: string, { isWhitespace, value }: Token) => {
+	return tokens.reduce((accumulator: string, { isWhitespace, value }) => {
 		return accumulator + (isWhitespace ? value : color(value));
 	}, "");
 }

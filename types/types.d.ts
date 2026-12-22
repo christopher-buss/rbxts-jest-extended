@@ -372,8 +372,10 @@ interface CustomMatchers<R, T = unknown> {
 	 *
 	 * ```ts
 	 * let count = 0;
-	 * expect(() => count++).toChange(() => count);
-	 * expect(() => {}).never.toChange(() => count);
+	 * expect(() => {
+	 * 	count += 1;
+	 * }).toChange(() => count);
+	 * expect(() => count).never.toChange(() => count);
 	 * ```
 	 */
 	toChange: (checker: () => unknown) => R;
@@ -385,8 +387,12 @@ interface CustomMatchers<R, T = unknown> {
 	 *
 	 * ```ts
 	 * let count = 0;
-	 * expect(() => (count += 5)).toChangeBy(() => count, 5);
-	 * expect(() => count++).never.toChangeBy(() => count, 5);
+	 * expect(() => {
+	 * 	count += 5;
+	 * }).toChangeBy(() => count, 5);
+	 * expect(() => {
+	 * 	count += 1;
+	 * }).never.toChangeBy(() => count, 5);
 	 * ```
 	 */
 	toChangeBy: (checker: () => number, by?: number) => R;
@@ -398,8 +404,10 @@ interface CustomMatchers<R, T = unknown> {
 	 *
 	 * ```ts
 	 * let status = "idle";
-	 * expect(() => (status = "active")).toChangeTo(() => status, "active");
-	 * expect(() => {}).never.toChangeTo(() => status, "done");
+	 * expect(() => {
+	 * 	status = "active";
+	 * }).toChangeTo(() => status, "active");
+	 * expect(() => status).never.toChangeTo(() => status, "done");
 	 * ```
 	 */
 	toChangeTo: (checker: () => unknown, to: unknown) => R;
@@ -414,9 +422,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * 	["a", "foo"],
 	 * 	["b", "bar"],
 	 * ]);
-	 * expect({ a: "foo", b: "bar" }).never.toContainAllEntries([
-	 * 	["a", "foo"],
-	 * ]);
+	 * expect({ a: "foo", b: "bar" }).never.toContainAllEntries([["a", "foo"]]);
 	 * ```
 	 */
 	toContainAllEntries: (entries: ReadonlyArray<readonly [ObjectKey<T>, ObjectValue<T>]>) => R;
@@ -678,12 +684,8 @@ interface CustomMatchers<R, T = unknown> {
 	 * @example
 	 *
 	 * ```ts
-	 * expect([{ foo: "bar", baz: "qux" }]).toIncludeAllPartialMembers([
-	 * 	{ foo: "bar" },
-	 * ]);
-	 * expect([{ foo: "bar" }]).never.toIncludeAllPartialMembers([
-	 * 	{ foo: "qux" },
-	 * ]);
+	 * expect([{ baz: "qux", foo: "bar" }]).toIncludeAllPartialMembers([{ foo: "bar" }]);
+	 * expect([{ foo: "bar" }]).never.toIncludeAllPartialMembers([{ foo: "qux" }]);
 	 * ```
 	 */
 	toIncludeAllPartialMembers: (members: ReadonlyArray<Partial<ArrayElement<T>>>) => R;
@@ -742,12 +744,8 @@ interface CustomMatchers<R, T = unknown> {
 	 * @example
 	 *
 	 * ```ts
-	 * expect([{ foo: "bar", baz: "qux" }]).toIncludeSamePartialMembers([
-	 * 	{ foo: "bar" },
-	 * ]);
-	 * expect([{ a: 1 }, { b: 2 }]).never.toIncludeSamePartialMembers([
-	 * 	{ a: 1 },
-	 * ]);
+	 * expect([{ baz: "qux", foo: "bar" }]).toIncludeSamePartialMembers([{ foo: "bar" }]);
+	 * expect([{ a: 1 }, { b: 2 }]).never.toIncludeSamePartialMembers([{ a: 1 }]);
 	 * ```
 	 */
 	toIncludeSamePartialMembers: (members: ReadonlyArray<Partial<ArrayElement<T>>>) => R;
@@ -758,7 +756,7 @@ interface CustomMatchers<R, T = unknown> {
 	 * @example
 	 *
 	 * ```ts
-	 * expect([{ foo: "bar", baz: "qux" }]).toPartiallyContain({
+	 * expect([{ baz: "qux", foo: "bar" }]).toPartiallyContain({
 	 * 	foo: "bar",
 	 * });
 	 * expect([{ a: 1 }]).never.toPartiallyContain({ b: 2 });
@@ -772,8 +770,8 @@ interface CustomMatchers<R, T = unknown> {
 	 * @example
 	 *
 	 * ```ts
-	 * expect(2).toSatisfy((n) => n === 2);
-	 * expect(3).never.toSatisfy((n) => n === 2);
+	 * expect(2).toSatisfy((value) => value === 2);
+	 * expect(3).never.toSatisfy((value) => value === 2);
 	 * ```
 	 */
 	toSatisfy: (predicate: (x: T) => boolean) => R;
@@ -784,8 +782,8 @@ interface CustomMatchers<R, T = unknown> {
 	 * @example
 	 *
 	 * ```ts
-	 * expect([1, 3, 5, 7]).toSatisfyAll((n) => n % 2 === 1);
-	 * expect([1, 3, 4, 5]).never.toSatisfyAll((n) => n % 2 === 1);
+	 * expect([1, 3, 5, 7]).toSatisfyAll((value) => value % 2 === 1);
+	 * expect([1, 3, 4, 5]).never.toSatisfyAll((value) => value % 2 === 1);
 	 * ```
 	 */
 	toSatisfyAll: (predicate: (x: ArrayElement<T>) => boolean) => R;
@@ -797,8 +795,8 @@ interface CustomMatchers<R, T = unknown> {
 	 * @example
 	 *
 	 * ```ts
-	 * expect([2, 3, 6, 8]).toSatisfyAny((n) => n % 2 === 1);
-	 * expect([2, 4, 6, 8]).never.toSatisfyAny((n) => n % 2 === 1);
+	 * expect([2, 3, 6, 8]).toSatisfyAny((value) => value % 2 === 1);
+	 * expect([2, 4, 6, 8]).never.toSatisfyAny((value) => value % 2 === 1);
 	 * ```
 	 */
 	toSatisfyAny: (predicate: (x: ArrayElement<T>) => boolean) => R;
