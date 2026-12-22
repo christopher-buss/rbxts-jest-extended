@@ -2,7 +2,17 @@
 	"name": "@rbxts/jest-extended",
 	"version": "1.1.0",
 	"description": "Additional Jest matchers for roblox-ts projects.",
-	"keywords": ["roblox", "roblox-ts", "jest", "matchers", "testing"],
+	"keywords": [
+		"roblox",
+		"roblox-ts",
+		"jest",
+		"matchers",
+		"testing"
+	],
+	"homepage": "https://github.com/christopher-buss/rbxts-jest-extended#readme",
+	"bugs": {
+		"url": "https://github.com/christopher-buss/rbxts-jest-extended/issues"
+	},
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/christopher-buss/rbxts-jest-extended"
@@ -16,7 +26,9 @@
 			"url": "https://mattphillips.io/"
 		}
 	],
-	"sideEffects": ["./dist/all.luau"],
+	"sideEffects": [
+		"./dist/all.luau"
+	],
 	"type": "module",
 	"exports": {
 		".": {
@@ -32,13 +44,17 @@
 	"main": "./dist/init.luau",
 	"module": "./dist/init.luau",
 	"types": "./types/types.d.ts",
-	"files": ["dist", "types", "!dist/**/*.tsbuildinfo"],
+	"files": [
+		"dist",
+		"types",
+		"!dist/**/*.tsbuildinfo"
+	],
 	"scripts": {
 		"build": "rbxtsc --project tsconfig.lib.json",
 		"dev:build": "rbxtsc --type=game --rojo test.project.json",
 		"dev:watch": "rbxtsc --type=game --rojo test.project.json --watch",
-		"lint": "eslint --cache",
-		"lint:ci": "eslint --cache --cache-strategy content",
+		"lint": "isentinel-lint --eslint",
+		"lint:ci": "isentinel-lint --eslint",
 		"prepack": "nr build",
 		"prepare": "simple-git-hooks",
 		"release": "bumpp",
@@ -46,22 +62,14 @@
 		"test": "node ./scripts/run-tests.ts",
 		"typecheck": "tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit"
 	},
-	"simple-git-hooks": {
-		"pre-commit": "pnpm lint-staged"
-	},
-	"lint-staged": {
-		"*": "pnpm exec eslint --fix --no-warn-ignored",
-		"*.ts": [
-			"sh -c 'pnpm exec tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit'"
-		]
-	},
 	"dependencies": {
 		"@rbxts-js/jest-diff": "catalog:test",
 		"@rbxts/luau-polyfill": "catalog:prod",
 		"@rbxts/regexp": "catalog:prod"
 	},
 	"devDependencies": {
-		"@antfu/ni": "catalog:",
+		"@antfu/ni": "catalog:cli",
+		"@interfere/landmines": "catalog:lint",
 		"@isentinel/eslint-config": "catalog:lint",
 		"@isentinel/jest-roblox": "catalog:test",
 		"@isentinel/tsconfig": "catalog:tsc",
@@ -75,12 +83,10 @@
 		"eslint": "catalog:lint",
 		"eslint-plugin-erasable-syntax-only": "catalog:lint",
 		"eslint-plugin-jest": "catalog:lint",
-		"eslint_d": "catalog:lint",
-		"file-entry-cache": "catalog:dev",
+		"eslint-plugin-n": "catalog:lint",
 		"get-tsconfig": "catalog:tsc",
 		"jiti": "catalog:script",
 		"lint-staged": "catalog:lint",
-		"madge": "catalog:dev",
 		"pncat": "catalog:dev",
 		"roblox-ts": "catalog:dev",
 		"simple-git-hooks": "catalog:lint",
@@ -89,5 +95,12 @@
 	"packageManager": "pnpm@10.29.3+sha512.498e1fb4cca5aa06c1dcf2611e6fafc50972ffe7189998c409e90de74566444298ffe43e6cd2acdc775ba1aa7cc5e092a8b7054c811ba8c5770f84693d33d2dc",
 	"engines": {
 		"node": ">=v24.12.0"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": ">=26.0.0",
+			"onFail": "warn"
+		}
 	}
 }

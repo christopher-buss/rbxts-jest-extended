@@ -57,11 +57,11 @@ jobs:
       - name: Cache ESLint
         uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
         with:
-          key: eslint-cache-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml', 'eslint.config.*', '.eslintignore') }}-${{ github.run_id }}
-          path: .eslintcache
+          key: lint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.run_id }}
+          path: node_modules/.cache/isentinel-lint
           restore-keys: |
-            eslint-cache-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml', 'eslint.config.*', '.eslintignore') }}-
-            eslint-cache-${{ runner.os }}-
+            lint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            lint-${{ runner.os }}-
 
       - name: Build
         run: nr build
@@ -92,9 +92,9 @@ jobs:
       - name: Install
         run: pnpm install
 
-      - env:
+      - name: Test
+        run: pnpm test --backend open-cloud
+        env:
           ROBLOX_OPEN_CLOUD_API_KEY: ${{ secrets.ROBLOX_OPEN_CLOUD_API_KEY }}
           ROBLOX_PLACE_ID: ${{ secrets.ROBLOX_PLACE_ID }}
           ROBLOX_UNIVERSE_ID: ${{ secrets.ROBLOX_UNIVERSE_ID }}
-        name: Test
-        run: pnpm test --backend open-cloud
