@@ -36,7 +36,7 @@ describe(".toContainAllValues", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(deep).toContainAllValues([{ hello: "world" }]);
+			expect<unknown>(deep).toContainAllValues([{ hello: "world" }]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -44,11 +44,11 @@ describe(".toContainAllValues", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect(undefined).toContainAllValues(["world", 0, false]);
+			expect<unknown>(undefined).toContainAllValues(["world", 0, false]);
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect(42).toContainAllValues(["world", 0, false]);
+			expect<unknown>(42).toContainAllValues(["world", 0, false]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -56,7 +56,7 @@ describe(".toContainAllValues", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["world", 0, false]).toContainAllValues(["world", 0, false]);
+			expect<unknown>(["world", 0, false]).toContainAllValues(["world", 0, false]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
@@ -71,7 +71,7 @@ describe(".never.toContainAllValues", () => {
 	it("should pass when given object does not contain all values including objects", () => {
 		expect.assertions(1);
 
-		expect(deep).never.toContainAllValues(["duck", { foo: "bar" }]);
+		expect<unknown>(deep).never.toContainAllValues(["duck", { foo: "bar" }]);
 	});
 
 	it("should fail when given object contains all primitive values", () => {

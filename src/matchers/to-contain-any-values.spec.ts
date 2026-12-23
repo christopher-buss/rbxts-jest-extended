@@ -40,11 +40,11 @@ describe(".toContainAnyValues", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect(undefined).toContainAnyValues(["foo"]);
+			expect<unknown>(undefined).toContainAnyValues(["foo"]);
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect(42).toContainAnyValues(["foo"]);
+			expect<unknown>(42).toContainAnyValues(["foo"]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -52,7 +52,7 @@ describe(".toContainAnyValues", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["foo"]).toContainAnyValues(["foo"]);
+			expect<unknown>(["foo"]).toContainAnyValues(["foo"]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });

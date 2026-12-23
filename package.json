@@ -60,7 +60,7 @@
 		"serve": "rojo serve test.project.json",
 		"pretest": "pnpm dev:build",
 		"test": "jest-roblox",
-		"typecheck": "tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit"
+		"typecheck": "tsgo --project tsconfig.json --noEmit && tsgo --project type-tests/tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit"
 	},
 	"dependencies": {
 		"@rbxts-js/jest-diff": "catalog:test",
