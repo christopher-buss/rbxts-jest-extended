@@ -1,0 +1,11 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		// TypeScript 7 rejects the values that roblox-ts needs for these options.
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"types": ["compiler-types", "types"],
+		"downlevelIteration": null
+	},
+	"include": ["./src/**/*.spec-d.ts", "types/types.d.ts"]
+}

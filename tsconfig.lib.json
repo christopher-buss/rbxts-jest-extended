@@ -5,5 +5,5 @@
 		"declaration": true,
 		"outDir": "dist"
 	},
-	"exclude": ["./node_modules", "src/**/*.spec.ts", "out", "dist"]
+	"exclude": ["./node_modules", "src/**/*.spec.ts", "src/**/*.spec-d.ts", "out", "dist"]
 }
