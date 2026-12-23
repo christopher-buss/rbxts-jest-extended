@@ -38,10 +38,11 @@ servers, use `--backend open-cloud`, which needs `ROBLOX_OPEN_CLOUD_API_KEY`,
 
 **TypeScript configs:**
 
-- `tsconfig.json` — all of `src/`, for the editor, ESLint and `pnpm typecheck`
-- `tsconfig.dev.json` — dev build, without type tests
+- `tsconfig.json` — shared options and references to the configs below, which
+  `pnpm typecheck` checks
 - `tsconfig.lib.json` — library build, without specs and type tests
-- `tsconfig.spec-d.json` — type tests only, checked with TypeScript 7
+- `tsconfig.spec.json` — dev and test build, without type tests
+- `tsconfig.typetest.json` — type tests only, checked with TypeScript 7
 - `tsconfig.node.json` — Node.js scripts and config files
 
 **Build pipeline:** TypeScript → `rbxtsc` → Luau (`dist/` for lib, `out/` for

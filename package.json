@@ -51,8 +51,8 @@
 	],
 	"scripts": {
 		"build": "rbxtsc --project tsconfig.lib.json",
-		"dev:build": "rbxtsc --project tsconfig.dev.json --type=game --rojo test.project.json",
-		"dev:watch": "rbxtsc --project tsconfig.dev.json --type=game --rojo test.project.json --watch",
+		"dev:build": "rbxtsc --project tsconfig.spec.json",
+		"dev:watch": "rbxtsc --project tsconfig.spec.json --watch",
 		"lint": "isentinel-lint --eslint",
 		"lint:ci": "isentinel-lint --eslint",
 		"prepack": "nr build",
@@ -60,7 +60,7 @@
 		"serve": "rojo serve test.project.json",
 		"pretest": "pnpm dev:build",
 		"test": "jest-roblox",
-		"typecheck": "tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit"
+		"typecheck": "tsgo --build --noEmit"
 	},
 	"dependencies": {
 		"@rbxts-js/jest-diff": "catalog:test",
