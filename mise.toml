@@ -3,6 +3,7 @@ _.file = { path = ".env" }
 _.path = ['{{config_root}}/node_modules/.bin']
 
 [tools]
+"github:Anime-Vanguards/r-engine" = "0.36.0"
 "github:rojo-rbx/rojo" = "v7.7.0-rc.1"
 hk = "2.18.0"
 node = "lts"
