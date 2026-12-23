@@ -16,7 +16,6 @@ trustPolicyIgnoreAfter: 10080
 
 patchedDependencies:
   "@rbxts-js/expect": patches/@rbxts-js__expect.patch
-  "@rbxts-js/jest-diff": patches/@rbxts-js__jest-diff.patch
 
 catalogs:
   cli:
@@ -43,8 +42,8 @@ catalogs:
     jiti: ^2.6.1
   test:
     "@isentinel/jest-roblox": ^0.5.0
-    "@rbxts-js/jest-diff": ^3.21.0-ts.2
     "@rbxts/jest": ^3.21.0-ts.1
+    "@rbxts/jest-diff": ^3.21.0-ts.1
     "@rbxts/jest-globals": ^3.21.0-ts.1
   tsc:
     "@isentinel/tsconfig": ^1.2.0

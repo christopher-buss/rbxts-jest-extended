@@ -1,7 +1,7 @@
+import type { Diff } from "@rbxts/jest-diff";
+import { DIFF_EQUAL, diffStringsRaw } from "@rbxts/jest-diff";
 import type { jest } from "@rbxts/jest-globals";
 
-import type { Diff } from "../utils/jest-diff";
-import { DIFF_EQUAL, diffStringsRaw } from "../utils/jest-diff";
 import { printExpected, printReceived } from "../utils/print";
 
 export function toEqualIgnoringWhitespace(
