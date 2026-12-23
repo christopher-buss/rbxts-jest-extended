@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@rbxts/jest-globals";
+import { fromAny } from "@rbxts/jest-utils";
 
 import * as matcher from "./to-contain-all-values";
 
@@ -36,7 +37,7 @@ describe(".toContainAllValues", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect<unknown>(deep).toContainAllValues([{ hello: "world" }]);
+			expect(deep).toContainAllValues([fromAny({ hello: "world" })]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -44,11 +45,11 @@ describe(".toContainAllValues", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect<unknown>(undefined).toContainAllValues(["world", 0, false]);
+			expect(undefined).toContainAllValues(fromAny(["world", 0, false]));
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect<unknown>(42).toContainAllValues(["world", 0, false]);
+			expect(42).toContainAllValues(fromAny(["world", 0, false]));
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -56,7 +57,7 @@ describe(".toContainAllValues", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect<unknown>(["world", 0, false]).toContainAllValues(["world", 0, false]);
+			expect(["world", 0, false]).toContainAllValues(fromAny(["world", 0, false]));
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
@@ -71,7 +72,7 @@ describe(".never.toContainAllValues", () => {
 	it("should pass when given object does not contain all values including objects", () => {
 		expect.assertions(1);
 
-		expect<unknown>(deep).never.toContainAllValues(["duck", { foo: "bar" }]);
+		expect(deep).never.toContainAllValues(["duck", fromAny({ foo: "bar" })]);
 	});
 
 	it("should fail when given object contains all primitive values", () => {

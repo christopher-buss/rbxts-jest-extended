@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@rbxts/jest-globals";
+import { fromAny } from "@rbxts/jest-utils";
 
 import * as matcher from "./to-contain-any-values";
 
@@ -40,11 +41,11 @@ describe(".toContainAnyValues", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect<unknown>(undefined).toContainAnyValues(["foo"]);
+			expect(undefined).toContainAnyValues(fromAny(["foo"]));
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect<unknown>(42).toContainAnyValues(["foo"]);
+			expect(42).toContainAnyValues(fromAny(["foo"]));
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -52,7 +53,7 @@ describe(".toContainAnyValues", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect<unknown>(["foo"]).toContainAnyValues(["foo"]);
+			expect(["foo"]).toContainAnyValues(fromAny(["foo"]));
 		}).toThrowErrorMatchingSnapshot();
 	});
 });

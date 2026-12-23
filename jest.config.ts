@@ -18,5 +18,6 @@ export default defineConfig({
 			},
 		],
 		setupFiles: ["./test/setup"],
+		typecheck: { enabled: true, tsconfig: "tsconfig.spec-d.json" },
 	},
 });

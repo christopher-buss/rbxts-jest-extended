@@ -1,8 +1,0 @@
-{
-	"extends": "../tsconfig.json",
-	"compilerOptions": {
-		"typeRoots": ["../node_modules/@rbxts", "../node_modules/@rbxts-js"]
-	},
-	"include": ["./**/*.ts", "../types/types.d.ts"],
-	"exclude": []
-}

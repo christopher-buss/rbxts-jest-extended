@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@rbxts/jest-globals";
+import { fromAny } from "@rbxts/jest-utils";
 
 import * as matcher from "./to-contain-entries";
 
@@ -31,10 +32,12 @@ describe(".toContainEntries", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect<unknown>(["foo", "bar"]).toContainEntries([
-				["a", "foo"],
-				["b", "bar"],
-			]);
+			expect(["foo", "bar"]).toContainEntries(
+				fromAny([
+					["a", "foo"],
+					["b", "bar"],
+				]),
+			);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
