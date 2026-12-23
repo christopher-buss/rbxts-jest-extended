@@ -89,6 +89,9 @@
 		"roblox-ts": "catalog:dev",
 		"typescript": "catalog:tsc"
 	},
+	"peerDependencies": {
+		"@rbxts/jest-globals": "^3.21.0-ts.1"
+	},
 	"engines": {
 		"node": ">=v24.12.0"
 	},
