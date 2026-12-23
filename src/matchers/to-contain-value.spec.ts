@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@rbxts/jest-globals";
+import { fromAny } from "@rbxts/jest-utils";
 
 import * as matcher from "./to-contain-value";
 
@@ -26,6 +27,12 @@ describe(".toContainValue", () => {
 		expect(deep).toContainValue({ hello: "world" });
 	});
 
+	it("should pass when an asymmetric matcher inside the value matches", () => {
+		expect.assertions(1);
+
+		expect(deep).toContainValue({ hello: expect.any("string") });
+	});
+
 	it("should fail when given object does not contain primitive value", () => {
 		expect.assertions(2);
 
@@ -38,7 +45,7 @@ describe(".toContainValue", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(deep).toContainValue({ world: "hello" });
+			expect(deep).toContainValue(fromAny({ world: "hello" }));
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -46,11 +53,11 @@ describe(".toContainValue", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect(undefined).toContainValue("world");
+			expect(undefined).toContainValue(fromAny("world"));
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect(42).toContainValue("world");
+			expect(42).toContainValue(fromAny("world"));
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -58,7 +65,7 @@ describe(".toContainValue", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["world"]).toContainValue("world");
+			expect(["world"]).toContainValue(fromAny("world"));
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
@@ -73,7 +80,7 @@ describe(".never.toContainValue", () => {
 	it("should pass when given object does not contain object value", () => {
 		expect.assertions(1);
 
-		expect(deep).never.toContainValue({ foo: "bar" });
+		expect(deep).never.toContainValue(fromAny({ foo: "bar" }));
 	});
 
 	it("should fail when given object contains primitive value", () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@rbxts/jest-globals";
+import { fromAny } from "@rbxts/jest-utils";
 
 import * as matcher from "./to-contain-all-entries";
 
@@ -32,17 +33,21 @@ describe(".toContainAllEntries", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect(undefined).toContainAllEntries([
-				["a", "foo"],
-				["b", "bar"],
-			]);
+			expect(undefined).toContainAllEntries(
+				fromAny([
+					["a", "foo"],
+					["b", "bar"],
+				]),
+			);
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect(42).toContainAllEntries([
-				["a", "foo"],
-				["b", "bar"],
-			]);
+			expect(42).toContainAllEntries(
+				fromAny([
+					["a", "foo"],
+					["b", "bar"],
+				]),
+			);
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -50,11 +55,13 @@ describe(".toContainAllEntries", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["foo", "bar", "baz"]).toContainAllEntries([
-				["a", "foo"],
-				["b", "bar"],
-				["c", "baz"],
-			]);
+			expect(["foo", "bar", "baz"]).toContainAllEntries(
+				fromAny([
+					["a", "foo"],
+					["b", "bar"],
+					["c", "baz"],
+				]),
+			);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
