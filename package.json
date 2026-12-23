@@ -63,7 +63,7 @@
 		"typecheck": "tsgo --project tsconfig.json --noEmit && tsgo --project tsconfig.node.json --noEmit"
 	},
 	"dependencies": {
-		"@rbxts-js/jest-diff": "catalog:test",
+		"@rbxts/jest-diff": "catalog:test",
 		"@rbxts/luau-polyfill": "catalog:prod",
 		"@rbxts/regexp": "catalog:prod"
 	},
