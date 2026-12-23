@@ -15,8 +15,9 @@ export default isentinel(
 		test: true,
 		type: "package",
 		typescript: {
-			outOfProjectFiles: ["*.js", "*.ts", ".*.js", ".*.ts", "scripts/*.ts"],
-			tsconfigPath: "tsconfig.node.json",
+			parserOptionsTypeAware: {
+				projectService: true,
+			},
 		},
 	},
 	{

@@ -3,6 +3,12 @@
 	"compilerOptions": {
 		"typeRoots": ["./node_modules/@rbxts", "./node_modules/@rbxts-js"]
 	},
-	"include": ["./src/**/*.ts", "types/types.d.ts"],
-	"exclude": ["./node_modules", "out", "dist"]
+	"references": [
+		{ "path": "./tsconfig.lib.json" },
+		{ "path": "./tsconfig.spec.json" },
+		{ "path": "./tsconfig.typetest.json" },
+		{ "path": "./tsconfig.node.json" }
+	],
+	"files": [],
+	"include": []
 }

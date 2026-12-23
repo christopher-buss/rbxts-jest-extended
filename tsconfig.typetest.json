@@ -1,11 +1,14 @@
 {
 	"extends": "./tsconfig.json",
 	"compilerOptions": {
+		"tsBuildInfoFile": "out/tsconfig.typetest.tsbuildinfo",
 		// TypeScript 7 rejects the values that roblox-ts needs for these options.
 		"module": "esnext",
 		"moduleResolution": "bundler",
 		"types": ["compiler-types", "types"],
-		"downlevelIteration": null
+		"downlevelIteration": null,
+		"noEmit": true
 	},
-	"include": ["./src/**/*.spec-d.ts", "types/types.d.ts"]
+	"include": ["src/**/*.spec-d.ts", "types/types.d.ts"],
+	"exclude": ["node_modules", "out", "dist"]
 }
