@@ -51,6 +51,8 @@
 	],
 	"scripts": {
 		"build": "rbxtsc --project tsconfig.lib.json",
+		"bundle": "nr build && nr bundle:types && weld",
+		"bundle:types": "node ./scripts/generate-luau-types.ts",
 		"dev:build": "rbxtsc --type=game --rojo test.project.json",
 		"dev:watch": "rbxtsc --type=game --rojo test.project.json --watch",
 		"lint": "isentinel-lint --eslint",
@@ -73,6 +75,7 @@
 		"@isentinel/eslint-config": "catalog:lint",
 		"@isentinel/jest-roblox": "catalog:test",
 		"@isentinel/tsconfig": "catalog:tsc",
+		"@isentinel/weld": "catalog:cli",
 		"@rbxts/compiler-types": "catalog:dev",
 		"@rbxts/jest": "catalog:test",
 		"@rbxts/jest-globals": "catalog:test",

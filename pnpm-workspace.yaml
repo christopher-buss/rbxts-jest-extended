@@ -20,6 +20,7 @@ patchedDependencies:
 catalogs:
   cli:
     "@antfu/ni": ^28.2.0
+    "@isentinel/weld": ^0.3.0
     bumpp: ^10.4.1
   dev:
     "@rbxts/compiler-types": ^3.0.0-types.0

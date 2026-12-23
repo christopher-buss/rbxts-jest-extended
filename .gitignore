@@ -12,6 +12,7 @@ flamework.build
 
 /dist
 /bundle
+/luau/types.luau
 sourcemap.json
 *.rbxl.lock
 *.rbxl

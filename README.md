@@ -35,6 +35,24 @@ export default {
 
 Type declarations are included automatically via `types.d.ts`.
 
+## Luau
+
+`pnpm bundle` builds a standalone Luau file, `bundle/jest-extended.luau`. It
+needs no roblox-ts runtime and includes its dependencies. It returns the
+matchers and exports their `Matchers` type for Jest-Lua's `ExpectExtended`:
+
+```lua
+local JestGlobals = require(Packages.Dev.JestGlobals)
+local JestExtended = require(Packages.Dev.JestExtended)
+
+JestGlobals.expect.extend(JestExtended)
+
+local expect = JestGlobals.expect :: JestGlobals.ExpectExtended<JestExtended.Matchers>
+
+expect({ 1, 2 }).toBeArrayOfSize(2)
+expect("a").never.toBeEmpty()
+```
+
 ## Matchers
 
 ### Boolean
