@@ -32,7 +32,7 @@ describe(".toContainValues", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(deep).toContainValues([{ hello: "world" }]);
+			expect<unknown>(deep).toContainValues([{ hello: "world" }]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -40,11 +40,11 @@ describe(".toContainValues", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect(undefined).toContainValues(["world", false]);
+			expect<unknown>(undefined).toContainValues(["world", false]);
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect(42).toContainValues(["world", false]);
+			expect<unknown>(42).toContainValues(["world", false]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
@@ -59,7 +59,7 @@ describe(".never.toContainValues", () => {
 	it("should pass when given object does not contain all values including objects", () => {
 		expect.assertions(1);
 
-		expect(deep).never.toContainValues(["duck", { foo: "bar" }]);
+		expect<unknown>(deep).never.toContainValues(["duck", { foo: "bar" }]);
 	});
 
 	it("should fail when given object contains primitive values", () => {

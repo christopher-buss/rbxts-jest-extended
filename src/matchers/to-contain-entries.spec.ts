@@ -31,7 +31,7 @@ describe(".toContainEntries", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["foo", "bar"]).toContainEntries([
+			expect<unknown>(["foo", "bar"]).toContainEntries([
 				["a", "foo"],
 				["b", "bar"],
 			]);

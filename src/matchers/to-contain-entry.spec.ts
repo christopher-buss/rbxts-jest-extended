@@ -27,7 +27,7 @@ describe(".toContainEntry", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["foo"]).toContainEntry(["a", "foo"]);
+			expect<unknown>(["foo"]).toContainEntry(["a", "foo"]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });

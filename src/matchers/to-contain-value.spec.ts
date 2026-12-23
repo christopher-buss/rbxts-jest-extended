@@ -26,6 +26,12 @@ describe(".toContainValue", () => {
 		expect(deep).toContainValue({ hello: "world" });
 	});
 
+	it("should pass when an asymmetric matcher inside the value matches", () => {
+		expect.assertions(1);
+
+		expect(deep).toContainValue({ hello: expect.any("string") });
+	});
+
 	it("should fail when given object does not contain primitive value", () => {
 		expect.assertions(2);
 
@@ -38,7 +44,7 @@ describe(".toContainValue", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(deep).toContainValue({ world: "hello" });
+			expect<unknown>(deep).toContainValue({ world: "hello" });
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -46,11 +52,11 @@ describe(".toContainValue", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect(undefined).toContainValue("world");
+			expect<unknown>(undefined).toContainValue("world");
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect(42).toContainValue("world");
+			expect<unknown>(42).toContainValue("world");
 		}).toThrowErrorMatchingSnapshot();
 	});
 
@@ -58,7 +64,7 @@ describe(".toContainValue", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["world"]).toContainValue("world");
+			expect<unknown>(["world"]).toContainValue("world");
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
@@ -73,7 +79,7 @@ describe(".never.toContainValue", () => {
 	it("should pass when given object does not contain object value", () => {
 		expect.assertions(1);
 
-		expect(deep).never.toContainValue({ foo: "bar" });
+		expect<unknown>(deep).never.toContainValue({ foo: "bar" });
 	});
 
 	it("should fail when given object contains primitive value", () => {

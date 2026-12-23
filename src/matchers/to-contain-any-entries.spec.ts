@@ -31,14 +31,14 @@ describe(".toContainAnyEntries", () => {
 		expect.assertions(4);
 
 		expect(() => {
-			expect(undefined).toContainAnyEntries([
+			expect<unknown>(undefined).toContainAnyEntries([
 				["a", "qux"],
 				["a", "foo"],
 			]);
 		}).toThrowErrorMatchingSnapshot();
 
 		expect(() => {
-			expect(42).toContainAnyEntries([
+			expect<unknown>(42).toContainAnyEntries([
 				["a", "qux"],
 				["a", "foo"],
 			]);
@@ -49,7 +49,7 @@ describe(".toContainAnyEntries", () => {
 		expect.assertions(2);
 
 		expect(() => {
-			expect(["foo"]).toContainAnyEntries([["a", "foo"]]);
+			expect<unknown>(["foo"]).toContainAnyEntries([["a", "foo"]]);
 		}).toThrowErrorMatchingSnapshot();
 	});
 });
