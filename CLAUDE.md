@@ -42,7 +42,7 @@ servers, use `--backend open-cloud`, which needs `ROBLOX_OPEN_CLOUD_API_KEY`,
   `pnpm typecheck` checks
 - `tsconfig.lib.json` — library build, without specs and type tests
 - `tsconfig.spec.json` — dev and test build, without type tests
-- `tsconfig.typetest.json` — type tests only, checked with TypeScript 7
+- `tsconfig.typetest.json` — type tests only
 - `tsconfig.node.json` — Node.js scripts and config files
 
 **Build pipeline:** TypeScript → `rbxtsc` → Luau (`dist/` for lib, `out/` for
@@ -60,10 +60,10 @@ Tests use `@rbxts/jest-globals` (`describe`, `expect`, `it`). Test files are
 builds the place and runs it. To pass a value of the wrong type on purpose, use
 `fromAny` from `@rbxts/jest-utils`.
 
-Type tests are `*.spec-d.ts` files beside the matchers. `pnpm test` checks them
-with `@typescript/native` (TypeScript 7), and `rbxtsc` does not compile them.
-Use `expectTypeOf` from `@rbxts/jest-utils/type-testing`, or `@ts-expect-error`
-for a call that must not compile. `pnpm test --typecheckOnly` runs only the type
+Type tests are `*.spec-d.ts` files beside the matchers. `pnpm test` and
+`pnpm typecheck` check them, and `rbxtsc` does not compile them. Use
+`expectTypeOf` from `@rbxts/jest-utils/type-testing`, or `@ts-expect-error` for
+a call that must not compile. `pnpm test --typecheckOnly` runs only the type
 tests.
 
 ## Tooling
